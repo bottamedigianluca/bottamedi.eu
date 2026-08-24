@@ -285,7 +285,129 @@ const ContactCard: React.FC<{
 
 ContactCard.displayName = 'ContactCard'
 
+/* Domande frequenti. I testi restano identici a quelli dichiarati nel
+   FAQPage schema di index.html: Google richiede la corrispondenza. */
+const FAQ_ITEMS = [
+  {
+    id: 'orari',
+    icon: '🕖',
+    q: { it: 'Quali sono gli orari del banchetto?', de: 'Wie sind die Öffnungszeiten?' },
+    a: {
+      it: `Il banchetto in Via Cavalleggeri Udine è aperto dal lunedì al sabato, dalle 7:00 alle 19:30. Chiuso la domenica. Per l'ingrosso Ho.Re.Ca. in Via Alcide de Gasperi 47 il numero è 0461 602534.`,
+      de: `Der Marktstand in Via Cavalleggeri Udine ist von Montag bis Samstag von 7:00 bis 19:30 Uhr geöffnet, sonntags geschlossen. Für den Ho.Re.Ca.-Großhandel in Via Alcide de Gasperi 47 lautet die Nummer 0461 602534.`,
+    },
+  },
+  {
+    id: 'prezzi',
+    icon: '🤝',
+    q: { it: 'Come mai i prezzi sono convenienti?', de: 'Warum sind die Preise günstig?' },
+    a: {
+      it: `Perché compriamo direttamente, senza intermediari: al mercato ortofrutticolo di Verona, scegliendo la merce di persona cassetta per cassetta, e dai contadini della zona per i prodotti di stagione del territorio. Non c'è un grossista terzo fra il produttore e il banco, e questo si riflette sul prezzo finale a parità di qualità.`,
+      de: `Weil wir direkt einkaufen, ohne Zwischenhändler: am Großmarkt Verona, wo wir die Ware persönlich Kiste für Kiste auswählen, und bei den Bauern der Umgebung für die saisonalen Produkte des Gebiets. Zwischen Erzeuger und Marktstand steht kein dritter Großhändler, und das wirkt sich bei gleicher Qualität auf den Endpreis aus.`,
+    },
+  },
+  {
+    id: 'km0',
+    icon: '🏔️',
+    q: { it: 'Vendete prodotti a km 0 del Trentino?', de: 'Verkaufen Sie Produkte aus der Region?' },
+    a: {
+      it: `Sì. Una parte dell'assortimento viene dai contadini e dai produttori della Piana Rotaliana, della Val di Non e delle valli vicine, in filiera corta e senza passaggi intermedi: mele Melinda e Pink Lady, asparagi di Zambana, piccoli frutti di montagna, castagne e noci in autunno, ortaggi delle valli. Gli altri prodotti, quelli che in Trentino non crescono, li scegliamo di persona al mercato ortofrutticolo di Verona.`,
+      de: `Ja. Ein Teil des Sortiments stammt von Bauern und Erzeugern der Rotaliana-Ebene, des Nonstals und der umliegenden Täler, in kurzer Lieferkette und ohne Zwischenstufen: Melinda- und Pink-Lady-Äpfel, Spargel aus Zambana, Bergbeeren, Kastanien und Nüsse im Herbst, Gemüse aus den Tälern. Die übrigen Produkte, die im Trentino nicht wachsen, wählen wir persönlich am Großmarkt Verona aus.`,
+    },
+  },
+] as const
+
+const FaqItem: React.FC<{
+  item: (typeof FAQ_ITEMS)[number]
+  index: number
+  language: 'it' | 'de'
+  shouldReduceMotion: boolean
+  isOpen: boolean
+  onToggle: () => void
+}> = ({ item, index, language, shouldReduceMotion, isOpen, onToggle }) => (
+  <motion.div
+    initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-60px' }}
+    transition={{
+      duration: shouldReduceMotion ? 0.2 : 0.5,
+      delay: shouldReduceMotion ? 0 : index * 0.1,
+      ease: [0.16, 1, 0.3, 1],
+    }}
+    className={`group relative rounded-2xl border transition-all duration-300 ${
+      isOpen
+        ? 'bg-white border-transparent shadow-lg'
+        : 'bg-white/70 border-gray-100 shadow-sm hover:bg-white hover:shadow-md'
+    }`}
+  >
+    {/* filo colorato a sinistra: si accende quando la voce e' aperta */}
+    <motion.span
+      aria-hidden="true"
+      className="absolute left-0 top-4 bottom-4 w-1 rounded-full"
+      initial={false}
+      animate={{ opacity: isOpen ? 1 : 0, scaleY: isOpen ? 1 : 0.4 }}
+      transition={{ duration: shouldReduceMotion ? 0.1 : 0.35 }}
+      style={{ background: 'linear-gradient(180deg, #22c55e 0%, #0ea5e9 100%)' }}
+    />
+
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={isOpen}
+      className="w-full flex items-center gap-4 text-left p-5 lg:p-6"
+    >
+      <motion.span
+        className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-xl"
+        animate={{ scale: isOpen ? 1.08 : 1 }}
+        transition={{ duration: shouldReduceMotion ? 0.1 : 0.3 }}
+        style={{
+          background: isOpen
+            ? 'linear-gradient(135deg, rgba(34,197,94,0.18) 0%, rgba(14,165,233,0.18) 100%)'
+            : 'linear-gradient(135deg, rgba(34,197,94,0.08) 0%, rgba(14,165,233,0.08) 100%)',
+        }}
+        aria-hidden="true"
+      >
+        {item.icon}
+      </motion.span>
+
+      <h3 className="flex-1 text-base lg:text-lg font-bold text-gray-900 pr-2">
+        {item.q[language]}
+      </h3>
+
+      <motion.span
+        animate={{ rotate: isOpen ? 180 : 0 }}
+        transition={{ duration: shouldReduceMotion ? 0.1 : 0.3 }}
+        className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+          isOpen ? 'bg-green-50 text-green-600' : 'bg-gray-50 text-gray-400 group-hover:text-gray-600'
+        }`}
+        aria-hidden="true"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </motion.span>
+    </button>
+
+    {/* grid-template-rows invece di height: resta sul compositor e non
+        costringe framer-motion a misurare a ogni frame. Il testo resta nel
+        DOM anche da chiuso, come richiede il FAQPage schema. */}
+    <motion.div
+      initial={false}
+      animate={{ gridTemplateRows: isOpen ? '1fr' : '0fr', opacity: isOpen ? 1 : 0 }}
+      transition={{ duration: shouldReduceMotion ? 0.1 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+      style={{ display: 'grid' }}
+    >
+      <div className="overflow-hidden min-h-0">
+        <p className="px-5 lg:px-6 pb-5 lg:pb-6 lg:pl-[5.5rem] pl-[4.5rem] text-gray-600 leading-relaxed">
+          {item.a[language]}
+        </p>
+      </div>
+    </motion.div>
+  </motion.div>
+)
 const ContactSection: React.FC<ContactSectionProps> = ({ language, inView }) => {
+  // una sola voce aperta per volta, la prima gia' espansa
+  const [openFaq, setOpenFaq] = useState<string | null>('orari')
   const shouldReduceMotion = useReducedMotion()
   const [sectionStartTime] = useState(Date.now())
   
@@ -612,50 +734,75 @@ const ContactSection: React.FC<ContactSectionProps> = ({ language, inView }) => 
           </div>
         </motion.div>
 
-        {/* Rende visibile la domanda dichiarata nel FAQPage schema: Google
-            richiede che il markup corrisponda a contenuto in pagina. */}
+        {/* Domande frequenti: il contenuto deve restare nel DOM perche' il
+            FAQPage schema lo dichiara, ma la presentazione segue quella delle
+            altre sezioni invece di essere tre riquadri accostati in fondo. */}
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.5 }}
-          className="mt-16 max-w-3xl mx-auto"
+          className="relative mt-24 lg:mt-32 rounded-3xl px-5 py-14 lg:px-12 lg:py-20 overflow-hidden"
+          style={{ background: 'linear-gradient(160deg, rgba(240,253,244,0.9) 0%, rgba(240,249,255,0.9) 100%)' }}
         >
-          <div className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100">
-            <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3">
+          {!shouldReduceMotion && (
+            <>
+              <div className="absolute -top-16 -right-10 w-64 h-64 bg-green-200/30 rounded-full blur-3xl" aria-hidden="true" />
+              <div className="absolute -bottom-20 -left-10 w-72 h-72 bg-sky-200/30 rounded-full blur-3xl" aria-hidden="true" />
+            </>
+          )}
+
+          <div className="relative text-center mb-12">
+            <span className="inline-block text-[11px] font-bold tracking-[0.25em] uppercase text-green-700/70 mb-4">
+              {language === 'it' ? 'Le vostre domande' : 'Ihre Fragen'}
+            </span>
+            <h2
+              className="text-3xl lg:text-5xl font-bold mb-4"
+              style={{
+                background: 'linear-gradient(135deg, #22c55e 0%, #10b981 45%, #0ea5e9 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              {language === 'it' ? 'Domande frequenti' : 'Häufige Fragen'}
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               {language === 'it'
-                ? 'Come mai i prezzi sono convenienti?'
-                : 'Warum sind die Preise günstig?'}
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              {language === 'it'
-                ? `Perché compriamo direttamente, senza intermediari: al mercato ortofrutticolo di Verona, scegliendo la merce di persona cassetta per cassetta, e dai contadini della zona per i prodotti di stagione del territorio. Non c'è un grossista terzo fra il produttore e il banco, e questo si riflette sul prezzo finale a parità di qualità.`
-                : `Weil wir direkt einkaufen, ohne Zwischenhändler: am Großmarkt Verona, wo wir die Ware persönlich Kiste für Kiste auswählen, und bei den Bauern der Umgebung für die saisonalen Produkte des Gebiets. Zwischen Erzeuger und Marktstand steht kein dritter Großhändler, und das wirkt sich bei gleicher Qualität auf den Endpreis aus.`}
+                ? 'Le cose che ci chiedono più spesso al banchetto'
+                : 'Was uns am Stand am häufigsten gefragt wird'}
             </p>
           </div>
-          <div className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 mt-5">
-            <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3">
-              {language === 'it'
-                ? 'Vendete prodotti a km 0 del Trentino?'
-                : 'Verkaufen Sie Produkte aus der Region?'}
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              {language === 'it'
-                ? `Sì. Una parte dell'assortimento viene dai contadini e dai produttori della Piana Rotaliana, della Val di Non e delle valli vicine, in filiera corta e senza passaggi intermedi: mele Melinda e Pink Lady, asparagi di Zambana, piccoli frutti di montagna, castagne e noci in autunno, ortaggi delle valli. Gli altri prodotti, quelli che in Trentino non crescono, li scegliamo di persona al mercato ortofrutticolo di Verona.`
-                : `Ja. Ein Teil des Sortiments stammt von Bauern und Erzeugern der Rotaliana-Ebene, des Nonstals und der umliegenden Täler, in kurzer Lieferkette und ohne Zwischenstufen: Melinda- und Pink-Lady-Äpfel, Spargel aus Zambana, Bergbeeren, Kastanien und Nüsse im Herbst, Gemüse aus den Tälern. Die übrigen Produkte, die im Trentino nicht wachsen, wählen wir persönlich am Großmarkt Verona aus.`}
-            </p>
+
+          <div className="relative max-w-3xl mx-auto space-y-3">
+            {FAQ_ITEMS.map((item, i) => (
+              <FaqItem
+                key={item.id}
+                item={item}
+                index={i}
+                language={language}
+                shouldReduceMotion={!!shouldReduceMotion}
+                isOpen={openFaq === item.id}
+                onToggle={() => setOpenFaq(openFaq === item.id ? null : item.id)}
+              />
+            ))}
           </div>
-          <div className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 mt-5">
-            <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3">
-              {language === 'it' ? 'Quali sono gli orari del banchetto?' : 'Wie sind die Öffnungszeiten?'}
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              {language === 'it'
-                ? `Il banchetto in Via Cavalleggeri Udine è aperto dal lunedì al sabato, dalle 7:00 alle 19:30. Chiuso la domenica. Per l'ingrosso Ho.Re.Ca. in Via Alcide de Gasperi 47 il numero è 0461 602534.`
-                : `Der Marktstand in Via Cavalleggeri Udine ist von Montag bis Samstag von 7:00 bis 19:30 Uhr geöffnet, sonntags geschlossen. Für den Ho.Re.Ca.-Großhandel in Via Alcide de Gasperi 47 lautet die Nummer 0461 602534.`}
-            </p>
-          </div>
-        </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: shouldReduceMotion ? 0 : 0.4 }}
+            className="relative text-center text-gray-600 mt-10"
+          >
+            {language === 'it' ? 'Non trovi quello che cerchi? ' : 'Nicht gefunden, was Sie suchen? '}
+            <a
+              href="tel:+393515776198"
+              className="font-semibold text-green-700 hover:text-green-800 underline decoration-green-300 underline-offset-4 transition-colors"
+            >
+              {language === 'it' ? 'Chiamaci al 351 577 6198' : 'Rufen Sie uns an: 351 577 6198'}
+            </a>
+          </motion.p>        </motion.div>
 
       </div>
     </section>

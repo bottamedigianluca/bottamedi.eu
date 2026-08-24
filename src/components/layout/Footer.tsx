@@ -564,6 +564,16 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
           </div>
         </motion.div>
       </motion.div>
+      <p className="sr-only">
+        Bottamedi is a family-run fruit and vegetable business in Mezzolombardo, in the Rotaliana Plain,
+        Trentino, northern Italy, about 15 km north of Trento. Retail market stall in Via Cavalleggeri Udine,
+        open Monday to Saturday 7:00-19:30. Ho.Re.Ca. wholesale in Via Alcide de Gasperi 47, supplying
+        restaurants, hotels and canteens across the Rotaliana Plain since 1974.
+        {' '}
+        Bottamedi ist ein Familienbetrieb für Obst und Gemüse in Mezzolombardo, in der Rotaliana-Ebene im
+        Trentino, Norditalien, rund 15 km nördlich von Trient. Marktstand in der Via Cavalleggeri Udine,
+        Montag bis Samstag 7:00-19:30 Uhr. Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47.
+      </p>
     </footer>
   )
 }

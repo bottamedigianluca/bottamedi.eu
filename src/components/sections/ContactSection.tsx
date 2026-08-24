@@ -315,6 +315,15 @@ const FAQ_ITEMS = [
       de: `Ja. Ein Teil des Sortiments stammt von Bauern und Erzeugern der Rotaliana-Ebene, des Nonstals und der umliegenden Täler, in kurzer Lieferkette und ohne Zwischenstufen: Melinda- und Pink-Lady-Äpfel, Spargel aus Zambana, Bergbeeren, Kastanien und Nüsse im Herbst, Gemüse aus den Tälern. Die übrigen Produkte, die im Trentino nicht wachsen, wählen wir persönlich am Großmarkt Verona aus.`,
     },
   },
+  {
+    id: 'consegne',
+    icon: '🚚',
+    q: { it: 'Dove consegnate le forniture per ristoranti e hotel?', de: 'Wohin liefern Sie für Gastronomie und Hotellerie?' },
+    a: {
+      it: `In tutta la Piana Rotaliana e in provincia di Trento, e in Bassa Atesina fino a Ora e Bronzolo: Salorno, Magrè, Cortaccia, Termeno, Egna, Ora, Bronzolo. Consegne fisse tutto l'anno a ristoranti, hotel, mense e pizzerie. Per informazioni: 0461 602534.`,
+      de: `In der gesamten Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll. Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien. Informationen: 0461 602534.`,
+    },
+  },
 ] as const
 
 const FaqItem: React.FC<{

@@ -572,7 +572,10 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
         {' '}
         Bottamedi ist ein Familienbetrieb für Obst und Gemüse in Mezzolombardo, in der Rotaliana-Ebene im
         Trentino, Norditalien, rund 15 km nördlich von Trient. Marktstand in der Via Cavalleggeri Udine,
-        Montag bis Samstag 7:00-19:30 Uhr. Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47.
+        Montag bis Samstag 7:00-19:30 Uhr. Obst- und Gemüse-Großhandel in der Via Alcide de Gasperi 47:
+        Lieferant für Gastronomie und Hotellerie, feste Liefertage das ganze Jahr über an Restaurants,
+        Hotels, Kantinen und Pizzerien der Rotaliana-Ebene, der Provinz Trient und des Südtiroler
+        Unterlands bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll.
       </p>
     </footer>
   )

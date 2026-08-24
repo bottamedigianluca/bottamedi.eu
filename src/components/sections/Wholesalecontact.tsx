@@ -9,8 +9,8 @@ interface WholesaleContactProps {
 const translations = {
   it: {
     title: 'Richiedi il Listino Ingrosso',
-    subtitle: 'Partnership HORECA per la tua attività',
-    description: 'Unisciti a oltre 50 ristoranti, hotel e pizzerie che si affidano alla qualità Bottamedi. Ricevi il nostro listino prezzi aggiornato e scopri le condizioni dedicate ai professionali del settore.',
+    subtitle: 'Forniture per ristoranti, hotel e mense in Piana Rotaliana e Bassa Atesina',
+    description: `Consegne fisse tutto l'anno a ristoranti, hotel, mense e pizzerie della Piana Rotaliana, della provincia di Trento e della Bassa Atesina fino a Ora e Bronzolo. Richiedi il listino aggiornato.`,
     benefits: [
       {
         icon: '📋',
@@ -70,8 +70,8 @@ const translations = {
   },
   de: {
     title: 'Großhandels-Preisliste anfordern',
-    subtitle: 'HORECA-Partnerschaft für Ihr Unternehmen',
-    description: 'Schließen Sie sich über 50 Restaurants, Hotels und Pizzerien an, die auf die Qualität von Bottamedi vertrauen. Erhalten Sie unsere aktuelle Preisliste und entdecken Sie die speziellen Konditionen für Fachleute.',
+    subtitle: 'Lieferant für Gastronomie und Hotellerie in der Rotaliana-Ebene und im Südtiroler Unterland',
+    description: `Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien der Rotaliana-Ebene, der Provinz Trient und des Südtiroler Unterlands bis Auer und Branzoll. Fordern Sie die aktuelle Preisliste an.`,
     benefits: [
       {
         icon: '📋',

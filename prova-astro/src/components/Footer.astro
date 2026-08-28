@@ -1,0 +1,154 @@
+---
+// Footer identico al React: social, link rapidi, le due sedi, barra legale.
+// In fondo resta la nota geografica in inglese e tedesco per i sistemi
+// che rispondono in quelle lingue.
+const social = [
+  { href: 'https://www.facebook.com/profile.php?id=100063456281899', label: 'Facebook',
+    d: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' },
+  { href: 'https://instagram.com/banchetto.bottamedi', label: 'Instagram',
+    d: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z' },
+  { href: 'https://wa.me/393515776198', label: 'WhatsApp',
+    d: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488' },
+]
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const tedesco = lang === 'de'
+const base = tedesco ? '/de/' : ''
+
+const F = tedesco
+  ? { claim: 'Seit 1974 in Mezzolombardo, drei Generationen',
+      testo: 'Obst und Gemüse in Mezzolombardo seit 1974. Verkaufsstand in der Via Cavalleggeri Udine und Großhandel für Restaurants und Hotels der Umgebung.',
+      seguici: 'Folgen Sie uns', rapidi: 'Schnellzugriff',
+      banchetto: 'Verkaufsstand', ingrosso: 'Ho.Re.Ca.-Großhandel',
+      orari: 'Mo–Sa 7.00–19.30 Uhr',
+      diritti: '© 2026 Bottamedi Frutta e Verdura di Bottamedi Pierluigi. Alle Rechte vorbehalten.',
+      piva: 'MwSt.-Nr. 02273530226', fatto: 'Erstellt von Bottamedi Gianluca',
+      privacy: 'Datenschutzerklärung', termini: 'Nutzungsbedingungen', cookie: 'Cookie-Richtlinie',
+      altraLingua: 'Versione italiana', altroHref: '/' }
+  : { claim: 'Dal 1974 a Mezzolombardo, tre generazioni',
+      testo: 'Ortofrutta a Mezzolombardo dal 1974. Banchetto al dettaglio in Via Cavalleggeri Udine e ingrosso per ristoranti e hotel della zona.',
+      seguici: 'Seguici', rapidi: 'Link Rapidi',
+      banchetto: 'Banchetto (Dettaglio)', ingrosso: 'Ingrosso HORECA',
+      orari: 'Lun-Sab: 07:00-19:30',
+      diritti: '© 2026 Bottamedi Frutta e Verdura di Bottamedi Pierluigi. Tutti i diritti riservati.',
+      piva: 'P.IVA 02273530226', fatto: 'Realizzato da Bottamedi Gianluca',
+      privacy: 'Informativa Privacy', termini: 'Termini e Condizioni', cookie: 'Cookie Policy',
+      altraLingua: 'Deutsche Version', altroHref: '/de/' }
+
+const link = tedesco
+  ? [
+      { href: '/de/#about', label: 'Unsere Geschichte' },
+      { href: '/de/#dettaglio', label: 'Verkaufsstand' },
+      { href: '/de/#wholesale', label: 'Großhandel' },
+      { href: '/de/#contact', label: 'Kontakt' },
+    ]
+  : [
+      { href: '#about', label: 'La Nostra Storia' },
+      { href: '#dettaglio', label: 'Al Banchetto' },
+      { href: '#wholesale', label: 'Servizi Ingrosso' },
+      { href: '#contact', label: 'Contatti' },
+    ]
+
+---
+
+<footer class="relative bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 text-white overflow-hidden">
+  <!-- Due aloni che respirano lentamente, come nel sito attuale:
+       8s e 10s, il secondo sfasato di 2s. Sono trasformazioni, quindi
+       girano sulla scheda video e non costano nulla. -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="alone-a absolute top-0 left-1/4 w-96 h-96 bg-green-500/10 rounded-full blur-3xl"></div>
+    <div class="alone-b absolute bottom-0 right-1/4 w-96 h-96 bg-green-400/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 relative">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 mb-12">
+      <div>
+        <h2 class="text-3xl font-bold tracking-tight mb-1">BOTTAMEDI</h2>
+        <p class="text-white/80 text-sm mb-5">{F.claim}</p>
+        <p class="text-white/80 leading-relaxed mb-6 max-w-md">{F.testo}</p>
+
+        <h3 class="text-lg font-semibold mb-4">{F.seguici}</h3>
+        <div class="flex items-center gap-3">
+          {social.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+               class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center text-white hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-300">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d}/></svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-6">{F.rapidi}</h3>
+        <ul class="space-y-3">
+          {link.map((l) => (
+            <li>
+              <a href={l.href} class="text-white/80 hover:text-white transition-colors duration-300 group flex items-center">
+                <span class="group-hover:text-green-400 transition-colors">{l.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h4 class="text-lg font-semibold text-green-400 mb-4">{F.banchetto}</h4>
+          <div class="space-y-2 text-white/80 text-sm">
+            <p class="flex items-start gap-2"><span>📍</span><span>Via Cavalleggeri Udine, 38017 Mezzolombardo (TN)</span></p>
+            <p class="flex items-center gap-2"><span>📞</span><a href="tel:+393515776198" class="hover:text-white transition-colors">+39 351 577 6198</a></p>
+            <p class="flex items-center gap-2"><span>🕖</span><span>{F.orari}</span></p>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-blue-400 mb-4">{F.ingrosso}</h4>
+          <div class="space-y-2 text-white/80 text-sm">
+            <p class="flex items-start gap-2"><span>📍</span><span>Via Alcide de Gasperi, 47, 38017 Mezzolombardo (TN)</span></p>
+            <p class="flex items-center gap-2"><span>📞</span><a href="tel:+390461602534" class="hover:text-white transition-colors">+39 0461 602534</a></p>
+            <p class="flex items-center gap-2"><span>📧</span><a href="mailto:bottamedipierluigi@virgilio.it" class="hover:text-white transition-colors break-all">bottamedipierluigi@virgilio.it</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
+      <div>
+        <p class="text-white/80 text-sm">{F.diritti}</p>
+        <p class="text-white/60 text-sm">{F.piva}</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-1 text-xs text-white/60">
+        <a href={base + "#legal-privacy"} class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/10 hover:underline transition-all">{F.privacy}</a>
+        <span class="text-white/30">•</span>
+        <a href={base + "#legal-termini"} class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/10 hover:underline transition-all">{F.termini}</a>
+        <span class="text-white/30">•</span>
+        <a href={base + "#legal-cookie"} class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/10 hover:underline transition-all">{F.cookie}</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href={F.altroHref} class="text-xs text-white/60 hover:text-white transition-colors underline">{F.altraLingua}</a>
+        <p class="text-white/40 text-xs">{F.fatto}</p>
+      </div>
+    </div>
+
+    <!-- Riferimento geografico in inglese e tedesco: i sistemi che
+         rispondono in quelle lingue trovano la collocazione dell'attivita'
+         senza doverla dedurre, e senza duplicare il sito. -->
+    <p class="sr-only">Bottamedi is a family-run fruit and vegetable business in Mezzolombardo, in the Rotaliana Plain, Trentino, northern Italy, about 15 km north of Trento. Retail market stall in Via Cavalleggeri Udine, open Monday to Saturday 7:00-19:30. Ho.Re.Ca. wholesale in Via Alcide de Gasperi 47, supplying restaurants, hotels and canteens across the Rotaliana Plain since 1974. Bottamedi ist ein Familienbetrieb für Obst und Gemüse in Mezzolombardo, in der Rotaliana-Ebene im Trentino, Norditalien, rund 15 km nördlich von Trient. Verkaufsstand in der Via Cavalleggeri Udine, Montag bis Samstag 7.00–19.30 Uhr. Obst- und Gemüse-Großhandel in der Via Alcide de Gasperi 47: Lieferant für Gastronomie und Hotellerie, feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien der Rotaliana-Ebene, der Provinz Trient und des Südtiroler Unterlands bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll.</p>
+  </div>
+</footer>
+
+<style>
+  .alone-a, .alone-b { will-change: transform, opacity }
+  @media (prefers-reduced-motion: no-preference) {
+    .alone-a { animation: respiro-a 8s ease-in-out infinite; }
+    .alone-b { animation: respiro-b 10s ease-in-out 2s infinite; }
+  }
+  @keyframes respiro-a {
+    0%, 100% { scale: 1; opacity: .10 }
+    50%      { scale: 1.1; opacity: .15 }
+  }
+  @keyframes respiro-b {
+    0%, 100% { scale: 1; opacity: .10 }
+    50%      { scale: 1.2; opacity: .20 }
+  }
+</style>

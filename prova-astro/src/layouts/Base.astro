@@ -1,0 +1,145 @@
+---
+import '../styles/theme.css'
+import '../styles/base.css'
+import Header from '../components/Header.astro'
+import MobileDock from '../components/MobileDock.astro'
+import CookieBanner from '../components/CookieBanner.astro'
+import Contatore from '../components/Contatore.astro'
+import Rivela from '../components/Rivela.astro'
+import schema from '../data/schema.json'
+import schemaDe from '../data/schema-de.json'
+
+// SEO, structured data e analytics sono portati integri dal sito attuale:
+// non sono stati riscritti, cosi' non si perde nulla di quanto sistemato.
+const headTags = await import('../data/head.html?raw').then(m => m.default)
+const analytics = await import('../data/analytics.html?raw').then(m => m.default)
+
+interface Props {
+  title?: string
+  description?: string
+  lang?: string
+}
+const {
+  title = 'Bottamedi | Ortofrutta a Mezzolombardo dal 1974',
+  description = 'Frutta e verdura fresca a Mezzolombardo dal 1974. Banchetto al dettaglio e ingrosso Ho.Re.Ca. per ristoranti della Piana Rotaliana.',
+  lang = 'it',
+} = Astro.props
+const tedesco = lang === 'de'
+---
+
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  <!-- Le due lingue si dichiarano a vicenda: Google serve quella
+       giusta a seconda di come cerca la persona. -->
+  <link rel="alternate" hreflang="it" href="https://bottamedi.eu/" />
+  <link rel="alternate" hreflang="de" href="https://bottamedi.eu/de/" />
+  <link rel="alternate" hreflang="x-default" href="https://bottamedi.eu/" />
+  <link rel="canonical" href={tedesco ? 'https://bottamedi.eu/de/' : 'https://bottamedi.eu/'} />
+  <meta property="og:locale" content={tedesco ? 'de_DE' : 'it_IT'} />
+  <meta property="og:locale:alternate" content={tedesco ? 'it_IT' : 'de_DE'} />
+
+  <!-- Titolo, descrizione e anteprime di condivisione cambiano lingua:
+       chi condivide la pagina tedesca su WhatsApp deve vedere il
+       tedesco, non l'italiano. -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={tedesco ? 'https://bottamedi.eu/de/' : 'https://bottamedi.eu/'} />
+  <meta property="og:image:alt" content={tedesco
+    ? 'Der Verkaufsstand von Bottamedi in Mezzolombardo mit frischem Obst und Gemüse der Saison'
+    : 'Il banchetto Bottamedi a Mezzolombardo con frutta e verdura fresca di stagione'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image:alt" content={tedesco
+    ? 'Der Verkaufsstand von Bottamedi in Mezzolombardo mit frischem Obst und Gemüse der Saison'
+    : 'Il banchetto Bottamedi a Mezzolombardo con frutta e verdura fresca di stagione'} />
+
+  <!-- Le parole chiave cambiano lingua: quelle italiane nella pagina
+       tedesca non servono a nessuno. -->
+  <meta name="keywords" content={tedesco
+    ? 'Obst und Gemüse Großhandel Südtirol, Obst und Gemüse Lieferant Südtiroler Unterland, Gastronomie Lieferant Neumarkt Auer Branzoll, Ho.Re.Ca. Lieferant Trentino, Obst und Gemüse Verkaufsstand Mezzolombardo, Melinda Äpfel g.U., Belieferung Hotels Restaurants Südtirol'
+    : 'Bottamedi frutta verdura, Mezzolombardo fruttivendolo, ingrosso ortofrutta Trentino, HORECA ristoranti, Via Cavalleggeri Udine, Via de Gasperi 47, mele Melinda DOP, prodotti km zero, tradizione familiare dal 1974'} />
+
+  <Fragment set:html={headTags} />
+
+  {(tedesco ? schemaDe : schema).map((block) => (
+    <script type="application/ld+json" set:html={JSON.stringify(block)} />
+  ))}
+
+  <Fragment set:html={analytics} />
+</head>
+<body>
+  <a href="#main" class="skip">{tedesco ? "Zum Hauptinhalt springen" : "Vai al contenuto principale"}</a>
+
+  <!-- Navigazione statica: resta nel documento anche senza JavaScript,
+       cosi' i crawler vedono la struttura del sito. -->
+  {tedesco ? (
+    <nav aria-label="Bereiche der Website" class="sr-only">
+      <a href="/de/#dettaglio">Verkaufsstand: Obst und Gemüse in Mezzolombardo</a>
+      <a href="/de/#wholesale">Ho.Re.Ca.-Großhandel für Restaurants und Hotels</a>
+      <a href="/de/#products">Saisonales Obst und Gemüse</a>
+      <a href="/de/#services">Dienstleistungen</a>
+      <a href="/de/#about">Unsere Geschichte seit 1974</a>
+      <a href="/de/#contact">Kontakt und Standorte</a>
+      <a href="/">Versione italiana</a>
+      <a href="/llms.txt">Informationen über den Betrieb</a>
+    </nav>
+  ) : (
+    <nav aria-label="Sezioni del sito" class="sr-only">
+      <a href="/#dettaglio">Banchetto: vendita al dettaglio a Mezzolombardo</a>
+      <a href="/#wholesale">Ingrosso Ho.Re.Ca. per ristoranti e hotel</a>
+      <a href="/#products">Frutta e verdura di stagione</a>
+      <a href="/#services">Servizi</a>
+      <a href="/#about">La nostra storia dal 1974</a>
+      <a href="/#contact">Contatti e sedi</a>
+      <a href="/de/">Deutsche Version</a>
+      <a href="/llms.txt">Informazioni sull'attività</a>
+    </nav>
+  )}
+
+  <Header />
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <!-- Il dock naviga le sezioni: c'e' sulla home in entrambe le
+       lingue, non sulle pagine che non hanno sezioni da puntare. -->
+  {(Astro.url.pathname === '/' || Astro.url.pathname === '/de/' || Astro.url.pathname === '/de') && <MobileDock lang={lang} />}
+  <CookieBanner />
+  <Contatore />
+  <Rivela />
+
+  <script is:inline>
+    // Il sito precedente provava a registrare un service worker.
+    // Se in qualche browser fosse rimasto attivo, servirebbe ancora le
+    // pagine vecchie dalla cache: qui viene disattivato una volta per
+    // tutte, cosi' nessuno resta bloccato sulla versione superata.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (r) {
+        r.forEach(function (x) { x.unregister() })
+      }).catch(function () {})
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (k) {
+          k.filter(function (n) { return /bottamedi/i.test(n) })
+           .forEach(function (n) { caches.delete(n) })
+        }).catch(function () {})
+      }
+    }
+  </script>
+
+  <style>
+    .skip {
+      position: absolute; left: -999px; top: 0; z-index: 100;
+      background: #fff; padding: 0.75rem 1.25rem; border-radius: 0 0 0.75rem 0;
+      font-weight: 600; color: var(--green-700);
+    }
+    .skip:focus { left: 0; }
+  </style>
+</body>
+</html>

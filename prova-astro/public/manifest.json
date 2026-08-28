@@ -1,0 +1,125 @@
+{
+  "name": "Bottamedi Frutta e Verdura",
+  "short_name": "Bottamedi",
+  "description": "Banchetto e Ingrosso Frutta e Verdura a Mezzolombardo dal 1974.",
+  "lang": "it-IT",
+  "start_url": "/?utm_source=pwa",
+  "display": "standalone",
+  "background_color": "#f0fdf4",
+  "theme_color": "#22c55e",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "categories": [
+    "food",
+    "shopping",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.webp",
+      "sizes": "72x72",
+      "type": "image/webp"
+    },
+    {
+      "src": "/icons/icon-96x96.webp",
+      "sizes": "96x96",
+      "type": "image/webp"
+    },
+    {
+      "src": "/icons/icon-128x128.webp",
+      "sizes": "128x128",
+      "type": "image/webp"
+    },
+    {
+      "src": "/icons/icon-144x144.webp",
+      "sizes": "144x144",
+      "type": "image/webp"
+    },
+    {
+      "src": "/icons/icon-152x152.webp",
+      "sizes": "152x152",
+      "type": "image/webp"
+    },
+    {
+      "src": "/icons/icon-192x192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-384x384.webp",
+      "sizes": "384x384",
+      "type": "image/webp"
+    },
+    {
+      "src": "/icons/icon-512x512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vai al Banchetto Dettaglio",
+      "short_name": "Banchetto",
+      "description": "Scopri i nostri prodotti freschi in vendita al dettaglio",
+      "url": "/#dettaglio",
+      "icons": [
+        {
+          "src": "/icons/shortcut-banchetto-96x96.webp",
+          "sizes": "96x96",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Servizi Ingrosso HORECA",
+      "short_name": "Ingrosso",
+      "description": "Forniture professionali per ristoranti e hotel",
+      "url": "/#services",
+      "icons": [
+        {
+          "src": "/icons/shortcut-ingrosso-96x96.webp",
+          "sizes": "96x96",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Contattaci Subito",
+      "short_name": "Contatti",
+      "description": "Chiamaci o inviaci un messaggio per informazioni",
+      "url": "/#contact",
+      "icons": [
+        {
+          "src": "/icons/shortcut-contatti-96x96.webp",
+          "sizes": "96x96",
+          "type": "image/webp"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/screenshot-mobile-1.webp",
+      "sizes": "540x720",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La nostra homepage con i prodotti in evidenza"
+    },
+    {
+      "src": "/screenshots/screenshot-mobile-2.webp",
+      "sizes": "540x720",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Sezione dedicata ai servizi per l'ingrosso HORECA"
+    },
+    {
+      "src": "/screenshots/screenshot-desktop-1.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Visualizzazione del sito su desktop"
+    }
+  ]
+}

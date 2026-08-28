@@ -1,0 +1,129 @@
+---
+// Header fisso identico al React. Li' si nascondeva scorrendo giu' e
+// ricompariva salendo: qui la stessa cosa con animation-timeline: scroll(),
+// che gira sul compositor invece che su un listener di scroll.
+const tedesco = Astro.url.pathname.startsWith('/de')
+---
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href={tedesco ? "/de/#hero" : "#hero"} class="marchio flex items-center" aria-label="Bottamedi">
+        <img src="/logo-bottamedi.webp"
+             srcset="/logo-bottamedi-288w.webp 288w, /logo-bottamedi.webp 1536w"
+             sizes="144px"
+             alt="Bottamedi Logo" width="144" height="96" fetchpriority="high" decoding="sync"
+             class="h-24 w-auto object-contain" />
+      </a>
+      <div class="flex items-center space-x-4">
+        <a href={tedesco ? '/' : '/de/'}
+           class="lingua flex items-center space-x-3 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white/90 transition-all duration-300"
+           title={tedesco ? 'Zur italienischen Version wechseln' : 'Passa alla versione tedesca'}>
+          <span class="text-2xl">{tedesco ? '🇩🇪' : '🇮🇹'}</span>
+          <span class="font-medium text-sm">{tedesco ? 'DE' : 'IT'}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* --- TELEFONO: l'header serve solo sull'hero ---
+     Piu' in basso c'e' il dock, che fa la stessa cosa meglio. */
+  @media (max-width: 1023px) {
+    #site-header {
+      background: transparent;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    #site-header::before { display: none; }
+    /* Appena si lascia l'hero l'header sparisce: subentra il dock */
+    #site-header.giu { opacity: 0; pointer-events: none; transform: translateY(-100%); }
+    /* Sul video il logo si legge con una semplice ombra */
+    #site-header .marchio img { filter: drop-shadow(0 2px 10px rgba(0,0,0,.55)); }
+    /* Sull'hero il selettore lingua sta qui, ben visibile sul video.
+       Piu' in basso l'header sparisce e il cambio lingua e' nel dock. */
+    .lingua {
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.25);
+      transition: transform .2s ease, background .3s ease;
+    }
+    .lingua:active { transform: scale(.95); }
+  }
+
+  /* --- DESKTOP: fascia verde scura dietro al logo --- */
+  @media (min-width: 1024px) {
+    /* Sull'hero la fascia e' chiara e leggera: sotto c'e' il video e
+       si deve vedere. Basta una velatura verde tenue perche' il logo
+       resti leggibile. */
+    #site-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(240,253,244,.55) 0%,
+        rgba(220,252,231,.28) 60%,
+        rgba(220,252,231,0) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    #site-header.giu::before { opacity: 0; }
+    #site-header.giu {
+      background: linear-gradient(to right, rgba(12,42,24,.96) 0%, rgba(16,54,32,.9) 26%, rgba(22,70,42,.85) 55%, rgba(26,80,48,.82) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.08), 0 2px 14px rgba(0,0,0,.18);
+    }
+    /* Si nasconde scorrendo giu' e ricompare salendo */
+    #site-header.via { transform: translateY(-100%); }
+
+    .lingua {
+      background: rgba(20,60,35,.35);
+      color: #fff;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.25);
+      transition: transform .2s ease, background .3s ease;
+    }
+    .lingua:hover { background: rgba(20,60,35,.5); transform: scale(1.05); }
+    .lingua:active { transform: scale(.95); }
+    /* Scorrendo, sulla fascia verde scura, torna chiaro */
+    #site-header.giu .lingua { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.2); }
+    #site-header.giu .lingua:hover { background: rgba(255,255,255,.3); }
+  }
+
+  /* Il logo resta quello originale, coi suoi colori. */
+  /* Il logo resta l'originale. Sull'hero chiaro serve un'ombra piu'
+     marcata perche' la scritta bianca si stacchi. */
+  #site-header .marchio img {
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 2px 10px rgba(0,0,0,.4));
+    transition: filter .3s ease;
+  }
+  #site-header.giu .marchio img { filter: drop-shadow(0 2px 8px rgba(0,0,0,.3)); }
+  #site-header { transition: transform .35s ease-in-out, background .3s ease, box-shadow .3s ease, opacity .3s ease; }
+</style>
+
+<script is:inline>
+  // L'header si nasconde scorrendo verso il basso e ricompare salendo,
+  // come nel sito attuale: piu' spazio per leggere sul telefono.
+  (function () {
+    var h = document.getElementById('site-header')
+    if (!h) return
+    var ultimo = window.scrollY, atteso = false
+    function guarda() {
+      atteso = false
+      var y = window.scrollY
+      if (Math.abs(y - ultimo) < 5) return
+      h.classList.toggle('via', y > ultimo && y > 150)
+      h.classList.toggle('giu', y > 40)
+      ultimo = y
+    }
+    addEventListener('scroll', function () {
+      if (atteso) return
+      atteso = true
+      requestAnimationFrame(guarda)
+    }, { passive: true })
+  })()
+</script>

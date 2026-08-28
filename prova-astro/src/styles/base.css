@@ -1,0 +1,301 @@
+/* Valori copiati dal sito React: easing [0.25,0.46,0.45,0.94],
+   spostamento y 20px, durata 0.6s, stagger 0.1s, margine -80px.
+   Qui girano sul compositor invece che in framer-motion. */
+:root {
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Molla stiffness 400 / damping 17 campionata dall'equazione reale */
+  --spring: linear(0, 0.1841, 0.5615, 0.9209, 1.1495, 1.2279, 1.1955, 1.1097, 1.0223, 0.9635, 0.9401, 0.9459, 0.9686, 0.9944, 1.0142, 1.0243, 1.0254, 1.0209, 1.0143, 1.0083, 1.0041, 1.0016, 1.0004, 1);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: Inter, system-ui, sans-serif; color: #171717; overflow-x: hidden; }
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Ingresso in vista: l'animazione parte quando l'elemento entra
+   nello schermo e si conclude da sola, sempre alla stessa velocita'.
+   E' il comportamento del sito attuale (useInView + triggerOnce):
+   fermandosi a meta' scroll non resta nulla in sospeso.
+   La classe .visto la aggiunge un IntersectionObserver. */
+.reveal, .zoom-in, .spunta-su, .icona-gira, .parole > span, .badge-anno {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .zoom-in, .spunta-su, .icona-gira, .parole > span, .badge-anno {
+    opacity: 1; animation: none !important; transform: none !important;
+  }
+}
+
+/* Senza JavaScript il contenuto si vede comunque */
+.no-js .reveal, .no-js .zoom-in, .no-js .spunta-su,
+.no-js .icona-gira, .no-js .parole > span, .no-js .badge-anno { opacity: 1; }
+
+.reveal.visto {
+  animation: reveal-up .6s var(--ease) both;
+}
+.reveal-l.visto { animation-name: reveal-left; }
+.reveal-r.visto { animation-name: reveal-right; }
+
+/* Nelle griglie ogni elemento parte 100ms dopo il precedente, come
+   il delay index*0.1 del sito attuale. */
+.stagger > *.visto              { animation-delay: 0ms }
+.stagger > *:nth-child(2).visto { animation-delay: 100ms }
+.stagger > *:nth-child(3).visto { animation-delay: 200ms }
+.stagger > *:nth-child(4).visto { animation-delay: 300ms }
+.stagger > *:nth-child(5).visto { animation-delay: 400ms }
+.stagger > *:nth-child(6).visto { animation-delay: 500ms }
+.stagger > *:nth-child(7).visto { animation-delay: 600ms }
+.stagger > *:nth-child(8).visto { animation-delay: 700ms }
+
+@keyframes reveal-up    { from { opacity:0; transform: translate3d(0,30px,0) }  to { opacity:1; transform:none } }
+@keyframes reveal-left  { from { opacity:0; transform: translate3d(-60px,0,0) } to { opacity:1; transform:none } }
+@keyframes reveal-right { from { opacity:0; transform: translate3d(60px,0,0) }  to { opacity:1; transform:none } }
+
+/* Le foto si assestano da leggermente ingrandite */
+.zoom-in.visto { animation: zoom-entra .7s var(--ease-out-expo) both; }
+@keyframes zoom-entra { from { opacity: .6; scale: 1.08 } to { opacity: 1; scale: 1 } }
+
+/* Le card spuntano con la molla */
+.spunta-su.visto { animation: spunta-entra .5s var(--ease) both; }
+@keyframes spunta-entra { from { opacity: 0; transform: translateY(30px) scale(.95) } to { opacity: 1; transform: none } }
+
+/* Le emoji ruotano entrando */
+.icona-gira.visto { animation: icona-entra .45s var(--spring) both; }
+@keyframes icona-entra { from { opacity: 0; transform: scale(0) rotate(-20deg) } to { opacity: 1; transform: none } }
+
+/* I titoli entrano parola per parola, 70ms l'una: gli stessi valori
+   del sito attuale. */
+.parole > span.visto { animation: parola-su .5s cubic-bezier(.22,1,.36,1) both; }
+.parole > span:nth-child(1).visto { animation-delay: 0ms }
+.parole > span:nth-child(2).visto { animation-delay: 70ms }
+.parole > span:nth-child(3).visto { animation-delay: 140ms }
+.parole > span:nth-child(4).visto { animation-delay: 210ms }
+.parole > span:nth-child(5).visto { animation-delay: 280ms }
+.parole > span:nth-child(6).visto { animation-delay: 350ms }
+.parole > span:nth-child(7).visto { animation-delay: 420ms }
+.parole > span:nth-child(8).visto { animation-delay: 490ms }
+@keyframes parola-su { from { opacity: 0; transform: translateY(.4em) } to { opacity: 1; transform: none } }
+
+/* Il badge dell'anno spunta da zero (0.5s, ritardo index*0.2 + 0.3s) */
+.badge-anno.visto { animation: badge-spunta .5s var(--ease) both; }
+@keyframes badge-spunta { from { opacity: 0; scale: 0 } to { opacity: 1; scale: 1 } }
+
+/* Scrollbar discreta, in tono col sito */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #f5f5f5; }
+  ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 999px; border: 2px solid #f5f5f5; }
+  ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+}
+
+::selection { background: rgba(34,197,94,.25); }
+/* Contorno di messa a fuoco a doppio strato: il verde da solo
+   sparisce sui pulsanti verdi del dock e sui gradienti. Il bordo
+   bianco esterno lo stacca da qualunque fondo. */
+:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.9);
+}
+
+/* Titoli con sfumatura verde->ambra, come nel sito attuale.
+   In una classe invece che inline: le utility di Tailwind non la
+   sovrascrivono e il colore resta quello voluto. */
+.grad-storia {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #f59e0b 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* Finche' i font Google non arrivano, il testo si vede lo stesso con i
+   font di sistema: display=swap lo consente, e queste metriche di
+   ripiego evitano che le righe si spostino al cambio (CLS). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');
+  ascent-override: 90%; descent-override: 22.43%; line-gap-override: 0%; size-adjust: 107%;
+}
+@font-face {
+  font-family: 'Playfair Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Times');
+  ascent-override: 96%; descent-override: 22%; line-gap-override: 0%; size-adjust: 111%;
+}
+body { font-family: Inter, 'Inter Fallback', system-ui, sans-serif; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', 'Playfair Fallback', Georgia, serif; }
+
+/* ---------------------------------------------------------------
+   Rifiniture che il sito attuale non ha. Sono tutte proprieta' che
+   il browser calcola sul compositor (transform, opacity, filter):
+   aggiungono profondita' senza costare nulla in prestazioni.
+   --------------------------------------------------------------- */
+
+/* Ombra piu' morbida e diffusa sotto le card sollevate: due ombre
+   sovrapposte invece di una, come nella luce vera. */
+.shadow-lg:hover, .shadow-md:hover {
+  box-shadow:
+    0 2px 8px -2px rgb(23 23 23 / 0.08),
+    0 18px 40px -12px rgb(23 23 23 / 0.18);
+}
+
+/* I pulsanti principali si schiacciano appena alla pressione: da'
+   la sensazione fisica del tocco, che su telefono si sente. */
+a[class*="bg-gradient-to-r"]:active,
+button[class*="bg-gradient-to-r"]:active { scale: .97; }
+
+/* ---- Parallasse: gli sfondi si muovono piu' lenti del contenuto ----
+   Stessi valori del sito attuale (banchetto 20px, storia -30px).
+   Sono trasformazioni: girano sulla scheda video, non sul processore. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* La foto grande del banchetto scorre appena piu' lenta */
+    #dettaglio > .container > div:first-child img {
+      animation: para-lenta linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    /* Gli aloni sfocati si spostano in senso contrario: e' quello che
+       da' la sensazione di spazio dietro al contenuto. */
+    #about > div:first-child, #products > div:first-child, #wholesale > div:first-child {
+      animation: para-alone-giu linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    #about > div:nth-child(2), #products > div:nth-child(2), #wholesale > div:nth-child(2) {
+      animation: para-alone-su linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    #dettaglio > div:first-child, #dettaglio > div:nth-child(2) {
+      animation: para-alone-giu linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes para-lenta      { from { translate: 0 -20px } to { translate: 0 20px } }
+@keyframes para-alone-giu  { from { translate: 0 -40px } to { translate: 0 40px } }
+@keyframes para-alone-su   { from { translate: 0 40px }  to { translate: 0 -40px } }
+
+/* Parallasse dell'hero: lo stato lo scrive un piccolo script su una
+   variabile CSS, perche' le timeline di scorrimento non attraversano
+   l'overflow:hidden dell'hero. Il movimento resta comunque una
+   trasformazione, quindi gira sulla scheda video. */
+.hero-parallasse {
+  transform: translateY(calc(var(--para, 0) * 60px));
+  opacity: calc(1 - var(--para, 0) * 0.6);
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallasse { transform: none; opacity: 1 }
+}
+
+
+/* =========================================================
+   Animazioni allo scroll: nel sito attuale ogni sezione ha
+   il suo ingresso, non solo uno spostamento verticale.
+   Tutte girano sul compositor (transform, opacity, filter).
+   ========================================================= */
+
+/* --- Una riga sottile si allarga sotto i titoli di sezione --- */
+.riga-sotto { position: relative; }
+.riga-sotto::after {
+  content: ''; position: absolute; left: 50%; bottom: -.6rem;
+  width: 5rem; height: 3px; border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #0ea5e9);
+  translate: -50% 0; scale: 0 1; transform-origin: center;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .riga-sotto::after {
+      animation-name: riga-cresce;
+      animation-duration: .6s;
+      animation-timing-function: cubic-bezier(.16,1,.3,1);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 40%;
+    }
+  }
+}
+@supports not (animation-timeline: view()) { .riga-sotto::after { scale: 1 1 } }
+@keyframes riga-cresce { to { scale: 1 1 } }
+
+
+/* Le sezioni hanno overflow:hidden per contenere gli aloni sfocati,
+   ma cosi' le animazioni legate allo scroll misurano rispetto alla
+   sezione invece che allo schermo, e risultano gia' finite.
+   clip-path taglia allo stesso modo senza creare un contenitore di
+   scorrimento, quindi le timeline tornano a funzionare. */
+@supports (animation-timeline: view()) {
+  #about, #dettaglio, #services, #products, #wholesale, #contact {
+    overflow: visible;
+    clip-path: inset(0);
+  }
+}
+
+
+/* In modalita' contrasto elevato di Windows i titoli con testo
+   trasparente su gradiente sparirebbero del tutto: qui tornano
+   a essere testo normale, leggibile. */
+@media (forced-colors: active) {
+  .grad-storia,
+  [class*="bg-clip-text"] {
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+    background: none;
+  }
+  .tasto, .pannello, .faq, .art { border: 1px solid CanvasText; }
+}
+
+/* Lo scorrimento morbido su una pagina di 12.000px e' esattamente
+   il movimento che chi soffre di vertigini vuole evitare: tutto il
+   resto del sito lo rispetta gia'. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+
+/* ---- Passaggio fra italiano e tedesco ----
+   Sono due pagine diverse, ma il browser puo' incrociarle invece di
+   sbatterne una al posto dell'altra: View Transitions, native, senza
+   JavaScript. Dove non sono supportate il cambio resta quello di
+   sempre, quindi non si rompe nulla. */
+@view-transition { navigation: auto; }
+
+/* Il testo si scambia con una dissolvenza, mentre le parti che restano
+   uguali (foto, sfondi, header) non si muovono: da' l'impressione che
+   sia la stessa pagina a cambiare lingua, non un sito nuovo. */
+::view-transition-old(root) {
+  animation: lingua-esce .28s cubic-bezier(.4,0,1,1) both;
+}
+::view-transition-new(root) {
+  animation: lingua-entra .38s cubic-bezier(0,0,.2,1) both;
+}
+@keyframes lingua-esce  { to   { opacity: 0; transform: translateY(-8px) } }
+@keyframes lingua-entra { from { opacity: 0; transform: translateY(10px) } }
+
+/* Il logo e la fascia restano fermi durante il passaggio: sono gli
+   elementi che dicono "sei sempre sullo stesso sito". */
+#site-header { view-transition-name: fascia; }
+.marchio img { view-transition-name: marchio; }
+
+/* Il selettore lingua fa un mezzo giro: si capisce che e' lui ad aver
+   causato il cambio. */
+.lingua { view-transition-name: lingua; }
+::view-transition-old(lingua) { animation: lingua-gira-via .3s ease-in both; }
+::view-transition-new(lingua) { animation: lingua-gira-qui .34s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes lingua-gira-via { to   { opacity: 0; transform: rotateY(90deg) } }
+@keyframes lingua-gira-qui { from { opacity: 0; transform: rotateY(-90deg) } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

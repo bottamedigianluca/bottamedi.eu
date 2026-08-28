@@ -1,0 +1,330 @@
+[
+ {
+  "id": "fruits",
+  "title": "Frutta Fresca",
+  "shortDesc": "Varietà di stagione dal Trentino e oltre",
+  "description": "La nostra frutta viene selezionata alle prime ore del mattino dai migliori produttori del Trentino Alto Adige e da fornitori selezionati in tutta Italia.",
+  "longDescription": "Ogni giorno iniziamo la nostra giornata controllando personalmente ogni cassetta di frutta che arriva al nostro deposito. Dalle famose mele Melinda del Trentino agli agrumi siciliani, dalla frutta esotica di stagione ai piccoli frutti di montagna, garantiamo sempre la massima freschezza e qualità. La nostra esperienza di 50 anni ci permette di selezionare solo i prodotti migliori per i nostri clienti.",
+  "icon": "🍎",
+  "color": "from-red-500 to-orange-500",
+  "image": "/images/melinda_golden.webp",
+  "products": [
+   {
+    "n": "Mele Melinda DOP",
+    "s": "Tutto l'anno",
+    "o": "Val di Non"
+   },
+   {
+    "n": "Kiwi Gold Premium",
+    "s": "Ott-Apr",
+    "o": "Nuova Zelanda"
+   },
+   {
+    "n": "Pesche & Albicocche",
+    "s": "Giu-Set",
+    "o": "Emilia Romagna"
+   },
+   {
+    "n": "Uva da tavola Italia",
+    "s": "Ago-Nov",
+    "o": "Puglia/Sicilia"
+   },
+   {
+    "n": "Agrumi Premium",
+    "s": "Nov-Apr",
+    "o": "Sicilia/Calabria"
+   },
+   {
+    "n": "Frutti di bosco",
+    "s": "Mag-Set",
+    "o": "Val di Sole"
+   },
+   {
+    "n": "Pere Williams",
+    "s": "Lug-Ott",
+    "o": "Val di Non"
+   },
+   {
+    "n": "Fragole di montagna",
+    "s": "Mar-Giu",
+    "o": "Altopiani trentini"
+   },
+   {
+    "n": "Susine Regina Claudia",
+    "s": "Lug-Set",
+    "o": "Trentino"
+   },
+   {
+    "n": "Ciliegie Duroni",
+    "s": "Mag-Lug",
+    "o": "Vignola/Trentino"
+   },
+   {
+    "n": "Avocado",
+    "s": "Tutto l'anno",
+    "o": "Spagna/Perù"
+   },
+   {
+    "n": "Ananas",
+    "s": "Tutto l'anno",
+    "o": "Costa Rica"
+   },
+   {
+    "n": "Banane",
+    "s": "Tutto l'anno",
+    "o": "Ecuador"
+   },
+   {
+    "n": "Meloni",
+    "s": "Giu-Set",
+    "o": "Mantova/Sicilia"
+   },
+   {
+    "n": "Angurie",
+    "s": "Giu-Ago",
+    "o": "Italia"
+   },
+   {
+    "n": "Mele Pink Lady",
+    "s": "Nov-Giu",
+    "o": "Val di Non"
+   },
+   {
+    "n": "Limoni e Arance",
+    "s": "Nov-Apr",
+    "o": "Sicilia"
+   }
+  ],
+  "features": [
+   {
+    "i": "🌅",
+    "t": "Selezione Mattutina",
+    "d": "Controllo qualità alle prime ore"
+   },
+   {
+    "i": "❄️",
+    "t": "Catena del Freddo",
+    "d": "Conservazione ottimale garantita"
+   },
+   {
+    "i": "🏔️",
+    "t": "Prodotti Alpini",
+    "d": "Specialità del territorio trentino"
+   },
+   {
+    "i": "📦",
+    "t": "Packaging Curato",
+    "d": "Confezionamento per preservare la freschezza"
+   }
+  ],
+  "velo": "from-red-500 to-orange-500 opacity-75",
+  "bottone": "from-orange-500 to-red-500"
+ },
+ {
+  "id": "vegetables",
+  "title": "Verdure Fresche",
+  "shortDesc": "Dal campo alla tavola in 24 ore",
+  "description": "Le verdure arrivano dai campi del Trentino e del Veneto. Quando un ortaggio è di stagione qui, è quello che trovi sul banco.",
+  "longDescription": "Collaboriamo direttamente con i migliori agricoltori del territorio per offrire verdure di stagione sempre fresche e saporite. I nostri famosi pomodori cuore di bue, le zucche di Mantova, i cavoli verza del Trentino e tutte le verdure a foglia verde vengono selezionate una per una. Privilegiamo sempre i prodotti a chilometro zero quando possibile, per ridurre l'impatto ambientale e garantire la massima freschezza.",
+  "icon": "🥬",
+  "color": "from-green-500 to-emerald-500",
+  "image": "/images/pomodori_cuore_bue.webp",
+  "products": [
+   {
+    "n": "Pomodori Cuore di Bue",
+    "s": "Mag-Set",
+    "o": "Trentino"
+   },
+   {
+    "n": "Zucche di Mantova",
+    "s": "Set-Feb",
+    "o": "Lombardia"
+   },
+   {
+    "n": "Insalate Miste",
+    "s": "Tutto l'anno",
+    "o": "Veneto"
+   },
+   {
+    "n": "Cavoli e Verze",
+    "s": "Ott-Mar",
+    "o": "Trentino"
+   },
+   {
+    "n": "Asparagi Bianchi",
+    "s": "Mar-Giu",
+    "o": "Zambana/Lungo Adige"
+   },
+   {
+    "n": "Radicchio di Treviso",
+    "s": "Nov-Feb",
+    "o": "Veneto"
+   },
+   {
+    "n": "Patate di montagna",
+    "s": "Ago-Mar",
+    "o": "Altopiani trentini"
+   },
+   {
+    "n": "Melanzane viola",
+    "s": "Giu-Set",
+    "o": "Trentino/Veneto"
+   },
+   {
+    "n": "Zucchine tonde",
+    "s": "Mag-Set",
+    "o": "Valle dei Laghi"
+   },
+   {
+    "n": "Pomodori San Marzano",
+    "s": "Lug-Set",
+    "o": "Campania"
+   }
+  ],
+  "features": [
+   {
+    "i": "🚚",
+    "t": "Filiera Corta",
+    "d": "Dal produttore in massimo 24 ore"
+   },
+   {
+    "i": "🌱",
+    "t": "Coltivazione Tradizionale",
+    "d": "Metodi rispettosi dell'ambiente"
+   },
+   {
+    "i": "📍",
+    "t": "Km Zero",
+    "d": "Priorità ai produttori locali del Trentino"
+   },
+   {
+    "i": "🧺",
+    "t": "Varietà Stagionali",
+    "d": "Seguiamo i ritmi naturali delle stagioni"
+   }
+  ],
+  "velo": "from-green-500 to-emerald-500 opacity-75",
+  "bottone": "from-green-500 to-emerald-600"
+ },
+ {
+  "id": "specialties",
+  "title": "Specialità Locali",
+  "shortDesc": "Vini, succhi, confetture e prodotti tipici trentini",
+  "description": "Prodotti che vengono dalle valli qui intorno: mele della Val di Non, asparagi di Zambana, piccoli frutti di montagna, castagne e noci in autunno.",
+  "longDescription": "Dalle valli qui intorno arrivano mele Melinda e Pink Lady dalla Val di Non, asparagi di Zambana in primavera, piccoli frutti di montagna d'estate, castagne e noci in autunno. Lavoriamo con produttori che conosciamo di persona.",
+  "icon": "🏔️",
+  "color": "from-blue-500 to-indigo-500",
+  "image": "/images/kiwi-cuore.webp",
+  "products": [
+   {
+    "n": "Mele Melinda DOP",
+    "s": "Set-Lug",
+    "o": "Val di Non"
+   },
+   {
+    "n": "Pere Williams",
+    "s": "Ago-Nov",
+    "o": "Val di Non"
+   },
+   {
+    "n": "Piccoli Frutti",
+    "s": "Giu-Set",
+    "o": "Val di Sole"
+   },
+   {
+    "n": "Erbe Aromatiche Alpine",
+    "s": "Mar-Set",
+    "o": "Altopiani"
+   },
+   {
+    "n": "Castagne",
+    "s": "Set-Nov",
+    "o": "Valsugana"
+   },
+   {
+    "n": "Noci della Valle",
+    "s": "Set-Mar",
+    "o": "Valle dell'Adige"
+   },
+   {
+    "n": "Funghi Porcini",
+    "s": "Set-Nov",
+    "o": "Boschi trentini"
+   },
+   {
+    "n": "Mirtilli di montagna",
+    "s": "Lug-Set",
+    "o": "Sopra i 1000m"
+   },
+   {
+    "n": "Lamponi selvatici",
+    "s": "Giu-Ago",
+    "o": "Val di Fiemme"
+   },
+   {
+    "n": "More di rovo",
+    "s": "Ago-Set",
+    "o": "Valli alpine"
+   },
+   {
+    "n": "Vini del Trentino",
+    "s": "Tutto l'anno",
+    "o": "Cantine locali"
+   },
+   {
+    "n": "Succhi di mela",
+    "s": "Tutto l'anno",
+    "o": "Val di Non"
+   },
+   {
+    "n": "Confetture artigianali",
+    "s": "Tutto l'anno",
+    "o": "Produttori trentini"
+   },
+   {
+    "n": "Frutta disidratata",
+    "s": "Tutto l'anno",
+    "o": "Selezione propria"
+   },
+   {
+    "n": "Frutta secca e semi",
+    "s": "Tutto l'anno",
+    "o": "Selezione propria"
+   },
+   {
+    "n": "Sottoli e conserve",
+    "s": "Tutto l'anno",
+    "o": "Produttori locali"
+   },
+   {
+    "n": "Aceto e olio",
+    "s": "Tutto l'anno",
+    "o": "Trentino e Italia"
+   }
+  ],
+  "features": [
+   {
+    "i": "🏅",
+    "t": "Certificazioni DOP",
+    "d": "Prodotti a denominazione protetta"
+   },
+   {
+    "i": "🌸",
+    "t": "Varietà Antiche",
+    "d": "Frutti tradizionali recuperati"
+   },
+   {
+    "i": "⛰️",
+    "t": "Alta Montagna",
+    "d": "Prodotti coltivati oltre i 1000m"
+   },
+   {
+    "i": "🤝",
+    "t": "Piccoli Produttori",
+    "d": "Sosteniamo l'agricoltura familiare"
+   }
+  ],
+  "velo": "from-blue-500 to-indigo-500 opacity-75",
+  "bottone": "from-blue-500 to-indigo-600"
+ }
+]

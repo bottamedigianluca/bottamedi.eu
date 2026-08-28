@@ -1,0 +1,124 @@
+---
+// Unico punto del sito che ha bisogno di JavaScript: il consenso GDPR
+// deve ricordare la scelta e comandare gtag. Nel React erano ~200 righe
+// di componente; qui bastano poche righe inline, con la stessa chiave di
+// localStorage ('bottamedi-cookie-consent') usata dal sito attuale.
+---
+
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[60] hidden p-3 sm:p-4" role="dialog" aria-label="Preferenze cookie" aria-live="polite">
+  <div class="mx-auto max-w-2xl bg-white/95 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl">
+    <div class="px-4 sm:px-5 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <div class="flex-1">
+          <h2 class="flex items-center gap-2 text-base font-bold text-gray-900 mb-1">
+            <span aria-hidden="true">🍪</span> Utilizziamo i Cookie
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Cookie tecnici e, con il tuo consenso, di profilazione.
+            <a href="#legal" class="underline hover:text-green-700">Privacy Policy</a>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 sm:flex-shrink-0">
+          <button type="button" data-cookie="settings"
+                  class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+            Impostazioni
+          </button>
+          <button type="button" data-cookie="reject"
+                  class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors">
+            Rifiuta
+          </button>
+          <button type="button" data-cookie="accept"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-green-500 to-green-600 shadow-md hover:shadow-lg transition-all">
+            Accetta
+          </button>
+        </div>
+      </div>
+
+      <!-- Scelta per categoria: si apre da "Impostazioni". I cookie
+           tecnici non sono disattivabili perche' servono al sito. -->
+      <div id="cookie-scelte" class="hidden mt-4 pt-4 border-t border-gray-200 space-y-2.5">
+        <label class="flex items-start gap-3 text-xs sm:text-sm">
+          <input type="checkbox" checked disabled class="mt-0.5 w-4 h-4 accent-green-600 opacity-60" />
+          <span>
+            <span class="font-semibold text-gray-900">Tecnici</span> <span class="text-gray-400">(sempre attivi)</span><br />
+            <span class="text-gray-500">Essenziali per il funzionamento del sito</span>
+          </span>
+        </label>
+        <label class="flex items-start gap-3 text-xs sm:text-sm cursor-pointer">
+          <input type="checkbox" id="ck-analytics" class="mt-0.5 w-4 h-4 accent-green-600" />
+          <span>
+            <span class="font-semibold text-gray-900">Statistiche</span><br />
+            <span class="text-gray-500">Ci aiutano a migliorare il sito (Google Analytics)</span>
+          </span>
+        </label>
+        <label class="flex items-start gap-3 text-xs sm:text-sm cursor-pointer">
+          <input type="checkbox" id="ck-marketing" class="mt-0.5 w-4 h-4 accent-green-600" />
+          <span>
+            <span class="font-semibold text-gray-900">Marketing</span><br />
+            <span class="text-gray-500">Per annunci personalizzati e remarketing</span>
+          </span>
+        </label>
+        <button type="button" data-cookie="save"
+                class="w-full mt-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gray-800 hover:bg-gray-900 transition-colors">
+          Salva le mie preferenze
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'bottamedi-cookie-consent'
+    var el = document.getElementById('cookie-banner')
+    if (!el) return
+    var saved = null
+    try { saved = localStorage.getItem(KEY) } catch (e) {}
+    // Mostrato dopo la prima pittura: comparendo subito diventerebbe
+    // l'elemento piu' grande della pagina e falserebbe l'LCP, che e' una
+    // delle metriche con cui Google valuta il sito.
+    if (!saved) {
+      requestAnimationFrame(function () {
+        setTimeout(function () { el.classList.remove('hidden') }, 1200)
+      })
+    }
+
+    function decidi(statistiche, marketing) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          necessary: true, analytics: !!statistiche, marketing: !!marketing,
+          timestamp: new Date().toISOString(),
+        }))
+      } catch (e) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          analytics_storage: statistiche ? 'granted' : 'denied',
+          ad_storage: marketing ? 'granted' : 'denied',
+        })
+        window.gtag('event', 'cookie_consent', {
+          consent_type: (statistiche && marketing) ? 'accept_all' : (statistiche || marketing) ? 'partial' : 'reject',
+        })
+      }
+      el.classList.add('hidden')
+    }
+
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cookie]')
+      if (!b) return
+      var azione = b.getAttribute('data-cookie')
+
+      if (azione === 'settings') {
+        var pannello = document.getElementById('cookie-scelte')
+        pannello.classList.toggle('hidden')
+        return
+      }
+      if (azione === 'save') {
+        var an = document.getElementById('ck-analytics')
+        var mk = document.getElementById('ck-marketing')
+        decidi(an && an.checked, mk && mk.checked)
+        return
+      }
+      decidi(azione === 'accept', azione === 'accept')
+    })
+  })()
+</script>

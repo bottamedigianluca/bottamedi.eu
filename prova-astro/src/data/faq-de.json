@@ -1,0 +1,26 @@
+[
+ {
+  "id": "orari",
+  "icona": "🕖",
+  "q": "Wann habt ihr geöffnet?",
+  "a": "Der Verkaufsstand in der Via Cavalleggeri Udine ist von Montag bis Samstag von 7.00 bis 19.30 Uhr geöffnet, Sonntag Ruhetag. Für den Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47 erreichen Sie uns unter 0461 602534."
+ },
+ {
+  "id": "prezzi",
+  "icona": "🤝",
+  "q": "Warum sind eure Preise so günstig?",
+  "a": "Weil wir direkt einkaufen, ohne Zwischenhändler: am Großmarkt in Verona, wo wir die Ware persönlich Kiste für Kiste aussuchen, und bei den Bauern aus der Umgebung für die saisonalen Produkte aus der Gegend. Zwischen Erzeuger und Verkaufsstand steht kein weiterer Großhändler – und das merkt man beim Preis, bei gleicher Qualität."
+ },
+ {
+  "id": "km0",
+  "icona": "🏔️",
+  "q": "Führt ihr auch Produkte aus der Gegend?",
+  "a": "Ja. Ein Teil des Sortiments kommt von Bauern und Erzeugern aus der Rotaliana-Ebene, dem Nonstal und den umliegenden Tälern, direkt und ohne Zwischenstufen: Äpfel von Melinda und Pink Lady, Spargel aus Zambana, Beeren aus den Bergen, im Herbst Kastanien und Nüsse, Gemüse aus den Tälern. Alles andere, was im Trentino nicht wächst, suchen wir persönlich am Großmarkt in Verona aus."
+ },
+ {
+  "id": "consegne",
+  "icona": "🚚",
+  "q": "Wohin liefert ihr an Gastronomie und Hotellerie?",
+  "a": "In die gesamte Rotaliana-Ebene, in die Provinz Trient und ins Südtiroler Unterland bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll. Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien. Auskunft unter 0461 602534."
+ }
+]

@@ -1,0 +1,367 @@
+---
+// Come nel sito attuale ci sono due impaginazioni distinte:
+//  - desktop: tre card in alto che fanno da selettore, e sotto un
+//    pannello con i prodotti in griglia (niente elenchi a tendina)
+//  - telefono: le tre categorie una sotto l'altra, con l'elenco che
+//    si apre a tendina
+// La scelta e' fatta con dei radio + :has(), senza JavaScript.
+import it from '../data/it.json'
+import de from '../data/de.json'
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const t = lang === 'de' ? de.prodotti : it.prodotti
+const categorie = t.categories
+
+// Le etichette dell'interfaccia nelle due lingue
+const L = lang === 'de'
+  ? { plus: 'Unsere Stärken:', esempi: 'Beispiele unserer Auswahl:',
+      nota: '*Verfügbarkeit je nach Saison, Qualität und Markt',
+      scopri: 'Alle Sorten entdecken', chiudi: 'Liste schließen',
+      vieni: 'Überzeugen Sie sich selbst',
+      visita: 'Kommen Sie an unserem Verkaufsstand in der Via Cavalleggeri Udine in Mezzolombardo vorbei – wir beraten Sie gern, mit 50 Jahren Erfahrung.',
+      cta1: 'Verkaufsstand besuchen', cta2: 'Zum Großhandel',
+      punti: [{e:'🌅',t:'Morgendliche Auswahl',d:'Frische Produkte in den frühen Stunden'},
+              {e:'🏔️',t:'Trentiner Gebiet',d:'Produkte aus den nahen Tälern'},
+              {e:'👨‍👩‍👧‍👦',t:'Seit 1974',d:'3 Generationen Erfahrung'},
+              {e:'⭐',t:'Garantierte Qualität',d:'Hohe Standards seit 50 Jahren'}] }
+  : { plus: 'I nostri plus:', esempi: 'Esempi della nostra selezione:',
+      nota: '*Disponibilità variabile secondo stagione, qualità e mercato',
+      scopri: 'Scopri tutte le varietà', chiudi: "Chiudi l'elenco",
+      vieni: 'Vieni a Scoprire la Qualità Bottamedi',
+      visita: 'Visita il nostro banchetto in Via Cavalleggeri Udine a Mezzolombardo e lasciati guidare dalla nostra esperienza di 50 anni.',
+      cta1: 'Visita il Banchetto', cta2: 'Servizio Ingrosso',
+      punti: [{e:'🌅',t:'Selezione Mattutina',d:'Prodotti freschi alle prime ore'},
+              {e:'🏔️',t:'Territorio Trentino',d:'Prodotti delle valli vicine'},
+              {e:'👨‍👩‍👧‍👦',t:'Dal 1974',d:'3 generazioni di esperienza'},
+              {e:'⭐',t:'Qualità Garantita',d:'Standard elevati da 50 anni'}] }
+
+// Il titolo entra parola per parola
+const parole = t.title.split(' ')
+---
+
+<section id="products" class="py-20 lg:py-24 bg-gradient-to-br from-green-50 via-white to-emerald-50 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-72 h-72 bg-green-200/20 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-72 h-72 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center mb-16">
+      <h2 class="reveal text-3xl lg:text-5xl font-bold mb-5">
+        <span class="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent parole">
+          {parole.map((w, i) => <span>{w}{i < parole.length - 1 ? ' ' : ''}</span>)}
+        </span>
+      </h2>
+      <p class="reveal text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+    </div>
+
+    <!-- ===== DESKTOP: tre card selettore + pannello sotto ===== -->
+    <div class="hidden lg:grid lg:grid-cols-3 gap-6 items-start mb-16">
+      {categorie.map((c, i) => {
+        const nome = c.image.replace('/images/', '').replace('.webp', '')
+        return (
+          <label class={`cat cat-${c.id} reveal relative block overflow-hidden rounded-2xl cursor-pointer shadow-lg hover:shadow-xl transition-all duration-250`}
+                 style={`--i:${i}`}>
+            <input type="radio" name="categoria" id={`cat-${c.id}`} class="cat-radio" checked={i === 0}
+                   aria-label={`${lang === "de" ? "Produkte anzeigen" : "Mostra i prodotti"}: ${c.title}`} />
+            <div class="relative h-56 overflow-hidden">
+              <img src={`/images/${nome}-640w.webp`}
+                   srcset={nome === "kiwi-cuore" ? "/images/kiwi-cuore-640w.webp 640w" : `/images/${nome}-640w.webp 640w, /images/${nome}-1024w.webp 1024w`}
+                   sizes="33vw" width="1200" height="900" loading="lazy" decoding="async"
+                   alt={`${c.title} - Bottamedi Mezzolombardo`}
+                   class="absolute inset-0 w-full h-full object-cover zoom-in" />
+              <div class={`absolute inset-0 bg-gradient-to-t ${c.velo}`}></div>
+              <div class="absolute inset-0 flex flex-col justify-end p-5 text-white">
+                <div class="text-3xl mb-2 icona-gira">{c.icon}</div>
+                <h3 class="text-xl font-bold mb-1 drop-shadow-lg">{c.title}</h3>
+                <p class="text-white/90 text-sm drop-shadow mb-2">{c.shortDesc}</p>
+                <!-- I primi due prodotti in anteprima, come nel sito
+                     attuale: si capisce cosa c'e' dentro senza cliccare. -->
+                <div class="flex flex-wrap gap-1.5">
+                  {c.products.slice(0, 2).map((p) => (
+                    <span class="bg-white/20 text-white px-2 py-1 rounded-full text-xs">{p.name}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <span class="spunta absolute top-3 right-3 w-6 h-6 bg-white rounded-full grid place-items-center shadow-lg"><span class="w-3 h-3 bg-green-500 rounded-full"></span></span>
+          </label>
+        )
+      })}
+    </div>
+
+    <!-- Il pannello: i due non scelti restano nella stessa cella, cosi'
+         l'altezza non cambia e nulla si sposta sotto il dito. -->
+    <div class="hidden lg:grid pannelli-cat mb-16">
+      {categorie.map((c) => (
+        <div class={`pannello-cat pannello-${c.id} bg-white rounded-2xl shadow-xl p-6 lg:p-8`}>
+          <div class="flex items-center gap-5 mb-6">
+            <div class={`w-16 h-16 rounded-xl bg-gradient-to-br ${c.bottone} flex items-center justify-center text-2xl flex-shrink-0`}>{c.icon}</div>
+            <div>
+              <h3 class="text-2xl xl:text-3xl font-bold text-gray-900">{c.title}</h3>
+              <p class="text-gray-600">{c.shortDesc}</p>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-lg text-gray-700 leading-relaxed mb-3">{c.description}</p>
+            <p class="text-gray-600 leading-relaxed">{c.longDescription}</p>
+          </div>
+
+          <div class="mb-6">
+            <h4 class="text-xl font-semibold text-gray-900 mb-3">{L.esempi}</h4>
+            <p class="text-sm text-gray-500 mb-4 italic">{L.nota}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              {c.products.map((p, k) => (
+                <div class="prodotto bg-gray-50 rounded-xl p-3 hover:bg-gray-100 transition-colors duration-150" style={`--k:${k}`}>
+                  <h5 class="font-semibold text-gray-900 mb-1 text-sm">{p.name}</h5>
+                  <div class="flex justify-between items-center text-xs gap-2">
+                    <span class="text-gray-600">{p.origin}</span>
+                    <span class="bg-white text-gray-700 px-2 py-1 rounded-full whitespace-nowrap">{p.season}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xl font-semibold text-gray-900 mb-5">{L.plus}</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {c.features.map((f, k) => (
+                <div class="plus flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors duration-150" style={`--k:${k}`}>
+                  <div class="text-2xl">{f.icon}</div>
+                  <div>
+                    <h5 class="font-semibold text-gray-900 mb-1">{f.title}</h5>
+                    <p class="text-gray-600 text-sm">{f.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- ===== TELEFONO: una sotto l'altra, con l'elenco a tendina ===== -->
+    <div class="block lg:hidden space-y-6 mb-16">
+      {categorie.map((c) => {
+        const nome = c.image.replace('/images/', '').replace('.webp', '')
+        return (
+          <article class="reveal bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col">
+            <div class="relative h-52 overflow-hidden">
+              <img src={`/images/${nome}-640w.webp`}
+                   srcset={nome === "kiwi-cuore" ? "/images/kiwi-cuore-640w.webp 640w" : `/images/${nome}-640w.webp 640w, /images/${nome}-1024w.webp 1024w`}
+                   sizes="100vw" width="1200" height="900" loading="lazy" decoding="async"
+                   alt={`${c.title} - Bottamedi Mezzolombardo`}
+                   class="absolute inset-0 w-full h-full object-cover zoom-in" />
+              <div class={`absolute inset-0 bg-gradient-to-t ${c.velo}`}></div>
+              <div class="absolute inset-0 flex flex-col justify-end p-5 text-white">
+                <div class="text-3xl mb-2">{c.icon}</div>
+                <h3 class="text-xl font-bold mb-1">{c.title}</h3>
+                <p class="text-white/90 text-sm">{c.shortDesc}</p>
+              </div>
+            </div>
+
+            <div class="p-5 flex flex-col flex-1">
+              <p class="text-gray-700 leading-relaxed mb-3 text-sm">{c.description}</p>
+              <p class="text-gray-600 leading-relaxed text-xs mb-5">{c.longDescription}</p>
+
+              <h4 class="font-semibold text-gray-900 mb-3 text-sm">{L.plus}</h4>
+              <div class="grid grid-cols-2 gap-2 mb-5">
+                {c.features.map((f) => (
+                  <div class="rounded-xl bg-gray-50 p-3 text-center">
+                    <div class="text-xl mb-1 icona-gira">{f.icon}</div>
+                    <h5 class="font-semibold text-gray-900 mb-1 text-sm">{f.title}</h5>
+                    <p class="text-gray-600 text-xs">{f.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <details class="listino mt-auto">
+                <summary class={`cursor-pointer list-none w-full py-3.5 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r ${c.bottone} shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2.5`}>
+                  <span class="etichetta">
+                    <span class="chiuso">{L.scopri}</span>
+                    <span class="aperto">{L.chiudi}</span>
+                  </span>
+                  <svg class="freccia w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+                <div class="tenda">
+                  <div class="mb-1 px-1">
+                    <p class="text-xs font-semibold text-gray-700">{L.esempi}</p>
+                    <p class="text-[11px] text-gray-400">{L.nota}</p>
+                  </div>
+                  <ul class="min-h-0 mb-3 space-y-1.5 pr-1">
+                    {c.products.map((p, k) => (
+                      <li class="riga flex items-baseline justify-between gap-3 rounded-lg px-3 py-2 bg-gradient-to-r from-gray-50 to-transparent"
+                          style={`--i:${k}`}>
+                        <span class="font-medium text-gray-900 text-sm">{p.name}</span>
+                        <span class="text-gray-500 text-xs whitespace-nowrap">{p.season} · {p.origin}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+
+    <!-- Blocco di chiusura, ripreso dal sito attuale -->
+    <div class="reveal bg-gradient-to-br from-green-50 via-white to-emerald-50 rounded-3xl p-8 lg:p-12 mt-16 border border-green-200 shadow-lg">
+      <div class="text-center mb-8">
+        <h3 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">{L.vieni}</h3>
+        <p class="text-lg text-gray-600 mb-6 max-w-3xl mx-auto">
+          {L.visita}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 stagger">
+        {L.punti.map((v) => (
+          <div class="spunta-su bg-white rounded-2xl p-4 shadow-sm border border-green-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="text-2xl mb-2 text-center icona-gira">{v.e}</div>
+            <h4 class="font-semibold text-gray-900 text-sm text-center mb-1">{v.t}</h4>
+            <p class="text-gray-600 text-xs text-center">{v.d}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#dettaglio" class="inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+          <span>🛒</span><span>{L.cta1}</span>
+        </a>
+        <a href="#wholesale" class="inline-flex items-center justify-center space-x-2 border-2 border-green-500 text-green-700 px-8 py-4 rounded-xl font-semibold hover:bg-green-50 hover:-translate-y-0.5 transition-all duration-300">
+          <span>🏢</span><span>{L.cta2}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Come nei servizi: la selezione della categoria non deve far
+  // saltare la pagina, e nemmeno l'apertura delle tendine su telefono.
+  (function () {
+    document.querySelectorAll('#products .cat').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        e.preventDefault()
+        var radio = card.querySelector('.cat-radio')
+        if (!radio || radio.checked) return
+        var y = window.scrollY
+        radio.checked = true
+        if (window.scrollY !== y) window.scrollTo(0, y)
+        requestAnimationFrame(function () {
+          if (window.scrollY !== y) window.scrollTo(0, y)
+        })
+      })
+    })
+
+    document.querySelectorAll('#products .listino').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        var y = window.scrollY
+        requestAnimationFrame(function () {
+          if (window.scrollY !== y) window.scrollTo(0, y)
+        })
+      })
+    })
+  })()
+</script>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { content: ''; }
+
+  /* --- DESKTOP: selettore a tre card --- */
+  .cat-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  /* Anello verde sulla card scelta, come nel sito attuale
+     (ring-2 ring-offset-1 ring-green-400) */
+  .spunta { opacity: 0; scale: 0; transition: opacity .15s ease, scale .15s cubic-bezier(.2,.9,.3,1.2) }
+  body:has(#cat-fruits:checked) .cat-fruits,
+  body:has(#cat-vegetables:checked) .cat-vegetables,
+  body:has(#cat-specialties:checked) .cat-specialties {
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #4ade80,
+                0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+  }
+  body:has(#cat-fruits:checked) .cat-fruits .spunta,
+  body:has(#cat-vegetables:checked) .cat-vegetables .spunta,
+  body:has(#cat-specialties:checked) .cat-specialties .spunta { opacity: 1; scale: 1 }
+
+  .cat { transition: transform .25s cubic-bezier(.25,.46,.45,.94), box-shadow .25s ease; }
+  .cat:hover { transform: translateY(-3px) scale(1.01); }
+  .cat:active { transform: scale(.99); }
+
+  /* I tre pannelli nella stessa cella: altezza costante, niente salti */
+  .pannelli-cat > * { grid-area: 1 / 1; }
+  .pannello-cat { opacity: 0; visibility: hidden; pointer-events: none; }
+  body:has(#cat-fruits:checked) .pannello-fruits,
+  body:has(#cat-vegetables:checked) .pannello-vegetables,
+  body:has(#cat-specialties:checked) .pannello-specialties {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    animation-name: pannello-cat-in;
+    animation-duration: .3s;
+    animation-timing-function: cubic-bezier(.25,.46,.45,.94);
+    animation-fill-mode: both;
+  }
+  @keyframes pannello-cat-in { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
+
+  /* I prodotti e i plus entrano a scalare, come nel sito attuale */
+  .pannello-cat .prodotto {
+    animation-name: voce-cat; animation-duration: .2s; animation-timing-function: ease-out;
+    animation-fill-mode: both; animation-delay: calc(var(--k) * 30ms);
+  }
+  .pannello-cat .plus {
+    animation-name: voce-cat; animation-duration: .3s; animation-timing-function: ease-out;
+    animation-fill-mode: both; animation-delay: calc(var(--k) * 50ms);
+  }
+  @keyframes voce-cat { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+  /* Se :has() non c'e' si vedono tutti e tre i pannelli di seguito */
+  @supports not selector(body:has(*)) {
+    .pannelli-cat > * { grid-area: auto }
+    .pannello-cat { opacity: 1; visibility: visible; margin-bottom: 1.5rem }
+    .spunta { display: none }
+  }
+
+  /* --- TELEFONO: tendina che si apre sopra il pulsante --- */
+  .listino { position: relative; }
+  .listino .tenda {
+    position: absolute; bottom: 100%; left: 0; right: 0;
+    margin-bottom: .6rem; z-index: 20;
+  }
+  .listino[open] .tenda ul {
+    background: #fff; border-radius: .9rem; padding: .5rem;
+    box-shadow: 0 -6px 28px -8px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .listino ul {
+    max-height: 16rem; overflow-y: auto;
+    overscroll-behavior: contain; scrollbar-width: thin;
+  }
+  .listino ul::-webkit-scrollbar { width: 6px }
+  .listino ul::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px }
+  .listino ul::-webkit-scrollbar-track { background: transparent }
+
+  .tenda {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .45s cubic-bezier(.16,1,.3,1);
+  }
+  .listino[open] .tenda { grid-template-rows: 1fr; }
+  .listino[open] .freccia { rotate: 180deg; }
+  .listino .chiuso { display: inline }
+  .listino .aperto { display: none }
+  .listino[open] .chiuso { display: none }
+  .listino[open] .aperto { display: inline }
+  .listino[open] .riga {
+    animation-name: riga-in; animation-duration: .35s;
+    animation-timing-function: cubic-bezier(.16,1,.3,1);
+    animation-fill-mode: both; animation-delay: calc(var(--i) * 28ms);
+  }
+  @keyframes riga-in { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
+  .listino summary:active { scale: .985; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tenda { transition: none }
+    .listino[open] .riga, .pannello-cat, .pannello-cat .prodotto, .pannello-cat .plus { animation: none }
+    .cat:hover { transform: none }
+  }
+</style>

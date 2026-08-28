@@ -1,0 +1,373 @@
+---
+// Dock ricostruito dal MobileDock.tsx del sito attuale: pastiglia di
+// vetro sfocato con tre pulsanti da 72px (Menu, Chiama, Mappa), ognuno
+// apre un pannello a comparsa. Stessi gradienti, stesse ombre, stessa
+// molla (damping 30, stiffness 400) e la vibrazione al tocco.
+import de from '../data/de.json'
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const tedesco = lang === 'de'
+
+const sezioni = tedesco
+  ? de.dock.sections
+  : [
+      { id: 'hero',      label: 'Home',      icon: '🏠' },
+      { id: 'about',     label: 'Storia',    icon: '📖' },
+      { id: 'dettaglio', label: 'Banchetto', icon: '🛒' },
+      { id: 'services',  label: 'Servizi',   icon: '⚡' },
+      { id: 'products',  label: 'Prodotti',  icon: '🍎' },
+      { id: 'wholesale', label: 'Listino',   icon: '📋' },
+      { id: 'contact',   label: 'Contatti',  icon: '📞' },
+    ]
+
+// Etichette dell'interfaccia
+const E = tedesco
+  ? { menu: de.dock.menu, chiama: de.dock.call, mappa: de.dock.directions,
+      naviga: 'Website navigieren', sede: 'Standort wählen', come: 'So erreichen Sie uns',
+      dettaglio: 'Detailverkauf', horeca: 'Ho.Re.Ca.',
+      saluto: 'Hallo! Ich interessiere mich für Ihre Produkte.' }
+  : { menu: 'Menu', chiama: 'Chiama', mappa: 'Mappa',
+      naviga: 'Naviga il sito', sede: 'Scegli la sede', come: 'Come raggiungerci',
+      dettaglio: 'Vendita al dettaglio', horeca: 'Ho.Re.Ca.',
+      saluto: 'Ciao! Sono interessato ai vostri prodotti.' }
+
+
+const sedi = [
+  { nome: 'Banchetto', sub: E.dettaglio, tel: '+393515776198', mostra: '351 577 6198',
+    icon: '🛒', grad: 'linear-gradient(135deg,#10b981 0%,#059669 100%)', wa: '393515776198',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Banchetto+Frutta+e+Verdura+Bottamedi+Via+Cavalleggeri+Udine+Mezzolombardo+TN',
+    via: 'Via Cavalleggeri Udine' },
+  { nome: 'Ingrosso', sub: E.horeca, tel: '+390461602534', mostra: '0461 602534',
+    icon: '🚛', grad: 'linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%)', wa: '390461602534',
+    maps: 'https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6',
+    via: 'Via Alcide de Gasperi 47' },
+]
+
+const vetro = 'background:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(248,250,252,.98) 100%);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);border-radius:28px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.3)'
+---
+
+<div class="dock lg:hidden pointer-events-none">
+
+  <!-- Velo scuro dietro ai pannelli -->
+  <div id="dock-velo" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] opacity-0 invisible transition-all duration-200"></div>
+
+  <!-- Pannello: navigazione -->
+  <div id="pan-menu" class="pannello fixed bottom-32 left-4 right-4 z-[1000]" role="dialog" aria-modal="true" aria-label="Menu">
+    <div style={vetro} class="relative overflow-hidden">
+      <div class="px-6 py-5 border-b border-white/30" style="background:linear-gradient(135deg,rgba(59,130,246,.08) 0%,rgba(34,197,94,.08) 100%)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl grid place-items-center text-white text-lg"
+                 style="background:linear-gradient(135deg,#3b82f6 0%,#10b981 100%);box-shadow:0 4px 12px -2px rgba(59,130,246,.4)">☰</div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900">{E.menu}</h3>
+              <p class="text-sm text-gray-600">{E.naviga}</p>
+            </div>
+          </div>
+          <button type="button" data-chiudi class="chiudi w-11 h-11 grid place-items-center rounded-2xl bg-white/90 shadow-lg text-gray-600 border border-white/40 transition-all">✕</button>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-2 gap-4">
+          {sezioni.map((s, i) => (
+            <a href={`${tedesco ? "/de/" : ""}#${s.id}`} data-vai class="voce relative flex items-center gap-3 p-4 rounded-2xl min-h-[70px] text-gray-700 bg-white/80 border border-white/60 shadow-sm transition-all duration-300"
+               style={`--i:${i}`}>
+              <span class="text-2xl">{s.icon}</span>
+              <span class="font-semibold text-sm">{s.label}</span>
+            </a>
+          ))}
+        </div>
+
+        <!-- Cambio lingua: su telefono l'header sparisce dopo l'hero,
+             quindi il posto giusto e' qui. -->
+        <a href={tedesco ? '/' : '/de/'} data-vai
+           class="cambio-lingua mt-4 flex items-center justify-center gap-3 w-full py-3.5 rounded-2xl border border-white/60 bg-white/70 shadow-sm transition-all duration-300">
+          <span class="text-2xl">{tedesco ? '🇮🇹' : '🇩🇪'}</span>
+          <span class="font-semibold text-sm text-gray-700">{tedesco ? 'Versione italiana' : 'Deutsche Version'}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pannello: chiama -->
+  <div id="pan-call" class="pannello fixed bottom-32 left-4 right-4 z-[1000]" role="dialog" aria-modal="true" aria-label="Chiama">
+    <div style={vetro} class="relative overflow-hidden">
+      <div class="px-6 py-5 border-b border-white/30" style="background:linear-gradient(135deg,rgba(16,185,129,.08) 0%,rgba(5,150,105,.08) 100%)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl grid place-items-center text-white text-lg"
+                 style="background:linear-gradient(135deg,#f59e0b 0%,#dc2626 100%);box-shadow:0 4px 12px -2px rgba(245,158,11,.4)">📞</div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900">{E.chiama}</h3>
+              <p class="text-sm text-gray-600">{E.sede}</p>
+            </div>
+          </div>
+          <button type="button" data-chiudi class="chiudi w-11 h-11 grid place-items-center rounded-2xl bg-white/90 shadow-lg text-gray-600 border border-white/40 transition-all">✕</button>
+        </div>
+      </div>
+      <div class="p-6 space-y-3">
+        {sedi.map((s, i) => (
+          <div class="voce rounded-2xl bg-white/85 border border-white/60 shadow-sm p-4" style={`--i:${i}`}>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-11 h-11 rounded-2xl grid place-items-center text-white text-lg flex-shrink-0" style={`background:${s.grad}`}>{s.icon}</div>
+              <div class="min-w-0">
+                <p class="font-bold text-gray-900 leading-tight">{s.nome}</p>
+                <p class="text-xs text-gray-500">{s.sub}</p>
+              </div>
+            </div>
+            <div class={s.wa ? 'grid grid-cols-2 gap-2' : ''}>
+              <a href={`tel:${s.tel}`} data-tocca class="azione flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-sm font-semibold shadow-md" style={`background:${s.grad}`}>
+                <span>📞</span><span>{s.mostra}</span>
+              </a>
+              {/* WhatsApp solo dove c'e' davvero un cellulare: il fisso
+                  dell'ingrosso non ha WhatsApp e il link finirebbe nel vuoto. */}
+              {s.wa && (
+                <a href={`https://wa.me/${s.wa}?text=${encodeURIComponent(E.saluto)}`}
+                   target="_blank" rel="noopener" data-tocca
+                   class="azione flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-sm font-semibold shadow-md"
+                   style="background:linear-gradient(135deg,#25d366 0%,#128c7e 100%)">
+                  <span>💬</span><span>WhatsApp</span>
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Pannello: mappa -->
+  <div id="pan-map" class="pannello fixed bottom-32 left-4 right-4 z-[1000]" role="dialog" aria-modal="true" aria-label="Mappa">
+    <div style={vetro} class="relative overflow-hidden">
+      <div class="px-6 py-5 border-b border-white/30" style="background:linear-gradient(135deg,rgba(59,130,246,.08) 0%,rgba(29,78,216,.08) 100%)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl grid place-items-center text-white text-lg"
+                 style="background:linear-gradient(135deg,#9333ea 0%,#a855f7 100%);box-shadow:0 4px 12px -2px rgba(147,51,234,.4)">🗺️</div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900">{E.mappa}</h3>
+              <p class="text-sm text-gray-600">{E.come}</p>
+            </div>
+          </div>
+          <button type="button" data-chiudi class="chiudi w-11 h-11 grid place-items-center rounded-2xl bg-white/90 shadow-lg text-gray-600 border border-white/40 transition-all">✕</button>
+        </div>
+      </div>
+      <div class="p-6 space-y-3">
+        {sedi.map((s, i) => (
+          <a href={s.maps} target="_blank" rel="noopener" data-tocca
+             class="voce flex items-center gap-3 p-4 rounded-2xl bg-white/85 border border-white/60 shadow-sm transition-all duration-300"
+             style={`--i:${i}`}>
+            <div class="w-11 h-11 rounded-2xl grid place-items-center text-white text-lg flex-shrink-0" style={`background:${s.grad}`}>{s.icon}</div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-gray-900 leading-tight">{s.nome}</p>
+              <p class="text-xs text-gray-500 truncate">{s.via}</p>
+            </div>
+            <span class="text-gray-400">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- La pastiglia in basso -->
+  <nav id="dock-barra" class="fixed bottom-0 left-0 right-0 z-[1001] pointer-events-none"
+       style="padding-bottom:max(20px,env(safe-area-inset-bottom))" aria-label="Navigazione rapida">
+    <div class="flex justify-center px-4">
+      <div class="relative pointer-events-auto"
+           style="background:linear-gradient(135deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 100%);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);border-radius:32px;padding:12px;box-shadow:0 30px 60px -12px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.15),inset 0 1px 0 rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.15)">
+        <div class="absolute inset-3 rounded-3xl pointer-events-none"
+             style="background:linear-gradient(135deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.04) 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.1)"></div>
+
+        <div class="relative flex items-center gap-4">
+          <button type="button" data-apre="menu" aria-expanded="false" aria-controls="pan-menu" class="tasto" data-grad="linear-gradient(135deg,#3b82f6 0%,#10b981 100%)">
+            <span class="ico">☰</span><span class="txt">{E.menu}</span>
+          </button>
+          <button type="button" data-apre="call" aria-expanded="false" aria-controls="pan-call" class="tasto" data-grad="linear-gradient(135deg,#f59e0b 0%,#dc2626 100%)">
+            <span class="ico">📞</span><span class="txt">{E.chiama}</span>
+          </button>
+          <button type="button" data-apre="map" aria-expanded="false" aria-controls="pan-map" class="tasto" data-grad="linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%)">
+            <span class="ico">🗺️</span><span class="txt">{E.mappa}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<style>
+  /* I pulsanti: 72x72 con prospettiva, come nel sito attuale */
+  .tasto {
+    position: relative; width: 72px; height: 72px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-radius: 1.5rem; color: #374151; overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,.95) 0%, rgba(248,250,252,.95) 100%);
+    box-shadow: 0 10px 30px -8px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(255,255,255,.25);
+    transform: perspective(500px) translateZ(6px);
+    transition: transform .25s cubic-bezier(.2,.9,.3,1.2), box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .tasto .ico { font-size: 1.35rem; line-height: 1; margin-bottom: .25rem; transition: rotate .3s cubic-bezier(.2,.9,.3,1.2), scale .3s ease; }
+  .tasto .txt { font-size: .7rem; font-weight: 700; opacity: .9; }
+  .tasto:hover { transform: perspective(500px) translateZ(6px) translateY(-6px) scale(1.12); }
+  .tasto:active { transform: perspective(500px) translateZ(6px) scale(.95); }
+
+  /* Acceso: prende il suo gradiente e un alone colorato */
+  .tasto.acceso { color: #fff; background: var(--grad); }
+  .tasto.acceso .ico { rotate: 180deg; scale: 1.1; }
+  .tasto[data-apre="menu"].acceso { box-shadow: 0 15px 35px -8px rgba(59,130,246,.6), inset 0 1px 0 rgba(255,255,255,.4); }
+  .tasto[data-apre="call"].acceso { box-shadow: 0 15px 35px -8px rgba(245,158,11,.6), inset 0 1px 0 rgba(255,255,255,.4); }
+  .tasto[data-apre="map"].acceso  { box-shadow: 0 15px 35px -8px rgba(139,92,246,.6), inset 0 1px 0 rgba(255,255,255,.4); }
+
+  /* I pannelli entrano dal basso con la molla del sito attuale
+     (damping 30, stiffness 400) campionata in una curva linear(). */
+  .pannello {
+    opacity: 0; visibility: hidden;
+    transform: translateY(100px) scale(.9);
+    transition: opacity .25s ease, transform .45s linear(0,.1841,.5615,.9209,1.1495,1.2279,1.1955,1.1097,1.0223,.9635,.9401,.9459,.9686,.9944,1.0142,1.0243,1.0254,1.0209,1.0143,1.0083,1.0041,1.0016,1.0004,1), visibility .25s;
+    pointer-events: none;
+  }
+  .pannello.aperto { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+
+  /* Le voci entrano a cascata, 40ms l'una dall'altra */
+  .pannello .voce { opacity: 0; transform: translateY(20px); }
+  .pannello.aperto .voce {
+    animation: voce-in .3s cubic-bezier(.2,.9,.3,1.2) both;
+    animation-delay: calc(var(--i) * 40ms + 80ms);
+  }
+  @keyframes voce-in { to { opacity: 1; transform: none } }
+
+  .pannello .voce:active { scale: .98; }
+  a.voce:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(0,0,0,.15); }
+  .azione:active { scale: .96; }
+  .chiudi:hover { color: #ef4444; rotate: 90deg; }
+  .cambio-lingua:active { scale: .97; }
+  .cambio-lingua:hover { background: rgba(255,255,255,.92); }
+
+  #dock-velo.aperto { opacity: 1; visibility: visible; pointer-events: auto; }
+
+  /* La pastiglia scende quando si e' in cima e sale appena si scorre */
+  #dock-barra { transform: translateY(130%); transition: transform .45s cubic-bezier(.2,.9,.3,1.2); }
+  #dock-barra.su { transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tasto, .pannello, #dock-barra { transition: none }
+    .pannello.aperto .voce { animation: none; opacity: 1; transform: none }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var barra = document.getElementById('dock-barra')
+    var velo = document.getElementById('dock-velo')
+    if (!barra || !velo) return
+
+    var pannelli = { menu: document.getElementById('pan-menu'), call: document.getElementById('pan-call'), map: document.getElementById('pan-map') }
+    var tasti = barra.querySelectorAll('[data-apre]')
+    var aperto = null
+
+    function vibra(ms) { if (navigator.vibrate) try { navigator.vibrate(ms) } catch (e) {} }
+
+    var tastoAperto = null
+
+    function chiudi() {
+      if (!aperto) return
+      pannelli[aperto].classList.remove('aperto')
+      velo.classList.remove('aperto')
+      tasti.forEach(function (t) {
+        t.classList.remove('acceso')
+        t.style.removeProperty('--grad')
+        t.setAttribute('aria-expanded', 'false')
+      })
+      // Il fuoco torna al tasto da cui si era aperto: chi naviga da
+      // tastiera non si ritrova all'inizio della pagina.
+      if (tastoAperto) { tastoAperto.focus(); tastoAperto = null }
+      document.body.style.removeProperty('overflow')
+      aperto = null
+      vibra(25)
+    }
+
+    function apri(quale, tasto) {
+      if (aperto === quale) { vibra(25); chiudi(); return }
+      chiudi()
+      aperto = quale
+      pannelli[quale].classList.add('aperto')
+      velo.classList.add('aperto')
+      tasto.classList.add('acceso')
+      tasto.style.setProperty('--grad', tasto.getAttribute('data-grad'))
+      tasto.setAttribute('aria-expanded', 'true')
+      tastoAperto = tasto
+      document.body.style.overflow = 'hidden'
+      // Il fuoco entra nel pannello quando e' davvero visibile:
+      // finche' e' "visibility: hidden" non puo' riceverlo.
+      var pan = pannelli[quale]
+      var vaiAlFuoco = function () {
+        var primo = pan.querySelector('a, button')
+        if (primo) primo.focus()
+      }
+      pan.addEventListener('transitionend', vaiAlFuoco, { once: true })
+      setTimeout(vaiAlFuoco, 500)   // se la transizione non scatta
+      vibra(25)
+    }
+
+    tasti.forEach(function (t) {
+      t.addEventListener('click', function () { apri(t.getAttribute('data-apre'), t) })
+    })
+    velo.addEventListener('click', chiudi)
+    document.querySelectorAll('[data-chiudi]').forEach(function (b) { b.addEventListener('click', chiudi) })
+    document.querySelectorAll('[data-vai]').forEach(function (a) {
+      a.addEventListener('click', function () { vibra(25); chiudi() })
+    })
+    document.querySelectorAll('[data-tocca]').forEach(function (a) {
+      // telefono 50ms, mappa 30ms: gli stessi valori del sito attuale
+      var ms = a.closest('#pan-map') ? 30 : 50
+      a.addEventListener('click', function () { vibra(ms); chiudi() })
+    })
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi() })
+
+    // Comparsa: stessa logica del sito attuale (useMobileDockVisibility).
+    //   - sotto 150px o col footer in vista: nascosta
+    //   - scorrendo verso l'alto, o da fermi: visibile
+    //   - scorrendo verso il basso: si toglie di mezzo
+    // Soglia di movimento 5px, fermata dopo 200ms: gli stessi valori.
+    var SOGLIA = 5, FERMO_MS = 200, MINIMO = 150
+    var ultimoY = window.scrollY
+    var footerInVista = false
+    var fermoTimer = null
+    var atteso = false
+
+    var footer = document.querySelector('footer')
+    if (footer && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) {
+        footerInVista = voci[0].isIntersecting
+        decidi(null)
+      }, { rootMargin: '0px', threshold: 0 }).observe(footer)
+    }
+
+    function decidi(direzione) {
+      var y = window.scrollY
+      if (y < MINIMO || footerInVista) { barra.classList.remove('su'); return }
+      if (direzione === 'giu') barra.classList.remove('su')
+      else barra.classList.add('su')
+    }
+
+    function guarda() {
+      atteso = false
+      var y = window.scrollY
+      var delta = y - ultimoY
+      if (Math.abs(delta) < SOGLIA) return
+      ultimoY = y
+      decidi(delta > 0 ? 'giu' : 'su')
+
+      // Da fermi ricompare, come nel sito attuale
+      clearTimeout(fermoTimer)
+      fermoTimer = setTimeout(function () { decidi(null) }, FERMO_MS)
+    }
+
+    addEventListener('scroll', function () {
+      if (atteso) return
+      atteso = true
+      requestAnimationFrame(guarda)
+    }, { passive: true })
+    decidi(null)
+  })()
+</script>

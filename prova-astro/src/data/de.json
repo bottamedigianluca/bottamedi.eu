@@ -1,0 +1,816 @@
+{
+ "hero": {
+  "title": "BOTTAMEDI",
+  "subtitle": "Obst und Gemüse",
+  "tagline": "Jeden Morgen am Großmarkt ausgesucht",
+  "tagline2": "In Mezzolombardo seit 1974",
+  "since": "Seit über",
+  "yearsCount": 50,
+  "yearsLabel": "Jahren",
+  "cta1": "Verkaufsstand",
+  "cta2": "Großhandel",
+  "cta3": "Unsere Geschichte"
+ },
+ "about": {
+  "title": "Unsere Geschichte",
+  "subtitle": "Seit 1974 in Mezzolombardo – drei Generationen hinter demselben Verkaufsstand",
+  "timeline": [
+   {
+    "year": "1974",
+    "title": "Der Anfang",
+    "description": "Lorenzo eröffnet den Verkaufsstand in Mezzolombardo. Obst und Gemüse von Hand ausgesucht, Kiste für Kiste – und Kunden, die wiederkommen, weil sie wissen, was sie bekommen.",
+    "image": "/images/melinda_golden.webp"
+   },
+   {
+    "year": "2013",
+    "title": "Das Wachstum",
+    "description": "Mit Pierluigi wird der Großhandel zum zweiten Standbein. Wir beliefern Restaurants, Hotels und Kantinen der ganzen Umgebung, mit festen Liefertagen das ganze Jahr über: Wer bestellt, weiß, dass die Ware kommt.",
+    "image": "/images/pomodori_cuore_bue.webp"
+   },
+   {
+    "year": "HEUTE",
+    "title": "Jeden Morgen",
+    "description": "Um zwei Uhr nachts geht es zum Großmarkt nach Verona. Der Markt öffnet später, aber wer früher da ist, sucht zuerst aus. Die Ware ist noch am selben Vormittag im Trentino.",
+    "image": "/images/kiwi-cuore.webp"
+   }
+  ],
+  "values": {
+   "title": "Worauf wir Wert legen",
+   "items": [
+    {
+     "icon": "🌱",
+     "title": "Frische",
+     "description": "Abfahrt nach Verona um zwei Uhr nachts: Die Ware kommt am selben Tag an, nicht am nächsten.",
+     "number": "50",
+     "label": "Jahre Erfahrung"
+    },
+    {
+     "icon": "⭐",
+     "title": "Qualität",
+     "description": "Wir suchen persönlich aus, Kiste für Kiste. Keine Bestellung nur per Telefon.",
+     "number": "150+",
+     "label": "Sorten im Sortiment"
+    },
+    {
+     "icon": "🤝",
+     "title": "Direkter Einkauf",
+     "description": "Wir kaufen direkt am Großmarkt in Verona und bei den Bauern aus der Umgebung, ohne Zwischenhändler: bei gleicher Qualität ein besserer Preis.",
+     "number": "50+",
+     "label": "Stammkunden aus der Gastronomie"
+    },
+    {
+     "icon": "🏔️",
+     "title": "Aus der Region",
+     "description": "Melinda-Äpfel, Spargel aus Zambana, Beerenobst: das Trentino, wenn es Saison hat.",
+     "number": "6",
+     "label": "Liefertage pro Woche"
+    }
+   ]
+  }
+ },
+ "banchetto": {
+  "title": "Am Verkaufsstand: Farben, Geschmack und tägliche Frische",
+  "subtitle": "Besuchen Sie uns in der Via Cavalleggeri Udine in Mezzolombardo!",
+  "description": "Bei uns finden Sie täglich frisches Obst und Gemüse in seiner ganzen Vielfalt – ausgesucht mit derselben Sorgfalt, mit der unsere Familie seit Generationen arbeitet.",
+  "cta": "Öffnungszeiten und Kontakt zum Verkaufsstand",
+  "gallery": [
+   {
+    "src": "/images/banco_varieta_autunno.webp",
+    "title": "Saisonale Vielfalt",
+    "description": "Reiche Auslage mit frischem saisonalem Obst, Gemüse und typischen Südtiroler Produkten"
+   },
+   {
+    "src": "/images/pomodori_cuore_bue.webp",
+    "title": "Gemüse aus der Gegend",
+    "description": "Frische, aromatische Ochsenherz-Tomaten"
+   },
+   {
+    "src": "/images/melinda_golden.webp",
+    "title": "Golden von Melinda",
+    "description": "Frische, saftige Golden-Delicious-Äpfel von Melinda"
+   },
+   {
+    "src": "/images/angurie.webp",
+    "title": "Süßer Sommer",
+    "description": "Frische, saftige Wassermelonen, ganz und aufgeschnitten"
+   },
+   {
+    "src": "/images/meloni_sattin_dettaglio.webp",
+    "title": "Feine Melonen",
+    "description": "Aromatische, süße Melonen Sattin Dolce Passione"
+   },
+   {
+    "src": "/images/banco_frigo_disidratata_specialita.webp",
+    "title": "Südtiroler Spezialitäten",
+    "description": "Große Auswahl an Spezialitäten aus Südtirol"
+   },
+   {
+    "src": "/images/arance_felici.webp",
+    "title": "Ausgesuchte Zitrusfrüchte",
+    "description": "Frische, saftige Orangen La Favorita Felici"
+   },
+   {
+    "src": "/images/zucche_decorate_banco.webp",
+    "title": "Wir freuen uns auf Sie!",
+    "description": "Einladende, saisonal gestaltete Auslage am Verkaufsstand"
+   },
+   {
+    "src": "/images/bottamedi_mele_pink_lady_confezione.webp",
+    "title": "Pink Lady Äpfel",
+    "description": "Packung mit frischen, knackigen Pink Lady Äpfeln"
+   },
+   {
+    "src": "/images/bottamedi_ananas_fruitpoint_freschi.webp",
+    "title": "Ananas in bester Qualität",
+    "description": "Frische, reife Ananas von Fruitpoint"
+   },
+   {
+    "src": "/images/bottamedi_sacchetti_frutta_disidratata_mista.webp",
+    "title": "Gemischtes Trockenobst",
+    "description": "Beutel mit buntem, gemischtem Trockenobst"
+   },
+   {
+    "src": "/images/bottamedi_mele_melinda_montagna_cassetta.webp",
+    "title": "Melinda Bergapfel",
+    "description": "Kiste mit frischen Melinda-Äpfeln 'Bergapfel'"
+   }
+  ],
+  "aperto": "GEÖFFNET"
+ },
+ "servizi": {
+  "title": "Wie Sie bei uns einkaufen",
+  "subtitle": "Zwei Wege, wie Sie die Qualität von Bottamedi auf den Tisch bekommen",
+  "whatWeOffer": "Unsere Stärken:",
+  "services": [
+   {
+    "id": "dettaglio",
+    "title": "Unser Verkaufsstand",
+    "shortDesc": "Beste Qualität, direkt aus der Auslage",
+    "description": "Mitten in Mezzolombardo ist unser Verkaufsstand weit mehr als nur eine Verkaufsstelle. Hier trifft Familientradition auf tägliche Frische, und hinter jedem Produkt steht eine Entscheidung für Qualität.",
+    "longDescription": "Jeder Tag beginnt bei uns vor dem Morgengrauen mit der Auswahl der Ware. Unser Team wählt mit der Erfahrung aus drei Generationen persönlich das frischeste Obst und Gemüse aus – das Beste aus der Region und aus den besten italienischen Anbaugebieten. Sie bekommen bei uns nicht nur frische Ware, sondern auch die Beratung von Leuten, die den Obst- und Gemüsehandel von Grund auf kennen.",
+    "features": [
+     {
+      "icon": "🌅",
+      "title": "Auswahl im Morgengrauen",
+      "desc": "Qualitätskontrolle und Auswahl der Ware in den frühen Morgenstunden"
+     },
+     {
+      "icon": "🎨",
+      "title": "Große Auswahl",
+      "desc": "Über 150 Sorten Obst und Gemüse immer verfügbar"
+     },
+     {
+      "icon": "👨‍👩‍👧‍👦",
+      "title": "Erfahrung aus drei Generationen",
+      "desc": "Tipps und Wissen, weitergegeben über drei Generationen"
+     },
+     {
+      "icon": "🏔️",
+      "title": "Produkte aus der Region",
+      "desc": "Sorgfältig ausgesuchte Spezialitäten aus dem Trentino und Südtirol"
+     },
+     {
+      "icon": "💝",
+      "title": "Persönliche Beratung",
+      "desc": "Wir nehmen uns für jeden Kunden Zeit"
+     },
+     {
+      "icon": "🕰️",
+      "title": "Lange Öffnungszeiten",
+      "desc": "6 Tage die Woche durchgehend geöffnet"
+     }
+    ],
+    "icon": "🛒",
+    "color": "from-green-500 to-green-600",
+    "bgColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "image": "/images/banchetto.webp",
+    "stats": [
+     {
+      "label": "Jahre Tradition",
+      "value": "50"
+     },
+     {
+      "label": "Sorten im Sortiment",
+      "value": "150+"
+     },
+     {
+      "label": "Stammkunden",
+      "value": "500+"
+     }
+    ],
+    "img": "banchetto",
+    "velo": "from-green-500 to-green-600 opacity-70",
+    "tint": "bg-green-50",
+    "accent": "text-green-700",
+    "statGrad": "from-green-500 to-green-600"
+   },
+   {
+    "id": "services",
+    "title": "Ho.Re.Ca.-Großhandel",
+    "shortDesc": "Verlässlicher Lieferant für Gastronomie und Hotellerie",
+    "description": "Der Großhandel ist das Herzstück unseres Betriebs: Wir beliefern täglich Restaurants, Hotels, Pizzerien und Kantinen – mit derselben Sorgfalt bei der Auswahl, die auch unseren Verkaufsstand ausmacht.",
+    "longDescription": "Wir verstehen uns nicht als reiner Zulieferer, sondern als Partner, der weiß, was die Gastronomie braucht, und mitdenkt. Aus langjähriger Erfahrung beliefern wir zuverlässig auch größere Küchen und öffentliche Einrichtungen in der Umgebung. Jeden Morgen sucht unser Team die beste Ware aus – nach Kriterien, die in Jahrzehnten im Ho.Re.Ca.-Bereich gewachsen sind.",
+    "features": [
+     {
+      "icon": "🚚",
+      "title": "Zuverlässige Lieferung",
+      "desc": "Pünktliche Lieferungen an 6 Tagen die Woche, zu den vereinbarten Zeiten"
+     },
+     {
+      "icon": "🔍",
+      "title": "Kontrolle der gesamten Ware",
+      "desc": "Sorgfältige Auswahl und Kontrolle jedes einzelnen gelieferten Produkts"
+     },
+     {
+      "icon": "📋",
+      "title": "Konditionen nach Maß",
+      "desc": "Preisliste und Konditionen, abgestimmt auf Ihren Betrieb"
+     },
+     {
+      "icon": "🤝",
+      "title": "Langjährige Zusammenarbeit",
+      "desc": "Partnerschaften, die auf Verlässlichkeit und Vertrauen beruhen"
+     },
+     {
+      "icon": "📱",
+      "title": "Bestellen ohne Umwege",
+      "desc": "Unkomplizierte Bestellung und direkter Draht zu uns"
+     },
+     {
+      "icon": "🎯",
+      "title": "Beratung zur Saison",
+      "desc": "Auskunft zu Verfügbarkeit, Saison und Marktlage"
+     }
+    ],
+    "icon": "🚛",
+    "color": "from-blue-500 to-blue-600",
+    "bgColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "image": "/images/albicocche_ingrosso_magazzino.webp",
+    "stats": [
+     {
+      "label": "Betriebe, die wir beliefern",
+      "value": "50+"
+     },
+     {
+      "label": "Lieferungen pro Woche",
+      "value": "300+"
+     },
+     {
+      "label": "Jahre im Ho.Re.Ca.-Bereich",
+      "value": "30+"
+     }
+    ],
+    "img": "albicocche_ingrosso_magazzino",
+    "velo": "from-blue-500 to-blue-600 opacity-70",
+    "tint": "bg-blue-50",
+    "accent": "text-blue-700",
+    "statGrad": "from-blue-500 to-blue-600"
+   }
+  ]
+ },
+ "prodotti": {
+  "title": "Was gibt es am Stand?",
+  "subtitle": "Über 150 Sorten frisches Obst und Gemüse, täglich ausgesucht",
+  "categories": [
+   {
+    "id": "fruits",
+    "title": "Frisches Obst",
+    "shortDesc": "Saisonales Obst aus der Region und darüber hinaus",
+    "description": "Unser Obst suchen wir in den frühen Morgenstunden bei den besten Erzeugern der Region und bei ausgesuchten Lieferanten aus ganz Italien aus.",
+    "longDescription": "Jeden Tag beginnen wir damit, jede Obstkiste, die in unser Lager kommt, persönlich zu kontrollieren. Von den bekannten Melinda-Äpfeln über sizilianische Zitrusfrüchte und Südfrüchte bis zu den Beeren aus den Bergtälern: Frische und Qualität stimmen immer.",
+    "icon": "🍎",
+    "color": "from-red-500 to-orange-500",
+    "image": "/images/melinda_golden.webp",
+    "products": [
+     {
+      "name": "Melinda Äpfel g.U.",
+      "season": "Ganzjährig",
+      "origin": "Nonstal"
+     },
+     {
+      "name": "Kiwi Gold",
+      "season": "Okt–Apr",
+      "origin": "Neuseeland"
+     },
+     {
+      "name": "Pfirsiche und Marillen",
+      "season": "Jun–Sep",
+      "origin": "Emilia-Romagna"
+     },
+     {
+      "name": "Tafeltrauben aus Italien",
+      "season": "Aug–Nov",
+      "origin": "Apulien/Sizilien"
+     },
+     {
+      "name": "Zitrusfrüchte",
+      "season": "Nov–Apr",
+      "origin": "Sizilien/Kalabrien"
+     },
+     {
+      "name": "Waldbeeren",
+      "season": "Mai–Sep",
+      "origin": "Sulztal"
+     },
+     {
+      "name": "Williams-Birnen",
+      "season": "Jul–Okt",
+      "origin": "Nonstal"
+     },
+     {
+      "name": "Bergerdbeeren",
+      "season": "Mär–Jun",
+      "origin": "Trentiner Hochebenen"
+     },
+     {
+      "name": "Ringlotten",
+      "season": "Jul–Sep",
+      "origin": "Südtirol"
+     },
+     {
+      "name": "Knorpelkirschen",
+      "season": "Mai–Jul",
+      "origin": "Vignola/Südtirol"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🌅",
+      "title": "Auswahl am frühen Morgen",
+      "desc": "Qualitätskontrolle in den frühen Morgenstunden"
+     },
+     {
+      "icon": "❄️",
+      "title": "Durchgehende Kühlkette",
+      "desc": "Sachgerechte Lagerung von der Übernahme bis zur Lieferung"
+     },
+     {
+      "icon": "🏔️",
+      "title": "Aus den Bergtälern",
+      "desc": "Spezialitäten aus dem Trentino und Südtirol"
+     },
+     {
+      "icon": "📦",
+      "title": "Sorgfältig verpackt",
+      "desc": "Verpackung, die die Frische erhält"
+     }
+    ],
+    "velo": "from-red-500 to-orange-500 opacity-75",
+    "bottone": "from-orange-500 to-red-500"
+   },
+   {
+    "id": "vegetables",
+    "title": "Frisches Gemüse",
+    "shortDesc": "Vom Feld in 24 Stunden auf den Tisch",
+    "description": "Unser Gemüse kommt direkt von den Feldern der Region und aus Venetien – und schmeckt auch danach.",
+    "longDescription": "Wir arbeiten direkt mit den besten Landwirten der Umgebung zusammen und bieten saisonales Gemüse, das frisch und geschmackvoll ist. Unsere bekannten Ochsenherz-Tomaten, Kürbisse aus Mantua, Kraut und Kohl aus der Region und sämtliche Blattsalate suchen wir Stück für Stück aus.",
+    "icon": "🥬",
+    "color": "from-green-500 to-emerald-500",
+    "image": "/images/pomodori_cuore_bue.webp",
+    "products": [
+     {
+      "name": "Ochsenherz-Tomaten",
+      "season": "Mai–Sep",
+      "origin": "Südtirol"
+     },
+     {
+      "name": "Kürbis aus Mantua",
+      "season": "Sep–Feb",
+      "origin": "Lombardei"
+     },
+     {
+      "name": "Gemischte Salate",
+      "season": "Ganzjährig",
+      "origin": "Venetien"
+     },
+     {
+      "name": "Kraut und Wirsing",
+      "season": "Okt–Mär",
+      "origin": "Südtirol"
+     },
+     {
+      "name": "Weißer Spargel",
+      "season": "Mär–Jun",
+      "origin": "Zambana/Etschtal"
+     },
+     {
+      "name": "Radicchio aus Treviso",
+      "season": "Nov–Feb",
+      "origin": "Venetien"
+     },
+     {
+      "name": "Bergkartoffeln",
+      "season": "Aug–Mär",
+      "origin": "Trentiner Hochebenen"
+     },
+     {
+      "name": "Melanzani",
+      "season": "Jun–Sep",
+      "origin": "Südtirol/Venetien"
+     },
+     {
+      "name": "Runde Zucchini",
+      "season": "Mai–Sep",
+      "origin": "Valle dei Laghi"
+     },
+     {
+      "name": "San-Marzano-Tomaten",
+      "season": "Jul–Sep",
+      "origin": "Kampanien"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🚚",
+      "title": "Kurze Wege",
+      "desc": "Vom Erzeuger in höchstens 24 Stunden"
+     },
+     {
+      "icon": "🌱",
+      "title": "Traditioneller Anbau",
+      "desc": "Schonende Anbaumethoden"
+     },
+     {
+      "icon": "📍",
+      "title": "Aus der Nachbarschaft",
+      "desc": "Vorrang für Erzeuger aus der Region"
+     },
+     {
+      "icon": "🧺",
+      "title": "Der Saison entsprechend",
+      "desc": "Wir richten uns nach den Jahreszeiten"
+     }
+    ],
+    "velo": "from-green-500 to-emerald-500 opacity-75",
+    "bottone": "from-green-500 to-emerald-600"
+   },
+   {
+    "id": "specialties",
+    "title": "Spezialitäten aus der Region",
+    "shortDesc": "Weine, Säfte, Marmeladen und typische Produkte",
+    "description": "Wir suchen die besten typischen Produkte der Region aus, damit Sie den Geschmack unseres Landstrichs zu Hause haben.",
+    "longDescription": "Das Trentino und Südtirol haben kulinarisch viel zu bieten, und darauf sind wir stolz. Von den Melinda-Äpfeln g.U. über die Birnen aus dem Nonstal bis zu Waldbeeren und Bergkräutern: Jedes Produkt erzählt etwas über die Gegend, aus der es kommt.",
+    "icon": "🏔️",
+    "color": "from-blue-500 to-indigo-500",
+    "image": "/images/kiwi-cuore.webp",
+    "products": [
+     {
+      "name": "Melinda Äpfel g.U.",
+      "season": "Sep–Jul",
+      "origin": "Nonstal"
+     },
+     {
+      "name": "Williams-Birnen",
+      "season": "Aug–Nov",
+      "origin": "Nonstal"
+     },
+     {
+      "name": "Beerenobst",
+      "season": "Jun–Sep",
+      "origin": "Sulztal"
+     },
+     {
+      "name": "Bergkräuter",
+      "season": "Mär–Sep",
+      "origin": "Hochebenen"
+     },
+     {
+      "name": "Kastanien",
+      "season": "Sep–Nov",
+      "origin": "Valsugana"
+     },
+     {
+      "name": "Walnüsse aus dem Tal",
+      "season": "Sep–Mär",
+      "origin": "Etschtal"
+     },
+     {
+      "name": "Steinpilze",
+      "season": "Sep–Nov",
+      "origin": "Wälder der Region"
+     },
+     {
+      "name": "Bergheidelbeeren",
+      "season": "Jul–Sep",
+      "origin": "Über 1000 m"
+     },
+     {
+      "name": "Waldhimbeeren",
+      "season": "Jun–Aug",
+      "origin": "Fleimstal"
+     },
+     {
+      "name": "Brombeeren",
+      "season": "Aug–Sep",
+      "origin": "Alpentäler"
+     },
+     {
+      "name": "Weine aus der Region",
+      "season": "Ganzjährig",
+      "origin": "Kellereien der Umgebung"
+     },
+     {
+      "name": "Apfelsäfte",
+      "season": "Ganzjährig",
+      "origin": "Nonstal"
+     },
+     {
+      "name": "Hausgemachte Marmeladen",
+      "season": "Ganzjährig",
+      "origin": "Erzeuger aus der Umgebung"
+     },
+     {
+      "name": "Trockenobst",
+      "season": "Ganzjährig",
+      "origin": "Eigene Auswahl"
+     },
+     {
+      "name": "Nüsse und Kerne",
+      "season": "Ganzjährig",
+      "origin": "Eigene Auswahl"
+     },
+     {
+      "name": "Eingelegtes und Eingemachtes",
+      "season": "Ganzjährig",
+      "origin": "Erzeuger aus der Umgebung"
+     },
+     {
+      "name": "Essig und Öl",
+      "season": "Ganzjährig",
+      "origin": "Südtirol und Italien"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🏅",
+      "title": "Geschützte Herkunft",
+      "desc": "Produkte mit geschützter Ursprungsbezeichnung"
+     },
+     {
+      "icon": "🌸",
+      "title": "Alte Sorten",
+      "desc": "Wieder aufgelegte traditionelle Obstsorten"
+     },
+     {
+      "icon": "⛰️",
+      "title": "Aus dem Hochgebirge",
+      "desc": "Angebaut auf über 1000 m"
+     },
+     {
+      "icon": "🤝",
+      "title": "Kleine Erzeuger",
+      "desc": "Wir arbeiten mit Familienbetrieben zusammen"
+     }
+    ],
+    "velo": "from-blue-500 to-indigo-500 opacity-75",
+    "bottone": "from-blue-500 to-indigo-600"
+   }
+  ]
+ },
+ "ingrosso": {
+  "title": "Preisliste für den Großhandel anfordern",
+  "subtitle": "Ihr Lieferant für Gastronomie und Hotellerie in der Rotaliana-Ebene und im Südtiroler Unterland",
+  "description": "Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland bis Auer und Branzoll. Fordern Sie unsere aktuelle Preisliste an.",
+  "benefits": [
+   {
+    "icon": "📋",
+    "title": "Preisliste nach Maß",
+    "desc": "Preise abgestimmt auf Ihre Abnahmemenge"
+   },
+   {
+    "icon": "🚚",
+    "title": "Feste Liefertage",
+    "desc": "An 6 Tagen die Woche, zu den vereinbarten Zeiten"
+   },
+   {
+    "icon": "🎯",
+    "title": "Ware für die Gastronomie",
+    "desc": "Qualitäten, die im Ho.Re.Ca.-Bereich bestehen"
+   },
+   {
+    "icon": "🤝",
+    "title": "Zusammenarbeit auf Dauer",
+    "desc": "Verlässlichkeit und laufende Beratung"
+   }
+  ],
+  "form": {
+   "businessName": "Betrieb *",
+   "businessNamePlaceholder": "z. B. Restaurant Da Mario",
+   "contactPerson": "Ansprechpartner *",
+   "contactPersonPlaceholder": "Vor- und Nachname",
+   "phone": "Telefon *",
+   "phonePlaceholder": "+39 333 123456",
+   "email": "E-Mail *",
+   "emailPlaceholder": "ihre@email.de",
+   "businessType": "Art des Betriebs *",
+   "businessTypeOptions": [
+    "Art des Betriebs wählen",
+    "Restaurant",
+    "Pizzeria",
+    "Hotel",
+    "Bar/Café",
+    "Catering",
+    "Betriebskantine",
+    "Lebensmittelgeschäft",
+    "Sonstiges"
+   ],
+   "location": "Ort",
+   "locationPlaceholder": "Ort/Gemeinde",
+   "message": "Anmerkungen",
+   "messagePlaceholder": "Schreiben Sie uns, was Sie brauchen ...",
+   "privacy": "Ich bin mit der Verarbeitung meiner personenbezogenen Daten gemäß Datenschutzerklärung einverstanden",
+   "submit": "Preisliste anfordern",
+   "sending": "Wird gesendet ...",
+   "success": "Anfrage erfolgreich gesendet!",
+   "successMessage": "Wir melden uns innerhalb von 24 Stunden bei Ihnen mit Ihrer persönlichen Preisliste.",
+   "error": "Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es noch einmal oder rufen Sie uns direkt an."
+  },
+  "whyChoose": "Warum Betriebe mit uns arbeiten:",
+  "directContacts": "Direkte Kontakte:"
+ },
+ "contatti": {
+  "title": "Kontakt",
+  "subtitle": "Wir sind für Sie da",
+  "description": "Sagen Sie uns, wie wir Sie am besten erreichen. Wir melden uns innerhalb von 24 Stunden.",
+  "whyChoose": "Warum Bottamedi:",
+  "whyChooseItems": [
+   "🏆 50 Jahre Erfahrung als Familienbetrieb",
+   "🌱 Tägliche Auswahl in den frühen Morgenstunden",
+   "🚚 Zuverlässige Lieferung an 6 Tagen die Woche",
+   "❤️ Ein Verhältnis, das auf Vertrauen beruht",
+   "📱 Beratung und Auskunft, wann immer Sie sie brauchen"
+  ],
+  "highlight": {
+   "title": "Unser Versprechen",
+   "text": "Wenn das Tal noch schläft, sind wir schon unterwegs und suchen jede Frucht und jedes Gemüse selbst aus. Diese Sorgfalt geben wir seit drei Generationen weiter – und man schmeckt sie.",
+   "icon": "🌅"
+  },
+  "mapSection": {
+   "title": "So finden Sie uns",
+   "subtitle": "Besuchen Sie uns an unseren Standorten in Mezzolombardo"
+  },
+  "contact": {
+   "retail": {
+    "title": "Verkaufsstand (Detailverkauf)",
+    "address": "Via Cavalleggeri Udine, 38017 Mezzolombardo (TN)",
+    "phone": "351 577 6198",
+    "email": "bottamedipierluigi@virgilio.it",
+    "hours": "Mo–Sa: 07.00–19.30 Uhr"
+   },
+   "horeca": {
+    "title": "Ho.Re.Ca.-Großhandel",
+    "address": "Via Alcide de Gasperi, 47, 38017 Mezzolombardo (TN)",
+    "phone": "0461 602534",
+    "email": "bottamedipierluigi@virgilio.it"
+   }
+  },
+  "quickActions": {
+   "title": "Direkt erreichen",
+   "call": "Anrufen",
+   "whatsapp": "WhatsApp",
+   "directions": "Karte"
+  },
+  "faqs": [
+   {
+    "icona": "🕖",
+    "q": "Wann habt ihr geöffnet?",
+    "a": "Der Verkaufsstand in der Via Cavalleggeri Udine ist von Montag bis Samstag von 7.00 bis 19.30 Uhr geöffnet, Sonntag Ruhetag. Für den Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47 erreichen Sie uns unter 0461 602534."
+   },
+   {
+    "icona": "🚚",
+    "q": "Beliefert Bottamedi auch Restaurants und Hotels?",
+    "a": "Ja. Unser Ho.Re.Ca.-Großhandel in der Via de Gasperi 47 beliefert Restaurants, Hotels und Pizzerien an 6 Tagen die Woche zu festen Liefertagen. Kontakt: 0461 602534."
+   },
+   {
+    "icona": "👨‍👩‍👧‍👦",
+    "q": "Seit wann gibt es Bottamedi?",
+    "a": "Bottamedi ist ein Familienbetrieb, den Lorenzo Bottamedi 1974 gegründet hat. Heute, 50 Jahre später, führen drei Generationen die Arbeit fort."
+   },
+   {
+    "icona": "🅿️",
+    "q": "Wo kann man beim Verkaufsstand parken?",
+    "a": "Beim Verkaufsstand in der Via Cavalleggeri Udine gibt es Parkplätze in unmittelbarer Nähe, mitten im Zentrum von Mezzolombardo."
+   },
+   {
+    "icona": "🤝",
+    "q": "Warum sind eure Preise so günstig?",
+    "a": "Weil wir direkt einkaufen, ohne Zwischenhändler: am Großmarkt in Verona, wo wir die Ware persönlich Kiste für Kiste aussuchen, und bei den Bauern aus der Umgebung für die saisonalen Produkte aus der Gegend. Zwischen Erzeuger und Verkaufsstand steht kein weiterer Großhändler – und das merkt man beim Preis, bei gleicher Qualität."
+   },
+   {
+    "icona": "🏔️",
+    "q": "Führt ihr auch Produkte aus der Gegend?",
+    "a": "Ja. Ein Teil des Sortiments kommt von Bauern und Erzeugern aus der Rotaliana-Ebene, dem Nonstal und den umliegenden Tälern, direkt und ohne Zwischenstufen: Äpfel von Melinda und Pink Lady, Spargel aus Zambana, Beeren aus den Bergen, im Herbst Kastanien und Nüsse, Gemüse aus den Tälern. Alles andere, was im Trentino nicht wächst, suchen wir persönlich am Großmarkt in Verona aus."
+   },
+   {
+    "icona": "📍",
+    "q": "Wohin liefert ihr an Gastronomie und Hotellerie?",
+    "a": "In die gesamte Rotaliana-Ebene, in die Provinz Trient und ins Südtiroler Unterland bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll. Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien. Auskunft unter 0461 602534."
+   }
+  ],
+  "faqTitle": "Häufige Fragen",
+  "faqSubtitle": "Was uns am Verkaufsstand am häufigsten gefragt wird",
+  "faqEyebrow": "Ihre Fragen",
+  "faqCta": "Nicht gefunden, was Sie gesucht haben?",
+  "faqCall": "Rufen Sie uns an: 351 577 6198",
+  "comeRaggiungerci": "So finden Sie uns",
+  "comeSub": "Besuchen Sie uns an unseren Standorten in Mezzolombardo"
+ },
+ "dock": {
+  "menu": "Menü",
+  "call": "Anrufen",
+  "directions": "Karte",
+  "close": "Schließen",
+  "sections": [
+   {
+    "id": "hero",
+    "label": "Start",
+    "icon": "🏠"
+   },
+   {
+    "id": "about",
+    "label": "Geschichte",
+    "icon": "📖"
+   },
+   {
+    "id": "dettaglio",
+    "label": "Verkaufsstand",
+    "icon": "🛒"
+   },
+   {
+    "id": "services",
+    "label": "Leistungen",
+    "icon": "⚡"
+   },
+   {
+    "id": "products",
+    "label": "Produkte",
+    "icon": "🍎"
+   },
+   {
+    "id": "wholesale",
+    "label": "Preisliste",
+    "icon": "📋"
+   },
+   {
+    "id": "contact",
+    "label": "Kontakt",
+    "icon": "📞"
+   }
+  ],
+  "contacts": {
+   "banchetto": "Verkaufsstand",
+   "ingrosso": "Ho.Re.Ca.-Großhandel",
+   "banchettoPhone": "351 577 6198",
+   "ingrossoPhone": "0461 602534",
+   "banchettoAddress": "Via Cavalleggeri Udine, 38017 Mezzolombardo (TN)",
+   "ingrossoAddress": "Via A. de Gasperi, 47, 38017 Mezzolombardo (TN)",
+   "banchettoHours": "Mo–Sa: 7.00–19.30 Uhr"
+  }
+ },
+ "footer": {
+  "company": {
+   "name": "BOTTAMEDI",
+   "description": "Obst und Gemüse in Mezzolombardo seit 1974. Verkaufsstand in der Via Cavalleggeri Udine und Großhandel für Restaurants und Hotels in der Umgebung.",
+   "tagline": "Seit über 50 Jahren Freude an guter Ware"
+  },
+  "links": {
+   "about": "Unsere Geschichte",
+   "banchetto": "Verkaufsstand",
+   "services": "Großhandel",
+   "contact": "Kontakt",
+   "privacy": "Datenschutzerklärung",
+   "terms": "AGB",
+   "cookies": "Cookie-Richtlinie"
+  },
+  "contact": {
+   "title": "Kontakt",
+   "retail": {
+    "title": "Verkaufsstand (Detailverkauf)",
+    "address": "Via Cavalleggeri Udine, 38017 Mezzolombardo (TN)",
+    "phone": "351 577 6198",
+    "hours": "Mo–Sa: 07.00–19.30 Uhr"
+   },
+   "horeca": {
+    "title": "Ho.Re.Ca.-Großhandel",
+    "address": "Via Alcide de Gasperi, 47, 38017 Mezzolombardo (TN)",
+    "phone": "0461 602534",
+    "email": "bottamedipierluigi@virgilio.it"
+   }
+  },
+  "social": {
+   "title": "Folgen Sie uns",
+   "facebook": "Facebook",
+   "instagram": "Instagram",
+   "whatsapp": "WhatsApp"
+  },
+  "legal": {
+   "copyright": "Alle Rechte vorbehalten.",
+   "company": "Bottamedi Obst und Gemüse von Bottamedi Pierluigi",
+   "vat": "MwSt.-Nr. 02273530226",
+   "madeby": "Erstellt von Bottamedi Gianluca"
+  },
+  "quickLinks": "Schnellzugriff"
+ }
+}

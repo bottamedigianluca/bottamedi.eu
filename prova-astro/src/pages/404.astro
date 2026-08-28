@@ -1,0 +1,24 @@
+---
+// Pagina di errore: senza, Netlify mostrerebbe la sua schermata anonima.
+import Base from '../layouts/Base.astro'
+---
+<Base title="Pagina non trovata | Bottamedi" description="La pagina cercata non esiste. Torna alla home di Bottamedi Frutta e Verdura, Mezzolombardo.">
+  <section class="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 via-white to-emerald-50 px-4 py-24">
+    <div class="text-center max-w-lg">
+      <div class="text-6xl mb-6">🍎</div>
+      <h1 class="text-3xl lg:text-5xl font-bold mb-4"><span class="grad-storia">Pagina non trovata</span></h1>
+      <p class="text-lg text-gray-600 mb-8">
+        L'indirizzo che cercavi non esiste. Torna alla home, oppure chiamaci: siamo al banchetto
+        dal lunedì al sabato dalle 7:00 alle 19:30.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-green-500 to-green-600 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+          <span>🏠</span><span>Torna al sito</span>
+        </a>
+        <a href="tel:+393515776198" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-gray-700 bg-white border border-gray-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+          <span>📞</span><span>351 577 6198</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

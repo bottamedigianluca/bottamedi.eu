@@ -1,0 +1,258 @@
+---
+// I documenti legali sono una sezione della home che si apre dai
+// link nel footer, non una pagina a se': come nel sito attuale, dove
+// era un modale. Resta chiusa finche' non e' il bersaglio dell'ancora
+// (#legal), ma il testo e' sempre nel documento per i motori di ricerca.
+// Ricostruita da LegalDocuments.tsx: fondo scuro (neutral-900 →
+// neutral-800 → neutral-900), card di vetro traslucido, titolo
+// bianco→verde, badge "Sezione Sbloccata" col lucchetto che oscilla,
+// schede per passare fra i tre documenti. Nel React era un modale;
+// qui è una pagina vera, che Google può indicizzare.
+import legal from '../data/legal.json'
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const tedesco = lang === 'de'
+// I documenti legali hanno valore giuridico e restano nella lingua in
+// cui sono stati redatti: in tedesco si dichiara che sono in italiano.
+const L = tedesco
+  ? { titolo: 'Rechtliche Dokumente', sotto: 'Rechtliche Hinweise und Vorschriften',
+      intro: 'Die rechtlichen Dokumente sind in italienischer Sprache verfasst, der Rechtssprache des Betriebs.',
+      sbloccata: 'Bereich freigeschaltet', chiudi: 'Bereich schließen',
+      lettura: 'Lesezeit', aggiornato: 'Zuletzt aktualisiert', stato: 'Aktuell',
+      domanda: 'Haben Sie eine Frage?',
+      testo: 'Für Fragen zu Datenschutz, Bedingungen oder Cookies schreiben Sie uns oder rufen Sie an: wir antworten innerhalb von 24 Stunden.',
+      scrivi: 'Schreiben Sie uns' }
+  : { titolo: 'Documenti Legali', sotto: 'Informazioni legali e normative',
+      intro: '{L.intro}',
+      sbloccata: 'Sezione Sbloccata', chiudi: 'Chiudi Sezione',
+      lettura: 'Lettura', aggiornato: 'Ultimo aggiornamento', stato: 'Aggiornato',
+      domanda: 'Hai una domanda?',
+      testo: '{L.testo}',
+      scrivi: 'Scrivici' }
+
+const documenti = [
+  { id: 'privacy', titolo: 'Privacy Policy', tab: 'Privacy',
+    lettura: '3-4 min', aggiornato: 'Dicembre 2024',
+    riassunto: 'Informazioni complete su come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali secondo il GDPR.',
+    sezioni: legal['Privacy Policy'] },
+  { id: 'termini', titolo: 'Termini di Servizio', tab: 'Termini',
+    lettura: '4-5 min', aggiornato: 'Dicembre 2024',
+    riassunto: "Condizioni generali per l'utilizzo del nostro sito web e per i rapporti commerciali con Bottamedi.",
+    sezioni: legal['Termini di Servizio'] },
+  { id: 'cookie', titolo: 'Cookie Policy', tab: 'Cookie',
+    lettura: '2-3 min', aggiornato: 'Dicembre 2024',
+    riassunto: 'Informazioni dettagliate sui cookie utilizzati sul nostro sito web e come gestirli.',
+    sezioni: legal['Cookie Policy'] },
+]
+
+// Il testo usa **grassetto** e a capo: li converto in HTML.
+function formatta(t) {
+  return t
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .split(/\r?\n\r?\n/)
+    .map((p) => '<p>' + p.replace(/\r?\n/g, '<br>') + '</p>')
+    .join('')
+}
+---
+
+<span id="legal-privacy" class="ancora" aria-hidden="true"></span>
+<span id="legal-termini" class="ancora" aria-hidden="true"></span>
+<span id="legal-cookie" class="ancora" aria-hidden="true"></span>
+
+<section id="legal" class="legale relative bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 text-white pt-28 pb-14 lg:pt-36 lg:pb-20 overflow-hidden">
+    <div class="absolute top-1/4 left-0 w-72 h-72 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+      <div class="text-center mb-8 lg:mb-12">
+        <div class="inline-flex items-center gap-2 bg-green-500/20 text-green-400 px-4 py-2 rounded-full text-sm font-medium mb-6">
+          <span class="lucchetto inline-block" aria-hidden="true">🔓</span>
+          <span>{L.sbloccata}</span>
+        </div>
+
+        <h2 class="text-3xl lg:text-5xl font-bold mb-4">
+          <span class="bg-gradient-to-r from-white via-green-200 to-green-400 bg-clip-text text-transparent">{L.titolo}</span>
+        </h2>
+        <p class="text-white/80 text-lg max-w-3xl mx-auto mb-6 leading-relaxed">
+          {L.intro}
+        </p>
+
+        <a href={tedesco ? '/de/#contact' : '#contact'} class="chiudi inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-6 py-3 rounded-xl transition-all duration-300 border border-white/20 backdrop-blur-sm">
+          <span class="text-xl">×</span>
+          <span class="font-medium">{L.chiudi}</span>
+        </a>
+      </div>
+
+      <!-- Le tre schede. Senza JavaScript uso i radio: la scheda
+           selezionata mostra il suo documento e nasconde gli altri. -->
+      {documenti.map((d, i) => (
+        <input type="radio" name="doc" id={`tab-${d.id}`} class="sr-only scheda-radio" checked={i === 0} aria-label={`Mostra ${d.titolo}`} />
+      ))}
+
+      <div class="flex justify-center mb-8">
+        <div class="bg-white/5 rounded-2xl p-2 backdrop-blur-sm border border-white/10 w-full max-w-2xl">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {documenti.map((d) => (
+              <label for={`tab-${d.id}`} class={`scheda scheda-${d.id} px-4 py-3 rounded-xl font-medium transition-all duration-300 text-center cursor-pointer text-white/70 hover:text-white hover:bg-white/10`}>
+                <span class="text-sm lg:text-base">{d.tab}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto">
+        {documenti.map((d) => (
+          <article id={d.id} class={`doc doc-${d.id} scroll-mt-28`}>
+
+            <!-- Scheda informativa del documento -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 lg:p-8 mb-8 border border-white/10 backdrop-blur-sm">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                <div class="flex-1">
+                  <h3 class="text-2xl lg:text-3xl font-bold text-white mb-2">{d.titolo}</h3>
+                  <div class="flex flex-wrap items-center gap-4 text-sm text-white/60">
+                    <span class="flex items-center gap-1"><span>🕒</span><span>{L.lettura}: {d.lettura}</span></span>
+                    <span class="flex items-center gap-1"><span>📅</span><span>{L.aggiornato}: {d.aggiornato}</span></span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-medium">{L.stato}</div>
+                </div>
+              </div>
+              <p class="text-white/80 leading-relaxed text-base lg:text-lg">{d.riassunto}</p>
+            </div>
+
+            <!-- Gli articoli, apribili uno per volta -->
+            <div class="space-y-3 lg:space-y-4">
+              {d.sezioni.map((sz, j) => (
+                <details class="art bg-gradient-to-br from-white/8 to-white/4 rounded-xl lg:rounded-2xl border border-white/10 overflow-hidden backdrop-blur-sm hover:border-white/20 transition-all duration-300"
+                         style={`--i:${j}`} open={j === 0}>
+                  <summary class="flex items-center gap-3 px-5 py-4 lg:px-6 lg:py-5 cursor-pointer list-none">
+                    <span class="numero flex-shrink-0 w-8 h-8 rounded-lg bg-green-500/20 text-green-400 text-xs font-bold grid place-items-center">{j + 1}</span>
+                    <h4 class="flex-1 text-base lg:text-lg font-bold text-white">{sz.title.replace(/^\d+\.\s*/, '')}</h4>
+                    <span class="freccia flex-shrink-0 w-7 h-7 rounded-full grid place-items-center text-white/50 bg-white/10 transition-all duration-300" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </summary>
+                  <div class="px-5 pb-5 lg:px-6 lg:pb-6">
+                    <div class="testo bg-white/5 rounded-xl p-4 lg:p-6 border border-white/10 text-white/75 leading-relaxed text-sm lg:text-base"
+                         set:html={formatta(sz.content)} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          </article>
+        ))}
+
+        <!-- Chiusura: contatti su vetro, in tono col resto -->
+        <div class="mt-12 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 lg:p-8 border border-white/10 backdrop-blur-sm text-center">
+          <div class="text-3xl mb-3">💬</div>
+          <h3 class="text-xl lg:text-2xl font-bold text-white mb-2">{L.domanda}</h3>
+          <p class="text-white/70 mb-6 max-w-xl mx-auto text-sm lg:text-base">
+            {L.testo}
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="tel:+390461602534"
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-green-500 to-green-600 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+              <span>📞</span><span>0461 602534</span>
+            </a>
+            <a href="mailto:bottamedipierluigi@virgilio.it"
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm hover:-translate-y-0.5 transition-all duration-300">
+              <span>📧</span><span>{L.scrivi}</span>
+            </a>
+          </div>
+          <p class="text-xs text-white/40 mt-6">
+            Bottamedi Pierluigi · P.IVA 02273530226 · Via Alcide de Gasperi 47, 38017 Mezzolombardo (TN)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<style>
+  /* Chiusa finche' non la si apre da un link del footer. Uso
+     grid-template-rows invece di display:none cosi' l'apertura e'
+     animata, e il testo resta nel documento per i motori di ricerca. */
+  #legal {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding-block: 0;
+    transition: grid-template-rows .5s cubic-bezier(.16,1,.3,1), padding-block .5s ease;
+    /* Da chiusa il browser non la impagina affatto: il testo resta nel
+       documento per i motori di ricerca, ma non costa nulla al
+       caricamento della home. */
+    content-visibility: auto;
+    contain-intrinsic-size: 0;
+  }
+  #legal > * { overflow: hidden; min-height: 0; }
+  #legal:target,
+  body:has(#legal-privacy:target) #legal,
+  body:has(#legal-termini:target) #legal,
+  body:has(#legal-cookie:target) #legal { content-visibility: visible; }
+
+  /* Ancore invisibili: servono solo a dire quale documento aprire */
+  .ancora { display: block; height: 0; scroll-margin-top: 6rem; }
+  #legal:target,
+  body:has(#legal-privacy:target) #legal,
+  body:has(#legal-termini:target) #legal,
+  body:has(#legal-cookie:target) #legal { grid-template-rows: 1fr; }
+
+  summary::-webkit-details-marker { display: none; }
+
+  /* Il lucchetto oscilla, come nel sito attuale */
+  .lucchetto { animation: lucchetto 2s ease-in-out infinite; }
+  @keyframes lucchetto {
+    0%, 100% { rotate: 0deg }
+    25% { rotate: 15deg }
+    75% { rotate: -15deg }
+  }
+
+  /* Schede: la selezionata diventa bianca su testo scuro. Il :has()
+     legge quale radio e' spuntato e mostra il documento giusto. */
+  .doc { display: none; }
+  body:has(#tab-privacy:checked) .doc-privacy,
+  body:has(#tab-termini:checked) .doc-termini,
+  body:has(#tab-cookie:checked)  .doc-cookie { display: block; }
+
+  /* Arrivando da un link del footer si apre il documento giusto */
+  body:has(#legal-termini:target) .doc-privacy,
+  body:has(#legal-cookie:target)  .doc-privacy { display: none; }
+  body:has(#legal-termini:target) .doc-termini,
+  body:has(#legal-cookie:target)  .doc-cookie { display: block; }
+
+  body:has(#tab-privacy:checked) .scheda-privacy,
+  body:has(#tab-termini:checked) .scheda-termini,
+  body:has(#tab-cookie:checked)  .scheda-cookie {
+    background: #fff; color: #111827;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / .3);
+  }
+
+  /* Se :has() non c'e', si vedono tutti e tre di seguito: il
+     contenuto resta raggiungibile invece di sparire. */
+  @supports not selector(body:has(*)) {
+    .doc { display: block; margin-bottom: 3rem; }
+  }
+
+  .scheda:active { scale: .98; }
+  .chiudi:hover { transform: translateY(-2px) scale(1.05); }
+  .chiudi { transition: transform .3s var(--spring), background .3s ease; }
+
+  /* Gli articoli entrano a cascata, 50ms l'uno */
+  .art { animation: art-in .35s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 50ms); }
+  @keyframes art-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+  .art[open] { border-color: rgb(255 255 255 / .2); }
+  .art[open] .freccia { rotate: 180deg; color: #4ade80; background: rgb(74 222 128 / .15); }
+  .art[open] .numero { background: rgb(74 222 128 / .3); }
+
+  .testo :global(p) { margin-bottom: .75rem; }
+  .testo :global(p:last-child) { margin-bottom: 0; }
+  .testo :global(strong) { color: #fff; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lucchetto, .art { animation: none }
+  }
+</style>

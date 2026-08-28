@@ -1,0 +1,111 @@
+<script>
+    // Attribuzione traffico: Google Ads (gclid/utm) vs organico vs diretto
+    const _p = new URLSearchParams(window.location.search);
+    const isFromGoogleAds = _p.has('gclid') || _p.get('utm_source') === 'google' || _p.get('utm_medium') === 'cpc';
+    if (isFromGoogleAds) {
+      sessionStorage.setItem('traffic_source', 'google_ads');
+      sessionStorage.setItem('gclid', _p.get('gclid') || '');
+    }
+    const trafficSource = sessionStorage.getItem('traffic_source')
+      || (document.referrer.includes('google') ? 'google_organic' : 'direct');
+
+    // Le conversioni sono telefonata, WhatsApp e indicazioni stradali:
+    // vanno tracciate anche se avvengono prima che GA4 sia caricato
+    window._trackQueue = [];
+    const queueOrTrack = (name, params) => {
+      if (window.track) window.track(name, params);
+      else window._trackQueue.push([name, params]);
+    };
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a, button');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      const text = (link.innerText || '').trim().slice(0, 60);
+
+      if (href.startsWith('tel:')) {
+        queueOrTrack('conversion_phone_call', {
+          category: 'Conversion', label: 'Chiamata ' + href.replace('tel:', ''),
+          phone_number: href.replace('tel:', '')
+        });
+      } else if (href.includes('wa.me') || href.includes('whatsapp')) {
+        queueOrTrack('conversion_whatsapp', { category: 'Conversion', label: 'WhatsApp ' + text });
+      } else if (href.includes('maps.app.goo.gl') || href.includes('google.com/maps')) {
+        queueOrTrack('conversion_directions', { category: 'Conversion', label: 'Indicazioni ' + text });
+      } else if (href.startsWith('mailto:')) {
+        queueOrTrack('conversion_email', { category: 'Conversion', label: href.replace('mailto:', '') });
+      }
+    }, { passive: true });
+
+    // Carica GA4 dopo user interaction
+    let analyticsLoaded = false;
+    function loadAnalytics() {
+      if (analyticsLoaded) return;
+      analyticsLoaded = true;
+      
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL9HZJKCE';
+      document.head.appendChild(script);
+      
+      script.onload = () => {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        // Google Ads: conversion linker (attribuzione campagne)
+        gtag('config', 'AW-3069185492');
+        gtag('config', 'G-ZYL9HZJKCE', {
+          traffic_type: trafficSource,
+          is_paid_traffic: isFromGoogleAds,
+          send_page_view: true,
+          custom_map: {
+            dimension1: 'section',
+            dimension2: 'interaction',
+            dimension3: 'value'
+          }
+        });
+        
+        // Sistema tracking leggero
+        window.track = (event, params) => {
+          if (window.location.hostname === 'localhost') {
+            console.log('📊', event, params);
+          }
+          gtag('event', event, {
+            event_category: params.category || 'General',
+            event_label: params.label || '',
+            value: params.value || 1,
+            traffic_source: trafficSource,
+            ...params
+          });
+        };
+
+        // Engagement reale: distingue il rimbalzo vero dalla visita breve ma utile
+        setTimeout(() => window.track('engaged_visit_15s', {
+          category: 'Engagement', label: 'Visita attiva > 15s', value: 15
+        }), 15000);
+        setTimeout(() => window.track('deep_engaged_visit_60s', {
+          category: 'Engagement', label: 'Visita approfondita > 60s', value: 60
+        }), 60000);
+
+        if (isFromGoogleAds) {
+          window.track('google_ads_landing', {
+            category: 'Advertising', label: 'Ad Landing',
+            gclid: sessionStorage.getItem('gclid') || ''
+          });
+        }
+
+        // Coda degli eventi raccolti prima che GA4 fosse pronto
+        (window._trackQueue || []).forEach(a => window.track(a[0], a[1]));
+        window._trackQueue = [];
+      };
+    }
+    
+    // Carica analytics su prima interazione
+    ['scroll', 'click', 'touchstart'].forEach(event => {
+      window.addEventListener(event, loadAnalytics, { once: true, passive: true });
+    });
+    
+    // Fallback dopo 4 secondi
+    setTimeout(loadAnalytics, 4000);
+  </script>

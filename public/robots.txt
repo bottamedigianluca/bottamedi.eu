@@ -69,6 +69,7 @@ User-agent: Bytespider
 Allow: /
 
 # Riferimenti alle sitemap
+Sitemap: https://bottamedi.eu/sitemap.xml
 Sitemap: https://bottamedi.eu/sitemap-index.xml
 Sitemap: https://bottamedi.eu/sitemap-images.xml
 # Aggiunta sitemap video (se ne crei una)

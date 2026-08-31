@@ -26,12 +26,10 @@
 # in memoria: invece di restituire un errore li mando dove il contenuto
 # si trova adesso, cosi' le segnalazioni di pagina non trovata si
 # chiudono da sole.
-[[redirects]]
-  from = "/sitemap.xml"
-  to = "/sitemap-index.xml"
-  status = 301
-  force = true
-
+# /sitemap.xml resta un file vero, non un reindirizzamento: Search
+# Console la richiede su www, che a sua volta rimanda al dominio senza
+# www. Due salti di fila e Google rinuncia ("Impossibile recuperare").
+# Servendo il file direttamente, il salto e' uno solo.
 [[redirects]]
   from = "/sitemap-data.xml"
   to = "/sitemap-index.xml"

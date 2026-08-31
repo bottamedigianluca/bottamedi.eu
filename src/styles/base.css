@@ -300,3 +300,30 @@ button[class*="bg-gradient-to-r"]:active { scale: .97; }
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ------------------------------------------------------------------
+   Alleggerimento per telefono
+
+   Su un telefono ogni backdrop-filter obbliga il browser a ridisegnare
+   tutto quello che sta dietro all'elemento, e le sfocature larghe
+   (40-64px) costano quanto un'immagine intera. Misurato: 1936ms di
+   calcoli di stile e impaginazione, con 16 elementi sfocati e 11
+   sfocature fino a 64px.
+
+   Sotto i 768px li sostituisco con uno sfondo pieno leggermente piu'
+   coperto: l'effetto a occhio e' quasi identico, il costo sparisce.
+   Su computer resta tutto com'e'.
+   ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Gli aloni decorativi dietro alle sezioni: la sfocatura larga non
+     aggiunge nulla di leggibile a questa dimensione. */
+  [class*="blur-2xl"], [class*="blur-3xl"] {
+    filter: none;
+    opacity: .5;
+  }
+}

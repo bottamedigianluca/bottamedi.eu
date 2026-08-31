@@ -22,6 +22,55 @@
   status = 301
   force = true
 
+# Indirizzi che esistevano nel sito precedente e che Google ha ancora
+# in memoria: invece di restituire un errore li mando dove il contenuto
+# si trova adesso, cosi' le segnalazioni di pagina non trovata si
+# chiudono da sole.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap-data.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+  force = true
+
+# I documenti legali ora sono una sezione della home
+[[redirects]]
+  from = "/privacy"
+  to = "/#legal-privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/*"
+  to = "/#legal-privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookie-policy"
+  to = "/#legal-cookie"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/termini"
+  to = "/#legal-termini"
+  status = 301
+  force = true
+
+# Il vecchio service worker: restituisco un file vuoto invece di un
+# errore, cosi' i browser che lo cercano smettono di riprovare.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Content-Type = "text/javascript"
+    Cache-Control = "no-store"
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]

@@ -110,17 +110,39 @@ const cta = [
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     var atteso = false
+    var ultimo = -1
+    var attivo = true
+
     function aggiorna() {
       atteso = false
-      var t = Math.min(window.scrollY / 800, 1)   // stessa corsa del sito attuale
-      hero.style.setProperty('--para', t.toFixed(3))
+      if (!attivo) return
+      var t = Math.min(window.scrollY / 800, 1)
+      // Se il valore non e' cambiato in modo percepibile, non tocco
+      // nulla: ogni scrittura costa al browser un ricalcolo.
+      if (Math.abs(t - ultimo) < 0.004) return
+      ultimo = t
+      hero.style.transform = 'translate3d(0,' + (t * 60).toFixed(1) + 'px,0)'
+      hero.style.opacity = (1 - t * 0.6).toFixed(3)
     }
+
     addEventListener('scroll', function () {
       if (atteso) return
       atteso = true
       requestAnimationFrame(aggiorna)
     }, { passive: true })
     aggiorna()
+
+    // Quando l'hero esce dallo schermo smetto del tutto: piu' in basso
+    // nella pagina non c'e' motivo di calcolare un parallasse che
+    // nessuno vede.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (voci) {
+        attivo = voci[0].isIntersecting
+        hero.style.willChange = attivo ? 'transform, opacity' : 'auto'
+      }, { threshold: 0 }).observe(document.getElementById('hero') || hero)
+    } else {
+      hero.style.willChange = 'transform, opacity'
+    }
   })();
 
   (function () {

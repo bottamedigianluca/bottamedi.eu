@@ -188,11 +188,12 @@ button[class*="bg-gradient-to-r"]:active { scale: .97; }
    variabile CSS, perche' le timeline di scorrimento non attraversano
    l'overflow:hidden dell'hero. Il movimento resta comunque una
    trasformazione, quindi gira sulla scheda video. */
-.hero-parallasse {
-  transform: translateY(calc(var(--para, 0) * 60px));
-  opacity: calc(1 - var(--para, 0) * 0.6);
-  will-change: transform, opacity;
-}
+/* Il parallasse scrive direttamente su transform e opacity, non su
+   una variabile CSS: calc() dentro una custom property costringe il
+   browser a rifare i conti su tutta la pagina a ogni scorrimento, e
+   si sentono gli scatti. Il will-change viene acceso solo mentre
+   serve, dallo script. */
+.hero-parallasse { transform: translateZ(0); }
 @media (prefers-reduced-motion: reduce) {
   .hero-parallasse { transform: none; opacity: 1 }
 }

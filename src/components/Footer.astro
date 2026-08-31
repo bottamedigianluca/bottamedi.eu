@@ -138,7 +138,11 @@ const link = tedesco
 </footer>
 
 <style>
-  .alone-a, .alone-b { will-change: transform, opacity }
+  /* Niente will-change permanente: due aloni sfocati da 384px tenuti
+     sempre su un livello separato costano memoria video anche quando
+     il footer e' fuori schermo. L'animazione e' gia' sul compositor
+     per conto suo. */
+  .alone-a, .alone-b { contain: paint; }
   @media (prefers-reduced-motion: no-preference) {
     .alone-a { animation: respiro-a 8s ease-in-out infinite; }
     .alone-b { animation: respiro-b 10s ease-in-out 2s infinite; }

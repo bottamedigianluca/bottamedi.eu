@@ -1,17 +1,40 @@
-# Robots.txt per Bottamedi Frutta e Verdura
-# Ottimizzato per posizionamento SEO su Google
+# Bottamedi Frutta e Verdura - Mezzolombardo (TN)
 
+# Regola generale: tutto aperto.
+# Le esclusioni stanno qui sotto perche' valgano per tutti: nel file
+# precedente erano finite sotto "User-agent: DotBot" e quindi valevano
+# solo per lui.
 User-agent: *
 Allow: /
+Disallow: /_astro/
+Allow: /manifest.json
 
-# Consenti accesso completo ai principali motori di ricerca
-User-agent: Googlebot
+# Assistenti AI: consentiti di proposito. Rispondono a chi chiede
+# consigli su fornitori e negozi in zona, e devono poterci trovare.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Bingbot
-Allow: /
-
-# Blocca crawler dannosi o inutili
+# Raccoglitori di dati senza ritorno per l'attivita'
+User-agent: CCBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
 User-agent: SemrushBot
 Disallow: /
 User-agent: AhrefsBot
@@ -21,59 +44,6 @@ Disallow: /
 User-agent: DotBot
 Disallow: /
 
-# Blocca file di sviluppo non necessari per l'indicizzazione
-Disallow: /src/
-Disallow: /node_modules/
-# Rimosse le regole problematiche per .json, .ts, .tsx
-Disallow: /vite.config.ts
-Disallow: /package.json
-Disallow: /tsconfig.json
-
-# Consenti manifest PWA e service worker
-Allow: /manifest.json
-
-# Crawler AI: consenso esplicito. Senza una regola dedicata molti crawler
-# procedono comunque, ma l'allow esplicito e' il segnale che questi sistemi
-# cercano, e permette di distinguerli dalle regole generiche.
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-# Riferimenti alle sitemap
 Sitemap: https://bottamedi.eu/sitemap.xml
 Sitemap: https://bottamedi.eu/sitemap-index.xml
 Sitemap: https://bottamedi.eu/sitemap-images.xml
-# Aggiunta sitemap video (se ne crei una)
-# Sitemap: https://bottamedi.eu/sitemap-videos.xml
-
-# Crawl-delay
-Crawl-delay: 1

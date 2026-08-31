@@ -1,100 +1,25 @@
 {
-  "name": "bottamedi-website",
+  "name": "prova-astro",
   "version": "1.0.0",
-  "private": true,
-  "description": "Bottamedi - Frutta e Verdura Fresca dal 1974. Servizio dettaglio e ingrosso HORECA a Mezzolombardo, Trentino.",
-  "homepage": "https://www.bottamedi.eu",
-  "keywords": [
-    "bottamedi",
-    "frutta",
-    "verdura",
-    "mezzolombardo",
-    "trentino",
-    "horeca",
-    "ingrosso",
-    "dettaglio",
-    "biologico",
-    "locale"
-  ],
-  "author": {
-    "name": "Bottamedi Gianluca",
-    "email": "bottamedipierluigi@virgilio.it",
-    "url": "https://www.bottamedi.eu"
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "license": "UNLICENSED",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "core-js": "^3.35.0",
-    "framer-motion": "^10.16.16",
-    "maath": "^0.10.8",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-helmet-async": "^2.0.4",
-    "react-intersection-observer": "^9.5.3",
-    "web-vitals": "^3.5.0"
+    "astro": "^7.2.4"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^25.0.7",
-    "@rollup/plugin-node-resolve": "^15.2.3",
-    "@rollup/plugin-terser": "^0.4.4",
-    "@types/jest": "^29.5.8",
-    "@types/node": "^20.10.0",
-    "@types/react": "^18.2.45",
-    "@types/react-dom": "^18.2.18",
-    "@typescript-eslint/eslint-plugin": "^6.13.1",
-    "@typescript-eslint/parser": "^6.13.1",
-    "@vitejs/plugin-react-swc": "^3.5.0",
-    "autoprefixer": "^10.4.16",
-    "eslint": "^8.54.0",
-    "eslint-plugin-react": "^7.33.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "postcss": "^8.4.32",
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "lighthouse": "^13.4.1",
     "puppeteer": "^25.8.0",
-    "puppeteer-core": "^25.8.0",
-    "rollup": "^4.9.6",
-    "tailwindcss": "^3.3.6",
-    "terser": "^5.24.0",
-    "typescript": "^5.3.3",
-    "vite": "^5.0.8"
-  },
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "eslint src --ext .js,.jsx,.ts,.tsx --quiet",
-    "lint:fix": "eslint src --ext .js,.jsx,.ts,.tsx --fix",
-    "type-check": "tsc --noEmit --skipLibCheck",
-    "clean": "rm -rf dist node_modules/.vite",
-    "prerender": "node scripts/prerender.mjs",
-    "build:seo": "vite build && node scripts/prerender.mjs"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ],
-    "rules": {
-      "no-unused-vars": "warn",
-      "@typescript-eslint/no-unused-vars": "warn"
-    }
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all",
-      "not ie <= 11"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "engines": {
-    "node": "20.x",
-    "npm": ">=10.0.0"
-  },
-  "optionalDependencies": {
-    "lighthouse": "^13.4.1"
+    "tailwindcss": "^4.3.3"
   }
 }

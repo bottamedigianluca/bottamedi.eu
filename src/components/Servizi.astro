@@ -1,0 +1,271 @@
+---
+// Su desktop il sito attuale non mette le due card affiancate: e' un
+// selettore: a sinistra le due schede cliccabili, a destra un pannello
+// che resta agganciato mentre si scorre e mostra il servizio scelto.
+// Su telefono restano una sotto l'altra, come li'.
+// La scelta qui e' fatta con dei radio + :has(), senza JavaScript.
+import it from '../data/it.json'
+import de from '../data/de.json'
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const t = lang === 'de' ? de.servizi : it.servizi
+const servizi = t.services
+const parole = t.title.split(' ')
+const L = lang === 'de'
+  ? { mostra: 'Details anzeigen' }
+  : { mostra: 'Mostra i dettagli' }
+
+---
+
+<section id="services" class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-30 pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-64 h-64 bg-green-200 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-blue-200 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center mb-12 lg:mb-16">
+      <h2 class="reveal text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-4">
+        <span class="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent parole">
+          {parole.map((w, i) => <span>{w}{i < parole.length - 1 ? ' ' : ''}</span>)}
+        </span>
+      </h2>
+      <p class="reveal text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+{t.subtitle}
+      </p>
+    </div>
+
+    <!-- ===== DESKTOP: schede a sinistra, dettaglio agganciato a destra ===== -->
+    <div class="hidden lg:grid lg:grid-cols-2 gap-10 items-start">
+
+      <div class="space-y-5">
+        {servizi.map((s, i) => (
+          <label class={`scheda scheda-${s.id} reveal relative block overflow-hidden rounded-2xl cursor-pointer shadow-lg hover:shadow-xl transition-all duration-200`}
+                 style={`--i:${i}`}>
+            <!-- Il radio sta dentro la sua scheda: cliccando la scheda
+                 il browser non deve andarlo a cercare altrove nella
+                 pagina, e quindi non scorre. -->
+            <input type="radio" name="servizio" id={`srv-${s.id}`} class="srv-radio" checked={i === 0}
+                   aria-label={`${L.mostra}: ${s.title}`} />
+            <div class="relative h-64 overflow-hidden">
+              <img src={`/images/${s.img}-1024w.webp`}
+                   srcset={`/images/${s.img}-640w.webp 640w, /images/${s.img}-1024w.webp 1024w`}
+                   sizes="50vw" width="1200" height="675" loading="lazy" decoding="async"
+                   alt={`${s.title} - Bottamedi Mezzolombardo`}
+                   class="absolute inset-0 w-full h-full object-cover transition-transform duration-500" />
+              <div class={`absolute inset-0 bg-gradient-to-t ${s.velo}`}></div>
+            </div>
+
+            <div class="absolute inset-0 flex flex-col justify-end p-5 lg:p-6 text-white">
+              <div class="text-3xl lg:text-4xl mb-3 drop-shadow-lg">{s.icon}</div>
+              <h3 class="text-lg lg:text-xl xl:text-2xl font-bold mb-2 drop-shadow-lg leading-tight">{s.title}</h3>
+              <p class="text-white/90 mb-3 text-sm lg:text-base drop-shadow leading-relaxed">{s.shortDesc}</p>
+              <div class="flex gap-4 text-xs lg:text-sm">
+                {s.stats.slice(0, 2).map((n) => (
+                  <div class="text-center">
+                    <div class="font-bold text-base lg:text-lg drop-shadow"
+                         data-conta={parseInt(n.value, 10)} data-conta-testo={n.value}>{n.value}</div>
+                    <div class="text-white/80 drop-shadow text-xs">{n.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Il segno di spunta sulla scheda scelta -->
+            <span class="spunta absolute top-3 right-3 w-6 h-6 bg-white rounded-full grid place-items-center shadow-lg"><span class="w-3 h-3 bg-blue-500 rounded-full"></span></span>
+          </label>
+        ))}
+      </div>
+
+      <!-- Il pannello resta agganciato mentre si scorre. I due
+           dettagli occupano la stessa cella: l'altezza e' quella del
+           piu' lungo e non cambia cambiando servizio, cosi' la pagina
+           non si muove sotto il dito. -->
+      <div class="sticky top-20 grid pannelli">
+        {servizi.map((s) => (
+          <div class={`dettaglio dettaglio-${s.id} bg-white rounded-2xl shadow-xl p-6 xl:p-8 border border-gray-100`}>
+            <div class="flex items-center gap-4 mb-6">
+              <div class={`w-14 h-14 rounded-xl bg-gradient-to-br ${s.statGrad} flex items-center justify-center text-2xl shadow-lg flex-shrink-0`}>{s.icon}</div>
+              <div>
+                <h3 class="text-xl xl:text-2xl font-bold text-gray-900">{s.title}</h3>
+                <p class="text-gray-600 text-sm">{s.shortDesc}</p>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <p class="text-gray-700 leading-relaxed mb-3 text-sm lg:text-base">{s.description}</p>
+              <p class="text-gray-600 leading-relaxed text-sm">{s.longDescription}</p>
+            </div>
+
+            <div class="mb-6">
+              <h4 class="text-lg font-semibold text-gray-900 mb-4">{t.whatWeOffer}</h4>
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+                {s.features.map((p, k) => (
+                  <div class={`punto flex items-start gap-3 p-3 rounded-xl ${s.tint} border border-gray-100 hover:shadow-sm transition-shadow duration-150`}
+                       style={`--k:${k}`}>
+                    <div class="text-xl flex-shrink-0">{p.icon}</div>
+                    <div>
+                      <h5 class={`font-medium ${s.accent} mb-1 text-sm`}>{p.title}</h5>
+                      <p class="text-gray-600 text-xs leading-relaxed">{p.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-gray-100">
+              {s.stats.map((n) => (
+                <div class="text-center">
+                  <div class={`text-2xl font-bold bg-gradient-to-r ${s.statGrad} bg-clip-text text-transparent`}
+                       data-conta={parseInt(n.value, 10)} data-conta-testo={n.value}>{n.value}</div>
+                  <div class="text-[11px] text-gray-500 leading-tight mt-0.5">{n.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ===== TELEFONO: una sotto l'altra, tutto aperto ===== -->
+    <div class="lg:hidden space-y-6">
+      {servizi.map((s) => (
+        <div class="reveal bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div class="relative h-56 overflow-hidden">
+            <img src={`/images/${s.img}-640w.webp`}
+                 srcset={`/images/${s.img}-640w.webp 640w, /images/${s.img}-1024w.webp 1024w`}
+                 sizes="100vw" width="1200" height="675" loading="lazy" decoding="async"
+                 alt={`${s.title} - Bottamedi Mezzolombardo`}
+                 class="absolute inset-0 w-full h-full object-cover" />
+            <div class={`absolute inset-0 bg-gradient-to-t ${s.velo}`}></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-5 text-white">
+              <div class="text-3xl mb-2">{s.icon}</div>
+              <h3 class="text-xl font-bold mb-1 drop-shadow-lg">{s.title}</h3>
+              <p class="text-white/90 text-sm drop-shadow">{s.shortDesc}</p>
+            </div>
+          </div>
+
+          <div class="p-5">
+            <p class="text-gray-700 leading-relaxed mb-3 text-sm">{s.description}</p>
+            <p class="text-gray-600 leading-relaxed text-xs mb-5">{s.longDescription}</p>
+
+            <div class="grid grid-cols-3 gap-3 mb-5 py-4 border-y border-gray-100">
+              {s.stats.map((n) => (
+                <div class="text-center">
+                  <div class={`text-xl font-bold bg-gradient-to-r ${s.statGrad} bg-clip-text text-transparent`}
+                       data-conta={parseInt(n.value, 10)} data-conta-testo={n.value}>{n.value}</div>
+                  <div class="text-[10px] text-gray-500 leading-tight">{n.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <h4 class="text-base font-semibold text-gray-900 mb-3">{t.whatWeOffer}</h4>
+            <div class="space-y-2">
+              {s.features.map((p) => (
+                <div class={`flex items-start gap-3 p-3 rounded-lg ${s.tint} border border-gray-50`}>
+                  <div class="text-lg flex-shrink-0">{p.icon}</div>
+                  <div>
+                    <h5 class={`font-medium ${s.accent} mb-1 text-sm`}>{p.title}</h5>
+                    <p class="text-gray-600 text-xs leading-relaxed">{p.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Selezionando un radio il browser lo porta in vista e la pagina si
+  // sposta. Correggerlo dopo lascia vedere un guizzo: qui il click
+  // viene gestito a mano prima che il browser possa muovere nulla.
+  (function () {
+    document.querySelectorAll('.scheda').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        e.preventDefault()
+        var radio = card.querySelector('.srv-radio')
+        if (!radio || radio.checked) return
+        var y = window.scrollY
+        radio.checked = true
+        // Se qualcosa ha comunque mosso la pagina, la rimetto subito
+        if (window.scrollY !== y) window.scrollTo(0, y)
+        requestAnimationFrame(function () {
+          if (window.scrollY !== y) window.scrollTo(0, y)
+        })
+      })
+    })
+  })()
+</script>
+
+<style>
+  /* Il dettaglio mostrato e' quello della scheda scelta. La scelta
+     sta in un radio nascosto: nessun JavaScript. */
+  /* I due pannelli stanno nella stessa cella della griglia: quello
+     non scelto resta li' ma invisibile, cosi' l'altezza complessiva
+     e' sempre la stessa e nulla si sposta. */
+  .pannelli > * { grid-area: 1 / 1; }
+  .dettaglio { opacity: 0; visibility: hidden; pointer-events: none; }
+  body:has(#srv-banchetto:checked) .dettaglio-banchetto,
+  body:has(#srv-ingrosso:checked)  .dettaglio-ingrosso {
+    opacity: 1; visibility: visible; pointer-events: auto;
+  }
+
+  /* La scheda scelta prende l'anello colorato e si solleva */
+  /* I radio non devono stare nel flusso: se ci stanno, selezionandoli
+     il browser ci scorre sopra e la pagina salta. Nel sito attuale
+     era uno stato React, che non muove nulla. */
+  .srv-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  /* Anello blu con distacco, come nel sito attuale
+     (ring-2 ring-offset-1 ring-blue-400) */
+  .spunta { opacity: 0; scale: 0; transition: opacity .15s ease, scale .15s cubic-bezier(.2,.9,.3,1.2) }
+  body:has(#srv-banchetto:checked) .scheda-banchetto,
+  body:has(#srv-ingrosso:checked)  .scheda-ingrosso {
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #60a5fa,
+                0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+  }
+  body:has(#srv-banchetto:checked) .scheda-banchetto .spunta,
+  body:has(#srv-ingrosso:checked)  .scheda-ingrosso .spunta { opacity: 1; scale: 1 }
+
+  /* Hover e pressione con i valori del sito attuale */
+  .scheda { transition: transform .2s cubic-bezier(.25,.46,.45,.94), box-shadow .2s ease; }
+  .scheda:hover { transform: translateY(-3px) scale(1.01); }
+  .scheda:active { transform: scale(.99); }
+
+  /* Se :has() non c'e' si vedono entrambi i dettagli di seguito:
+     il contenuto resta raggiungibile invece di sparire. */
+  @supports not selector(body:has(*)) {
+    .pannelli > * { grid-area: auto }
+    .dettaglio { opacity: 1; visibility: visible; margin-bottom: 1.5rem }
+    .spunta { display: none }
+  }
+
+  .scheda:hover img { scale: 1.04 }
+  .scheda img { transition: scale .5s cubic-bezier(.16,1,.3,1) }
+  .scheda:active { scale: .99 }
+
+  /* Il pannello entra da destra sfocandosi, come nel sito attuale:
+     x da 20 a 0, blur da 2px a 0, in 0.3s. */
+  body:has(#srv-banchetto:checked) .dettaglio-banchetto,
+  body:has(#srv-ingrosso:checked)  .dettaglio-ingrosso {
+    animation: pannello-in .3s cubic-bezier(.25,.46,.45,.94) both;
+  }
+  @keyframes pannello-in {
+    from { opacity: 0; transform: translateX(20px); filter: blur(2px) }
+    to   { opacity: 1; transform: none; filter: blur(0) }
+  }
+
+  /* I punti di forza entrano a scalare, 30ms l'uno */
+  .dettaglio .punto { animation: punto-in .2s ease-out both; animation-delay: calc(var(--k) * 30ms) }
+  @keyframes punto-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dettaglio, .dettaglio .punto { animation: none }
+    .scheda:hover { transform: none }
+    .scheda:hover img { scale: 1 }
+  }
+</style>

@@ -1,0 +1,723 @@
+{
+ "hero": {
+  "title": "BOTTAMEDI",
+  "subtitle": "Frutta e Verdura",
+  "tagline": "Scelta ogni mattina al mercato",
+  "tagline2": "A Mezzolombardo dal 1974",
+  "since": "Da oltre",
+  "yearsCount": 50,
+  "yearsLabel": "anni",
+  "cta1": "Al Banchetto",
+  "cta2": "Ingrosso",
+  "cta3": "La Nostra Storia"
+ },
+ "prodotti": {
+  "title": "Cosa trovi sul banco?",
+  "subtitle": "Il tuo fruttivendolo a Mezzolombardo: oltre 150 varietà di frutta e verdura fresca, ortofrutta selezionata ogni giorno al mercato per il banchetto e per ristoranti e hotel della provincia di Trento",
+  "categories": [
+   {
+    "id": "fruits",
+    "title": "Frutta Fresca",
+    "shortDesc": "Varietà di stagione dal Trentino e oltre",
+    "description": "La nostra frutta viene selezionata alle prime ore del mattino dai migliori produttori del Trentino Alto Adige e da fornitori selezionati in tutta Italia.",
+    "longDescription": "Ogni giorno iniziamo la nostra giornata controllando personalmente ogni cassetta di frutta che arriva al nostro deposito. Dalle famose mele Melinda del Trentino agli agrumi siciliani, dalla frutta esotica di stagione ai piccoli frutti di montagna, garantiamo sempre la massima freschezza e qualità. La nostra esperienza di 50 anni ci permette di selezionare solo i prodotti migliori per i nostri clienti.",
+    "icon": "🍎",
+    "image": "/images/melinda_golden.webp",
+    "velo": "from-red-500 to-orange-500 opacity-75",
+    "bottone": "from-orange-500 to-red-500",
+    "products": [
+     {
+      "name": "Mele Melinda DOP",
+      "season": "Tutto l'anno",
+      "origin": "Val di Non"
+     },
+     {
+      "name": "Kiwi Gold Premium",
+      "season": "Ott-Apr",
+      "origin": "Nuova Zelanda"
+     },
+     {
+      "name": "Pesche & Albicocche",
+      "season": "Giu-Set",
+      "origin": "Emilia Romagna"
+     },
+     {
+      "name": "Uva da tavola Italia",
+      "season": "Ago-Nov",
+      "origin": "Puglia/Sicilia"
+     },
+     {
+      "name": "Agrumi Premium",
+      "season": "Nov-Apr",
+      "origin": "Sicilia/Calabria"
+     },
+     {
+      "name": "Frutti di bosco",
+      "season": "Mag-Set",
+      "origin": "Val di Sole"
+     },
+     {
+      "name": "Pere Williams",
+      "season": "Lug-Ott",
+      "origin": "Val di Non"
+     },
+     {
+      "name": "Fragole di montagna",
+      "season": "Mar-Giu",
+      "origin": "Altopiani trentini"
+     },
+     {
+      "name": "Susine Regina Claudia",
+      "season": "Lug-Set",
+      "origin": "Trentino"
+     },
+     {
+      "name": "Ciliegie Duroni",
+      "season": "Mag-Lug",
+      "origin": "Vignola/Trentino"
+     },
+     {
+      "name": "Avocado",
+      "season": "Tutto l'anno",
+      "origin": "Spagna/Perù"
+     },
+     {
+      "name": "Ananas",
+      "season": "Tutto l'anno",
+      "origin": "Costa Rica"
+     },
+     {
+      "name": "Banane",
+      "season": "Tutto l'anno",
+      "origin": "Ecuador"
+     },
+     {
+      "name": "Meloni",
+      "season": "Giu-Set",
+      "origin": "Mantova/Sicilia"
+     },
+     {
+      "name": "Angurie",
+      "season": "Giu-Ago",
+      "origin": "Italia"
+     },
+     {
+      "name": "Mele Pink Lady",
+      "season": "Nov-Giu",
+      "origin": "Val di Non"
+     },
+     {
+      "name": "Limoni e Arance",
+      "season": "Nov-Apr",
+      "origin": "Sicilia"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🌅",
+      "title": "Selezione Mattutina",
+      "desc": "Controllo qualità alle prime ore"
+     },
+     {
+      "icon": "❄️",
+      "title": "Catena del Freddo",
+      "desc": "Conservazione ottimale garantita"
+     },
+     {
+      "icon": "🏔️",
+      "title": "Prodotti Alpini",
+      "desc": "Specialità del territorio trentino"
+     },
+     {
+      "icon": "📦",
+      "title": "Packaging Curato",
+      "desc": "Confezionamento per preservare la freschezza"
+     }
+    ]
+   },
+   {
+    "id": "vegetables",
+    "title": "Verdure Fresche",
+    "shortDesc": "Dal campo alla tavola in 24 ore",
+    "description": "Le verdure arrivano dai campi del Trentino e del Veneto. Quando un ortaggio è di stagione qui, è quello che trovi sul banco.",
+    "longDescription": "Collaboriamo direttamente con i migliori agricoltori del territorio per offrire verdure di stagione sempre fresche e saporite. I nostri famosi pomodori cuore di bue, le zucche di Mantova, i cavoli verza del Trentino e tutte le verdure a foglia verde vengono selezionate una per una. Privilegiamo sempre i prodotti a chilometro zero quando possibile, per ridurre l'impatto ambientale e garantire la massima freschezza.",
+    "icon": "🥬",
+    "image": "/images/pomodori_cuore_bue.webp",
+    "velo": "from-green-500 to-emerald-500 opacity-75",
+    "bottone": "from-green-500 to-emerald-600",
+    "products": [
+     {
+      "name": "Pomodori Cuore di Bue",
+      "season": "Mag-Set",
+      "origin": "Trentino"
+     },
+     {
+      "name": "Zucche di Mantova",
+      "season": "Set-Feb",
+      "origin": "Lombardia"
+     },
+     {
+      "name": "Insalate Miste",
+      "season": "Tutto l'anno",
+      "origin": "Veneto"
+     },
+     {
+      "name": "Cavoli e Verze",
+      "season": "Ott-Mar",
+      "origin": "Trentino"
+     },
+     {
+      "name": "Asparagi Bianchi",
+      "season": "Mar-Giu",
+      "origin": "Zambana/Lungo Adige"
+     },
+     {
+      "name": "Radicchio di Treviso",
+      "season": "Nov-Feb",
+      "origin": "Veneto"
+     },
+     {
+      "name": "Patate di montagna",
+      "season": "Ago-Mar",
+      "origin": "Altopiani trentini"
+     },
+     {
+      "name": "Melanzane viola",
+      "season": "Giu-Set",
+      "origin": "Trentino/Veneto"
+     },
+     {
+      "name": "Zucchine tonde",
+      "season": "Mag-Set",
+      "origin": "Valle dei Laghi"
+     },
+     {
+      "name": "Pomodori San Marzano",
+      "season": "Lug-Set",
+      "origin": "Campania"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🚚",
+      "title": "Filiera Corta",
+      "desc": "Dal produttore in massimo 24 ore"
+     },
+     {
+      "icon": "🌱",
+      "title": "Coltivazione Tradizionale",
+      "desc": "Metodi rispettosi dell'ambiente"
+     },
+     {
+      "icon": "📍",
+      "title": "Km Zero",
+      "desc": "Priorità ai produttori locali del Trentino"
+     },
+     {
+      "icon": "🧺",
+      "title": "Varietà Stagionali",
+      "desc": "Seguiamo i ritmi naturali delle stagioni"
+     }
+    ]
+   },
+   {
+    "id": "specialties",
+    "title": "Specialità Locali",
+    "shortDesc": "Vini, succhi, confetture e prodotti tipici trentini",
+    "description": "Prodotti che vengono dalle valli qui intorno: mele della Val di Non, asparagi di Zambana, piccoli frutti di montagna, castagne e noci in autunno.",
+    "longDescription": "Dalle valli qui intorno arrivano mele Melinda e Pink Lady dalla Val di Non, asparagi di Zambana in primavera, piccoli frutti di montagna d'estate, castagne e noci in autunno. Lavoriamo con produttori che conosciamo di persona.",
+    "icon": "🏔️",
+    "image": "/images/kiwi-cuore.webp",
+    "velo": "from-blue-500 to-indigo-500 opacity-75",
+    "bottone": "from-blue-500 to-indigo-600",
+    "products": [
+     {
+      "name": "Mele Melinda DOP",
+      "season": "Set-Lug",
+      "origin": "Val di Non"
+     },
+     {
+      "name": "Pere Williams",
+      "season": "Ago-Nov",
+      "origin": "Val di Non"
+     },
+     {
+      "name": "Piccoli Frutti",
+      "season": "Giu-Set",
+      "origin": "Val di Sole"
+     },
+     {
+      "name": "Erbe Aromatiche Alpine",
+      "season": "Mar-Set",
+      "origin": "Altopiani"
+     },
+     {
+      "name": "Castagne",
+      "season": "Set-Nov",
+      "origin": "Valsugana"
+     },
+     {
+      "name": "Noci della Valle",
+      "season": "Set-Mar",
+      "origin": "Valle dell'Adige"
+     },
+     {
+      "name": "Funghi Porcini",
+      "season": "Set-Nov",
+      "origin": "Boschi trentini"
+     },
+     {
+      "name": "Mirtilli di montagna",
+      "season": "Lug-Set",
+      "origin": "Sopra i 1000m"
+     },
+     {
+      "name": "Lamponi selvatici",
+      "season": "Giu-Ago",
+      "origin": "Val di Fiemme"
+     },
+     {
+      "name": "More di rovo",
+      "season": "Ago-Set",
+      "origin": "Valli alpine"
+     },
+     {
+      "name": "Vini del Trentino",
+      "season": "Tutto l'anno",
+      "origin": "Cantine locali"
+     },
+     {
+      "name": "Succhi di mela",
+      "season": "Tutto l'anno",
+      "origin": "Val di Non"
+     },
+     {
+      "name": "Confetture artigianali",
+      "season": "Tutto l'anno",
+      "origin": "Produttori trentini"
+     },
+     {
+      "name": "Frutta disidratata",
+      "season": "Tutto l'anno",
+      "origin": "Selezione propria"
+     },
+     {
+      "name": "Frutta secca e semi",
+      "season": "Tutto l'anno",
+      "origin": "Selezione propria"
+     },
+     {
+      "name": "Sottoli e conserve",
+      "season": "Tutto l'anno",
+      "origin": "Produttori locali"
+     },
+     {
+      "name": "Aceto e olio",
+      "season": "Tutto l'anno",
+      "origin": "Trentino e Italia"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🏅",
+      "title": "Certificazioni DOP",
+      "desc": "Prodotti a denominazione protetta"
+     },
+     {
+      "icon": "🌸",
+      "title": "Varietà Antiche",
+      "desc": "Frutti tradizionali recuperati"
+     },
+     {
+      "icon": "⛰️",
+      "title": "Alta Montagna",
+      "desc": "Prodotti coltivati oltre i 1000m"
+     },
+     {
+      "icon": "🤝",
+      "title": "Piccoli Produttori",
+      "desc": "Sosteniamo l'agricoltura familiare"
+     }
+    ]
+   }
+  ]
+ },
+ "servizi": {
+  "title": "Come si compra da noi?",
+  "subtitle": "Due modi per comprare da noi: al banchetto in Via Cavalleggeri Udine, o con consegna al tuo locale",
+  "whatWeOffer": "I nostri punti di forza:",
+  "services": [
+   {
+    "id": "banchetto",
+    "icon": "🛒",
+    "img": "banchetto",
+    "title": "Il Nostro Banchetto",
+    "shortDesc": "Esperienza diretta con prodotti di qualità superiore",
+    "description": "Il banchetto è in Via Cavalleggeri Udine, vicino al campo sportivo. Aperto dal lunedì al sabato dalle sette del mattino, con la merce scelta poche ore prima al mercato.",
+    "longDescription": "Si parte per il mercato di Verona alle due di notte e si torna in giornata. Quello che trovi sul banco alle sette è stato scelto poche ore prima, cassetta per cassetta.",
+    "velo": "from-green-500 to-green-600 opacity-70",
+    "tint": "bg-green-50",
+    "accent": "text-green-700",
+    "statGrad": "from-green-500 to-green-600",
+    "stats": [
+     {
+      "value": "50",
+      "label": "Anni di tradizione"
+     },
+     {
+      "value": "150+",
+      "label": "Varietà disponibili"
+     },
+     {
+      "value": "500+",
+      "label": "Clienti fedeli"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🌅",
+      "title": "Selezione Alba",
+      "desc": "Controllo qualità e scelta prodotti alle prime ore del mattino"
+     },
+     {
+      "icon": "🎨",
+      "title": "Varietà Premium",
+      "desc": "Oltre 150 tipologie di frutta e verdura sempre disponibili"
+     },
+     {
+      "icon": "👨‍👩‍👧‍👦",
+      "title": "Esperienza Generazionale",
+      "desc": "Consigli e saperi tramandati da tre generazioni di specialisti"
+     },
+     {
+      "icon": "🏔️",
+      "title": "Prodotti del Territorio",
+      "desc": "Melinda dalla Val di Non, asparagi di Zambana, piccoli frutti di montagna"
+     },
+     {
+      "icon": "💝",
+      "title": "Attenzione Personalizzata",
+      "desc": "Servizio dedicato e consulenza individuale per ogni cliente"
+     },
+     {
+      "icon": "🕰️",
+      "title": "Disponibilità Estesa",
+      "desc": "Aperti 6 giorni su 7 con orari pensati per la tua comodità"
+     }
+    ]
+   },
+   {
+    "id": "ingrosso",
+    "icon": "🚛",
+    "img": "albicocche_ingrosso_magazzino",
+    "title": "Divisione Ingrosso HORECA",
+    "shortDesc": "Partner strategico per la ristorazione di qualità",
+    "description": "L'ingrosso rifornisce ristoranti, hotel, mense e pizzerie della zona con consegne fisse tutto l'anno.",
+    "longDescription": "Chi cucina ha bisogno di sapere che la merce arriva. Consegniamo a ristoranti, hotel, mense e pizzerie della Piana Rotaliana con giorni fissi, tutto l'anno. Chi ordina il giovedì sa cosa trova il venerdì, e se serve qualcosa fuori lista si chiama e si trova il modo.",
+    "velo": "from-blue-500 to-blue-600 opacity-70",
+    "tint": "bg-blue-50",
+    "accent": "text-blue-700",
+    "statGrad": "from-blue-500 to-blue-600",
+    "stats": [
+     {
+      "value": "50+",
+      "label": "Partner commerciali"
+     },
+     {
+      "value": "300+",
+      "label": "Consegne settimanali"
+     },
+     {
+      "value": "30+",
+      "label": "Anni nel settore HORECA"
+     }
+    ],
+    "features": [
+     {
+      "icon": "🚚",
+      "title": "Logistica Affidabile",
+      "desc": "Consegne puntuali 6 giorni su 7 con orari concordati e rispettati"
+     },
+     {
+      "icon": "🔍",
+      "title": "Controllo Qualità Totale",
+      "desc": "Selezione rigorosa e verifica su ogni singolo prodotto fornito"
+     },
+     {
+      "icon": "📋",
+      "title": "Condizioni Dedicate",
+      "desc": "Listini personalizzati e condizioni commerciali studiate per ogni cliente"
+     },
+     {
+      "icon": "🤝",
+      "title": "Relazioni Durature",
+      "desc": "Partnership consolidate basate su fiducia reciproca e professionalità"
+     },
+     {
+      "icon": "📱",
+      "title": "Ordinazioni Semplificate",
+      "desc": "Sistema di ordini efficiente e comunicazione diretta sempre disponibile"
+     },
+     {
+      "icon": "🎯",
+      "title": "Consulenza Stagionale",
+      "desc": "Supporto esperto su disponibilità, stagionalità e tendenze di mercato"
+     }
+    ]
+   }
+  ]
+ },
+ "about": {
+  "title": "La Nostra Storia",
+  "subtitle": "Dal 1974 a Mezzolombardo, tre generazioni dietro allo stesso banchetto",
+  "timeline": [
+   {
+    "year": "1974",
+    "title": "L'inizio",
+    "description": "Lorenzo apre il banchetto a Mezzolombardo. Frutta e verdura scelta a mano, cassetta per cassetta, e clienti che tornano perché sanno cosa trovano. È così che nasce il modo di lavorare che portiamo avanti ancora oggi"
+   },
+   {
+    "year": "2013",
+    "title": "La crescita",
+    "description": "Con Pierluigi l'ingrosso smette di essere occasionale. La rete si estende a ristoranti, hotel e mense di tutta la zona, con consegne fisse tutto l'anno: chi ordina sa che la merce arriva."
+   },
+   {
+    "year": "OGGI",
+    "title": "Ogni mattina",
+    "description": "Si parte per il mercato di Verona alle due di notte. Il mercato apre più tardi, ma chi arriva prima sceglie per primo. La merce arriva in Trentino la mattina stessa: al banchetto e nei ristoranti che serviamo"
+   }
+  ],
+  "values": {
+   "title": "I Nostri Valori",
+   "items": [
+    {
+     "icon": "🌱",
+     "number": "50",
+     "label": "Anni di esperienza",
+     "title": "Freschezza",
+     "description": "Partenza per Verona alle due di notte: la merce arriva in giornata, non il giorno dopo"
+    },
+    {
+     "icon": "⭐",
+     "number": "150+",
+     "label": "Varietà selezionate",
+     "title": "Selezione",
+     "description": "Scegliamo di persona, cassetta per cassetta. Nessun ordine fatto solo al telefono"
+    },
+    {
+     "icon": "🤝",
+     "number": "50+",
+     "label": "Partner commerciali",
+     "title": "Filiera diretta",
+     "description": "Compriamo al mercato di Verona e dai contadini della zona, senza grossisti in mezzo: a parità di qualità il prezzo è più basso"
+    },
+    {
+     "icon": "🏔️",
+     "number": "6",
+     "label": "Giorni di servizio",
+     "title": "Territorio",
+     "description": "Mele Melinda, asparagi di Zambana, piccoli frutti: il Trentino quando è di stagione"
+    }
+   ]
+  }
+ },
+ "banchetto": {
+  "title": "Al Banchetto: Colori, Sapori e Freschezza Quotidiana",
+  "subtitle": "Vieni a trovarci in Via Cavalleggeri Udine a Mezzolombardo!",
+  "description": "Il banco cambia con le stagioni: quello che trovi oggi è stato scelto stanotte al mercato o arriva dai contadini della valle. Frutta, verdura, e i prodotti tipici del Trentino.",
+  "cta": "Orari e Contatti del Banchetto",
+  "aperto": "APERTO",
+  "gallery": [
+   {
+    "title": "Abbondanza di Stagione",
+    "description": "Ricca esposizione di frutta fresca di stagione, verdure e prodotti tipici del Trentino"
+   },
+   {
+    "title": "Verdure dell'Orto Locale",
+    "description": "Pomodori cuore di bue rossi freschi e profumati"
+   },
+   {
+    "title": "Golden Melinda",
+    "description": "Mele Golden Melinda fresche e succose"
+   },
+   {
+    "title": "Dolcezza Estiva",
+    "description": "Angurie fresche e succose, tagliate e intere"
+   },
+   {
+    "title": "Meloni Pregiati",
+    "description": "Meloni Sattin Dolce Passione profumati e dolci"
+   },
+   {
+    "title": "Tesori del Trentino",
+    "description": "Ampia selezione di specialità del Trentino"
+   },
+   {
+    "title": "Agrumi Selezionati",
+    "description": "Arance fresche e succose La Favorita Felici"
+   },
+   {
+    "title": "Ti Aspettiamo!",
+    "description": "Atmosfera accogliente e stagionale al Banchetto"
+   },
+   {
+    "title": "Mele Pink Lady",
+    "description": "Confezione di Mele Pink Lady fresche e croccanti"
+   },
+   {
+    "title": "Ananas Esotici di Qualità",
+    "description": "Ananas freschi e maturi Fruitpoint"
+   },
+   {
+    "title": "Frutta Disidratata Mista",
+    "description": "Sacchetti di frutta disidratata mista colorata e gustosa"
+   },
+   {
+    "title": "Mela di Montagna Melinda",
+    "description": "Cassetta di Mele Melinda 'Mela di Montagna' fresche"
+   }
+  ]
+ },
+ "contatti": {
+  "title": "Contattaci",
+  "subtitle": "Due sole sedi, entrambe a Mezzolombardo: il banchetto in Via Cavalleggeri Udine e l'ingrosso in Via Alcide de Gasperi 47",
+  "description": "Scegli come preferisci entrare in contatto con noi. Rispondiamo sempre entro 24 ore.",
+  "whyChoose": "Perché scegliere Bottamedi:",
+  "whyChooseItems": [
+   "🏆 Dal 1974, tre generazioni dietro allo stesso banchetto",
+   "🌱 Selezione quotidiana alle prime ore del mattino",
+   "🚚 Servizio affidabile 6 giorni su 7",
+   "❤️ Rapporto di fiducia con ogni cliente",
+   "📱 Supporto e consulenza sempre disponibili"
+  ],
+  "highlight": {
+   "title": "La Nostra Promessa",
+   "text": "Quando la valle è ancora avvolta nel silenzio dell'alba, noi siamo già al lavoro per selezionare con cura ogni frutto, ogni verdura. È la passione che tramanda da tre generazioni il sapore autentico della qualità."
+  },
+  "comeRaggiungerci": "Come Raggiungerci",
+  "comeSub": "Vieni a trovarci nelle nostre sedi a Mezzolombardo",
+  "contact": {
+   "retail": {
+    "title": "Banchetto (Dettaglio)",
+    "sub": "Vendita al dettaglio",
+    "address": "Via Cavalleggeri Udine, 38017 Mezzolombardo (TN)",
+    "phone": "351 577 6198",
+    "hours": "Lun-Sab: 07:00-19:30"
+   },
+   "horeca": {
+    "title": "Ingrosso HORECA",
+    "sub": "Servizio professionale",
+    "address": "Via Alcide de Gasperi, 47, 38017 Mezzolombardo (TN)",
+    "phone": "0461 602534",
+    "hours": null
+   }
+  },
+  "quickActions": {
+   "title": "Azioni Rapide",
+   "call": "Chiama",
+   "whatsapp": "WhatsApp",
+   "directions": "Mappa"
+  },
+  "faqEyebrow": "Le vostre domande",
+  "faqTitle": "Domande frequenti",
+  "faqSubtitle": "Le cose che ci chiedono più spesso al banchetto",
+  "faqCta": "Non trovi quello che cerchi?",
+  "faqCall": "Chiamaci al 351 577 6198",
+  "faqs": [
+   {
+    "icona": "🕖",
+    "q": "Quali sono gli orari del banchetto Bottamedi?",
+    "a": "Il banchetto Bottamedi in Via Cavalleggeri Udine è aperto dal lunedì al sabato dalle 7:00 alle 19:30. Domenica chiuso."
+   },
+   {
+    "icona": "🚚",
+    "q": "Bottamedi fornisce ristoranti e hotel?",
+    "a": "Sì, la divisione ingrosso HORECA in Via de Gasperi 47 fornisce ristoranti, hotel e pizzerie con consegne programmate 6 giorni su 7. Contatti: 0461 602534."
+   },
+   {
+    "icona": "👨‍👩‍👧‍👦",
+    "q": "Da quanto tempo esiste Bottamedi?",
+    "a": "Bottamedi è un'azienda familiare fondata nel 1974 da Lorenzo Bottamedi. Oggi, dopo 50 anni, continua la tradizione con tre generazioni al servizio della qualità."
+   },
+   {
+    "icona": "🅿️",
+    "q": "Dove parcheggiare al banchetto Bottamedi?",
+    "a": "Il banchetto in Via Cavalleggeri Udine dispone di parcheggi comodi nelle vicinanze nel centro di Mezzolombardo."
+   },
+   {
+    "icona": "🤝",
+    "q": "Come mai i prezzi sono convenienti?",
+    "a": "Perche' compriamo direttamente, senza intermediari: al mercato ortofrutticolo di Verona, scegliendo la merce di persona cassetta per cassetta, e dai contadini della zona per i prodotti di stagione del territorio. Non c'e' un grossista terzo fra il produttore e il banco, e questo si riflette sul prezzo finale a parita' di qualita'."
+   },
+   {
+    "icona": "🏔️",
+    "q": "Vendete prodotti a km 0 del Trentino?",
+    "a": "Si. Una parte dell'assortimento viene dai contadini e dai produttori della Piana Rotaliana, della Val di Non e delle valli vicine, in filiera corta e senza passaggi intermedi: mele Melinda e Pink Lady, asparagi di Zambana, piccoli frutti di montagna, castagne e noci in autunno, ortaggi delle valli. Gli altri prodotti, quelli che in Trentino non crescono, li scegliamo di persona al mercato ortofrutticolo di Verona."
+   },
+   {
+    "icona": "📍",
+    "q": "Dove consegnate le forniture per ristoranti e hotel?",
+    "a": "In tutta la Piana Rotaliana e in provincia di Trento, e in Bassa Atesina fino a Ora e Bronzolo: Salorno, Magre', Cortaccia, Termeno, Egna, Ora, Bronzolo. Consegne fisse tutto l'anno a ristoranti, hotel, mense e pizzerie. Wir liefern auch im Sudtiroler Unterland bis Auer und Branzoll. Per informazioni: 0461 602534."
+   }
+  ]
+ },
+ "ingrosso": {
+  "title": "Richiedi il Listino Ingrosso",
+  "subtitle": "Forniture per ristoranti, hotel e mense in Piana Rotaliana e Bassa Atesina",
+  "description": "Consegne fisse tutto l'anno a ristoranti, hotel, mense e pizzerie della Piana Rotaliana, della provincia di Trento e della Bassa Atesina fino a Ora e Bronzolo. Richiedi il listino aggiornato.",
+  "whyChoose": "Perché scegliere Bottamedi per il tuo business:",
+  "directContacts": "Contatti diretti:",
+  "benefits": [
+   {
+    "icon": "📋",
+    "title": "Listino Personalizzato",
+    "desc": "Prezzi dedicati in base ai volumi"
+   },
+   {
+    "icon": "🚚",
+    "title": "Consegne Programmate",
+    "desc": "Servizio 6 giorni su 7 in orari concordati"
+   },
+   {
+    "icon": "🎯",
+    "title": "Selezione Premium",
+    "desc": "Prodotti selezionati per il settore HORECA"
+   },
+   {
+    "icon": "🤝",
+    "title": "Partnership Duratura",
+    "desc": "Rapporto di fiducia e consulenza continua"
+   }
+  ],
+  "form": {
+   "businessName": "Nome dell'attività *",
+   "contactPerson": "Referente *",
+   "phone": "Telefono *",
+   "email": "Email *",
+   "businessType": "Tipo di attività *",
+   "location": "Località",
+   "message": "Note aggiuntive",
+   "businessTypeOptions": [
+    "Ristorante",
+    "Pizzeria",
+    "Hotel",
+    "Bar/Caffetteria",
+    "Catering",
+    "Mensa aziendale",
+    "Negozio alimentari",
+    "Altro"
+   ],
+   "privacy": "Accetto il trattamento dei dati personali secondo la privacy policy",
+   "submit": "Richiedi Listino Ingrosso",
+   "sending": "Invio in corso...",
+   "success": "Richiesta inviata con successo!",
+   "successMessage": "Ti contatteremo entro 24 ore per fornirti il listino personalizzato.",
+   "businessNamePlaceholder": "es. Ristorante Da Mario",
+   "contactPersonPlaceholder": "Nome e cognome",
+   "phonePlaceholder": "+39 333 123456",
+   "emailPlaceholder": "tua@email.it",
+   "locationPlaceholder": "Città/Comune",
+   "messagePlaceholder": "Raccontaci le tue esigenze specifiche..."
+  }
+ }
+}

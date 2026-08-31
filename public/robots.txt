@@ -31,7 +31,6 @@ Disallow: /tsconfig.json
 
 # Consenti manifest PWA e service worker
 Allow: /manifest.json
-Allow: /service-worker.js
 
 # Crawler AI: consenso esplicito. Senza una regola dedicata molti crawler
 # procedono comunque, ma l'allow esplicito e' il segnale che questi sistemi
@@ -70,7 +69,7 @@ User-agent: Bytespider
 Allow: /
 
 # Riferimenti alle sitemap
-Sitemap: https://bottamedi.eu/sitemap.xml
+Sitemap: https://bottamedi.eu/sitemap-index.xml
 Sitemap: https://bottamedi.eu/sitemap-images.xml
 # Aggiunta sitemap video (se ne crei una)
 # Sitemap: https://bottamedi.eu/sitemap-videos.xml

@@ -1,0 +1,50 @@
+---
+// Innesca le animazioni d'ingresso: quando un elemento entra nello
+// schermo riceve la classe "visto" e la sua animazione parte, andando
+// a fine corsa da sola. E' il comportamento del sito attuale
+// (useInView con triggerOnce): fermandosi a meta' scroll non resta
+// nulla in sospeso, e la velocita' non dipende da quanto si scorre.
+---
+
+<script is:inline>
+  (function () {
+    var SEL = '.reveal, .zoom-in, .spunta-su, .icona-gira, .parole > span, .badge-anno'
+
+    // Senza IntersectionObserver, o con il movimento ridotto, tutto
+    // resta semplicemente visibile.
+    var fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (fermo || !('IntersectionObserver' in window)) {
+      document.documentElement.classList.add('no-js')
+      return
+    }
+
+    var osservatore = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (!v.isIntersecting) return
+        v.target.classList.add('visto')
+        osservatore.unobserve(v.target)   // una volta sola, come nel React
+      })
+    }, {
+      threshold: 0.15,
+      // -80px dal basso: l'animazione parte quando l'elemento e' entrato
+      // per davvero, non appena spunta dal bordo. Stesso margine del
+      // sito attuale.
+      rootMargin: '0px 0px -80px 0px',
+    })
+
+    function osserva() {
+      document.querySelectorAll(SEL).forEach(function (e) {
+        if (!e.classList.contains('visto')) osservatore.observe(e)
+      })
+    }
+    osserva()
+
+    // Quello che e' gia' sullo schermo al caricamento si mostra subito
+    requestAnimationFrame(function () {
+      document.querySelectorAll(SEL).forEach(function (e) {
+        var r = e.getBoundingClientRect()
+        if (r.top < window.innerHeight && r.bottom > 0) e.classList.add('visto')
+      })
+    })
+  })()
+</script>

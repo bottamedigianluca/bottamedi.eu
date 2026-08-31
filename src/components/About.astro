@@ -1,0 +1,94 @@
+---
+// Struttura e classi estratte dal sito React renderizzato.
+// Testi identici: erano gia' stati rivisti e non vanno toccati.
+import it from '../data/it.json'
+import de from '../data/de.json'
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const t = lang === 'de' ? de.about : it.about
+const foto = ['melinda_golden', 'pomodori_cuore_bue', 'kiwi-cuore']
+const tappe = t.timeline.map((x, i) => ({ anno: x.year, titolo: x.title, testo: x.description, img: foto[i] || foto[0] }))
+const valori = t.values.items.map((v) => ({ emoji: v.icon, num: v.number, label: v.label, titolo: v.title, testo: v.description }))
+const parole = t.title.split(' ')
+
+---
+
+<section id="about" class="py-16 lg:py-24 bg-gradient-to-br from-neutral-50 to-white relative overflow-hidden">
+  <div class="absolute top-1/4 left-0 w-48 h-48 bg-green-200/20 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-1/4 right-0 w-56 h-56 bg-green-300/20 rounded-full blur-3xl"></div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="reveal text-3xl lg:text-5xl font-bold mb-4">
+        <span class="grad-storia parole">{parole.map((w, i) => <span>{w}{i < parole.length - 1 ? ' ' : ''}</span>)}</span>
+      </h2>
+      <p class="reveal text-lg text-neutral-600 max-w-2xl mx-auto">{t.subtitle}</p>
+    </div>
+
+    <div class="space-y-20 mb-20">
+      {tappe.map((t, i) => (
+        <div class={`flex flex-col lg:flex-row items-center gap-8 ${i % 2 === 0 ? 'lg:flex-row-reverse' : ''}`}>
+          <div class="w-full lg:flex-1 space-y-4 reveal">
+            <div class="relative">
+              <div class="badge-anno inline-flex items-center justify-center min-w-12 h-12 px-3 bg-gradient-to-br from-green-500 to-green-600 rounded-xl text-white font-bold text-lg shadow-lg whitespace-nowrap"
+                   style={`--i:${i}`}>{t.anno}</div>
+            </div>
+            <h3 class="text-2xl lg:text-3xl font-bold text-neutral-900">{t.titolo}</h3>
+            <p class="text-base text-neutral-600 leading-relaxed">{t.testo}</p>
+          </div>
+          <div class={`w-full lg:flex-1 relative group max-w-md reveal ${i % 2 === 0 ? 'reveal-l' : 'reveal-r'}`}>
+            <div class="relative overflow-hidden rounded-2xl shadow-xl">
+              <div class="relative w-full h-64 lg:h-72 overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                <img src={t.img === "kiwi-cuore" ? "/images/kiwi-cuore-640w.webp" : `/images/${t.img}-1024w.webp`}
+                     srcset={t.img === "kiwi-cuore" ? "/images/kiwi-cuore-640w.webp 640w" : `/images/${t.img}-640w.webp 640w, /images/${t.img}-1024w.webp 1024w, /images/${t.img}-1600w.webp 1600w`}
+                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                     width="1200" height="900" loading="lazy" decoding="async"
+                     alt={`${t.titolo} - Bottamedi Frutta e Verdura, Mezzolombardo Trentino`}
+                     class="absolute inset-0 w-full h-full object-cover zoom-in" />
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mb-12">
+      <h3 class="reveal text-2xl lg:text-4xl font-bold text-neutral-900 mb-6">{t.values.title}</h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger">
+      {valori.map((v) => (
+        <div class="relative group spunta-su">
+          <div class="card-valore bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-100 h-full">
+            <div class="text-center mb-4">
+              <div class="text-4xl mb-3 icona-gira">{v.emoji}</div>
+              <div class="mb-2">
+                <span class="text-2xl sm:text-3xl lg:text-4xl font-bold text-green-600 block" data-conta={parseInt(v.num, 10)} data-conta-testo={v.num}>{v.num}</span>
+                <p class="text-xs sm:text-sm text-neutral-500 font-medium">{v.label}</p>
+              </div>
+            </div>
+            <div class="text-center">
+              <h3 class="text-lg font-bold text-neutral-900 mb-2">{v.titolo}</h3>
+              <p class="text-neutral-600 text-sm leading-relaxed">{v.testo}</p>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-green-600/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Il badge dell'anno e' gestito dal CSS globale (.badge-anno):
+     parte quando entra in vista e va a fine corsa da solo. */
+
+  /* Le card dei valori si sollevano e l'emoji ruota, come nel
+     sito attuale (y -5, scale 1.02 / emoji scale 1.1 rotate 5). */
+  .card-valore { transition: transform .3s cubic-bezier(.25,.46,.45,.94), box-shadow .3s ease; }
+  .relative.group:hover .card-valore { transform: translateY(-5px) scale(1.02); }
+  .relative.group:hover .icona-gira { transform: scale(1.1) rotate(5deg); }
+  .icona-gira { transition: transform .3s cubic-bezier(.25,.46,.45,.94); }
+</style>

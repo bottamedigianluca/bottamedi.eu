@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Tema identico al sito React: valori copiati da tailwind.config.ts.
+   Tailwind 4 dichiara il tema in CSS invece che in JS. */
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif; --color-brand-100: #e2efdb; --color-brand-200: #c4dfb8; --color-brand-400: #74ae60; --color-brand-500: #548f41; --color-brand-700: #335a29; --color-brand-800: #2a4823; --color-brand-900: #233b1e; --color-orto-100: #e2efdb; --color-orto-200: #c4dfb8; --color-orto-400: #74ae60; --color-orto-500: #548f41; --color-orto-700: #335a29; --color-orto-800: #2a4823; --color-orto-900: #233b1e; --color-terra-100: #f3ece0; --color-terra-200: #e6d8c3; --color-terra-400: #bf9d74; --color-terra-500: #ab8358; --color-terra-700: #74553c; --color-terra-800: #5f4634; --color-terra-900: #4f3b2d; --color-pesca-300: #ffb787; --color-pesca-500: #f97e3c; --color-pesca-700: #c9541b; --color-mela-300: #ff9a9a; --color-mela-500: #e4433f; --color-mela-700: #a82a2c; --color-agrume-300: #ffd45c; --color-agrume-500: #f5a623; --color-agrume-700: #c07510;
+
+  --radius-card: 1.75rem;
+  --shadow-soft: 0 2px 8px -2px rgb(79 59 45 / 0.08), 0 12px 32px -12px rgb(79 59 45 / 0.14);
+  --shadow-lift: 0 8px 20px -6px rgb(79 59 45 / 0.14), 0 24px 48px -20px rgb(79 59 45 / 0.22);
+}

@@ -1,0 +1,30 @@
+---
+// Versione tedesca: usa gli STESSI componenti della pagina italiana,
+// passando lang="de". Cosi' le due versioni restano identiche per
+// costruzione - tendine, selettori, dock, form: tutto uguale, solo
+// con i testi tedeschi gia' scritti nel sito attuale.
+import Base from '../../layouts/Base.astro'
+import Hero from '../../components/Hero.astro'
+import About from '../../components/About.astro'
+import Banchetto from '../../components/Banchetto.astro'
+import Servizi from '../../components/Servizi.astro'
+import Prodotti from '../../components/Prodotti.astro'
+import Ingrosso from '../../components/Ingrosso.astro'
+import Contatti from '../../components/Contatti.astro'
+import Legale from '../../components/Legale.astro'
+import Footer from '../../components/Footer.astro'
+---
+
+<Base lang="de"
+      title="Bottamedi | Obst und Gemüse Großhandel Trentino & Südtiroler Unterland"
+      description="Obst und Gemüse Großhandel für Gastronomie und Hotellerie: Belieferung von Restaurants und Hotels in der Rotaliana-Ebene, Provinz Trient und im Südtiroler Unterland bis Neumarkt, Auer und Branzoll. Verkaufsstand in Mezzolombardo seit 1974.">
+  <Hero lang="de" />
+  <About lang="de" />
+  <Banchetto lang="de" />
+  <Servizi lang="de" />
+  <Prodotti lang="de" />
+  <Ingrosso lang="de" />
+  <Contatti lang="de" />
+  <Legale lang="de" />
+  <Footer lang="de" />
+</Base>

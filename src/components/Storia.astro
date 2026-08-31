@@ -1,0 +1,106 @@
+---
+// Testi identici a quelli del sito attuale: sono stati riscritti con cura
+// e non vanno toccati.
+const tappe = [
+  {
+    anno: '1974',
+    titolo: "L'inizio",
+    testo: 'Lorenzo apre il banchetto a Mezzolombardo. Frutta e verdura scelta a mano, cassetta per cassetta, e clienti che tornano perché sanno cosa trovano. È così che nasce il modo di lavorare che portiamo avanti ancora oggi.',
+  },
+  {
+    anno: '2013',
+    titolo: 'La crescita',
+    testo: "Con Pierluigi l'ingrosso smette di essere occasionale. La rete si estende a ristoranti, hotel e mense di tutta la zona, con consegne fisse tutto l'anno: chi ordina sa che la merce arriva.",
+  },
+  {
+    anno: 'OGGI',
+    titolo: 'Ogni mattina',
+    testo: 'Si parte per il mercato di Verona alle due di notte. Il mercato apre più tardi, ma chi arriva prima sceglie per primo. La merce arriva in Trentino la mattina stessa: al banchetto e nei ristoranti che serviamo.',
+  },
+]
+---
+
+<section id="about">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="eyebrow">Tre generazioni</p>
+      <h2 class="section-title">La Nostra Storia</h2>
+      <p class="section-lead">Dal 1974 a Mezzolombardo, tre generazioni dietro allo stesso banchetto</p>
+    </header>
+
+    <ol class="timeline">
+      {tappe.map((t) => (
+        <li class="tappa reveal">
+          <span class="anno">{t.anno}</span>
+          <div class="corpo">
+            <h3>{t.titolo}</h3>
+            <p>{t.testo}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  #about { background: linear-gradient(180deg, #fff 0%, var(--green-50) 100%); }
+  .head { margin-bottom: 3rem; }
+
+  .timeline {
+    list-style: none; margin: 0; padding: 0;
+    position: relative;
+  }
+
+  /* La linea verticale si disegna con lo scorrimento: scaleY legato alla
+     posizione della lista nel viewport. Nessun JavaScript, e non torna
+     indietro a scatti perche' segue la timeline del browser. */
+  .timeline::before {
+    content: ''; position: absolute; left: 4.75rem; top: .5rem; bottom: .5rem;
+    width: 2px; background: linear-gradient(180deg, var(--green-500), var(--sky-500));
+    transform-origin: top; scale: 1 0; opacity: .35;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline::before {
+        animation: draw-line linear both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 65%;
+      }
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .timeline::before { scale: 1 1; }
+  }
+  @keyframes draw-line { to { scale: 1 1; } }
+
+  .tappa {
+    display: grid; grid-template-columns: 4.75rem 1fr; gap: 1.75rem;
+    padding-block: 1.75rem; position: relative;
+  }
+  /* Il punto sulla linea */
+  .tappa::before {
+    content: ''; position: absolute; left: 4.75rem; top: 2.4rem;
+    width: .6rem; height: .6rem; border-radius: 50%;
+    background: var(--green-600); translate: -50% 0;
+    box-shadow: 0 0 0 4px var(--green-50);
+  }
+
+  .anno {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--green-700);
+    padding-top: 1.6rem;
+  }
+  .corpo { padding-left: 1.5rem; }
+  .corpo h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; margin-bottom: .5rem;
+  }
+  .corpo p { color: var(--ink-soft); max-width: 44rem; margin: 0; }
+
+  @media (max-width: 640px) {
+    .timeline::before, .tappa::before { display: none; }
+    .tappa { grid-template-columns: 1fr; gap: .35rem; }
+    .anno { padding-top: 0; }
+    .corpo { padding-left: 0; }
+  }
+</style>

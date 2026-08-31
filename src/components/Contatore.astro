@@ -1,0 +1,54 @@
+---
+// I numeri contano da zero quando entrano in vista, come nel sito
+// attuale: stessa durata (2000ms) e stessa curva (easeOutQuart).
+// Li' erano hook React; qui e' uno script solo, per tutti i numeri
+// della pagina.
+---
+
+<script is:inline>
+  (function () {
+    var nodi = document.querySelectorAll('[data-conta]')
+    if (!nodi.length) return
+
+    var fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (fermo || !('IntersectionObserver' in window)) {
+      nodi.forEach(function (n) { n.textContent = n.getAttribute('data-conta-testo') })
+      return
+    }
+
+    // Finche' non si anima, il numero resta scritto: se lo script non
+    // parte (o un crawler legge la pagina) il valore si vede comunque.
+    function anima(el) {
+      var testo = el.getAttribute('data-conta-testo')
+      var meta = parseInt(el.getAttribute('data-conta'), 10)
+      // Gli anni non partono da zero (1974 da 0 sembrerebbe un errore):
+      // hanno un punto di partenza vicino, dichiarato in data-conta-da.
+      var da = parseInt(el.getAttribute('data-conta-da'), 10)
+      if (isNaN(da)) da = 0
+      var suffisso = testo.replace(/[0-9]/g, '')
+      var durata = 2000
+      var inizio = null
+
+      function passo(ora) {
+        if (!inizio) inizio = ora
+        var t = Math.min((ora - inizio) / durata, 1)
+        var e = 1 - Math.pow(1 - t, 4)   // easeOutQuart, come nel React
+        el.textContent = Math.round(da + e * (meta - da)) + suffisso
+        if (t < 1) requestAnimationFrame(passo)
+        else el.textContent = testo
+      }
+      requestAnimationFrame(passo)
+    }
+
+    var osservatore = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (!v.isIntersecting) return
+        osservatore.unobserve(v.target)
+        v.target.textContent = (v.target.getAttribute('data-conta-da') || '0')
+        anima(v.target)
+      })
+    }, { threshold: 0.4, rootMargin: '0px 0px -80px 0px' })
+
+    nodi.forEach(function (n) { osservatore.observe(n) })
+  })()
+</script>

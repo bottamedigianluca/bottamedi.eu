@@ -1,573 +1,591 @@
 [
- {
-  "@context": "https://schema.org",
-  "@graph": [
-   {
-    "@type": "WebSite",
-    "@id": "https://bottamedi.eu/de/#website",
-    "url": "https://bottamedi.eu/de/",
-    "name": "Bottamedi Frutta e Verdura",
-    "description": "Obst und Gemüse in Mezzolombardo seit 1974: Verkaufsstand für den Detailverkauf und Ho.Re.Ca.-Großhandel für Restaurants, Hotels und Kantinen.",
-    "inLanguage": "de-DE",
-    "publisher": {
-     "@id": "https://bottamedi.eu/#organization"
-    }
-   },
-   {
-    "@type": "Organization",
-    "@id": "https://bottamedi.eu/#organization",
-    "name": "Bottamedi Frutta e Verdura",
-    "alternateName": [
-     "Bottamedi Pierluigi",
-     "Famiglia Bottamedi",
-     "Bottamedi Frutta e Verdura Mezzolombardo",
-     "Banchetto Bottamedi Frutta e Verdura"
-    ],
-    "url": "https://bottamedi.eu",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://bottamedi.eu/logo-bottamedi.webp",
-     "width": 512,
-     "height": 512
-    },
-    "foundingDate": "1974",
-    "founders": [
-     {
-      "@type": "Person",
-      "name": "Lorenzo Bottamedi"
-     }
-    ],
-    "description": "Familienbetrieb für Obst und Gemüse, 1974 von Lorenzo Bottamedi gegründet und heute von Pierluigi Bottamedi geführt. Verkaufsstand für den Detailverkauf in der Via Cavalleggeri Udine und Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47, beide in Mezzolombardo (Trentino). Weitere Verkaufsstellen oder Filialen gibt es nicht.",
-    "slogan": "Qualità Inarrivabile, Passione Familiare",
-    "sameAs": [
-     "https://www.facebook.com/profile.php?id=100063456281899",
-     "https://instagram.com/banchetto.bottamedi",
-     "https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6"
-    ],
-    "contactPoint": [
-     {
-      "@type": "ContactPoint",
-      "telephone": "+39-351-577-6198",
-      "contactType": "customer service",
-      "areaServed": "IT-TN",
-      "availableLanguage": [
-       "Italian",
-       "German"
-      ],
-      "contactOption": "TollFree"
-     }
-    ],
-    "legalName": "Bottamedi Pierluigi",
-    "founder": {
-     "@type": "Person",
-     "name": "Lorenzo Bottamedi"
-    },
-    "numberOfEmployees": {
-     "@type": "QuantitativeValue",
-     "value": 6
-    },
-    "subOrganization": [
-     {
-      "@id": "https://bottamedi.eu/#banchetto"
-     },
-     {
-      "@id": "https://bottamedi.eu/#ingrosso"
-     }
-    ],
-    "location": [
-     {
-      "@id": "https://bottamedi.eu/#banchetto"
-     },
-     {
-      "@id": "https://bottamedi.eu/#ingrosso"
-     }
-    ],
-    "knowsAbout": [
-     "Obst und Gemüse",
-     "Frisches Obst und Gemüse",
-     "Verkaufsstand",
-     "Detailverkauf",
-     "Ho.Re.Ca.-Großhandel",
-     "Belieferung von Restaurants",
-     "Belieferung von Hotels",
-     "Belieferung von Kantinen",
-     "Obst- und Gemüse-Großhandel",
-     "Saisonale Produkte",
-     "Produkte aus dem Trentino",
-     "Großmarkt für Obst und Gemüse in Verona",
-     "Melinda Äpfel",
-     "Spargel aus Zambana"
-    ],
-    "hasOfferCatalog": {
-     "@type": "OfferCatalog",
-     "name": "Cosa offriamo",
-     "itemListElement": [
+  {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-       "@type": "Offer",
-       "itemOffered": {
-        "@type": "Service",
-        "name": "Detailverkauf am Verkaufsstand",
-        "description": "Frisches Obst und Gemüse am Verkaufsstand in der Via Cavalleggeri Udine, Montag bis Samstag von 7.00 bis 19.30 Uhr."
-       }
+        "@type": "WebSite",
+        "@id": "https://bottamedi.eu/de/#website",
+        "url": "https://bottamedi.eu/de/",
+        "name": "Bottamedi Frutta e Verdura",
+        "description": "Obst und Gemüse in Mezzolombardo seit 1974: Verkaufsstand für den Detailverkauf und Ho.Re.Ca.-Großhandel für Restaurants, Hotels und Kantinen.",
+        "inLanguage": "de-DE",
+        "publisher": {
+          "@id": "https://bottamedi.eu/#organization"
+        }
       },
       {
-       "@type": "Offer",
-       "itemOffered": {
-        "@type": "Service",
-        "name": "Obst- und Gemüsebelieferung für die Gastronomie",
-        "description": "Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland."
-       }
-      }
-     ]
-    },
-    "areaServed": [
-     {
-      "@type": "AdministrativeArea",
-      "name": "Piana Rotaliana"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Rotaliana Plain"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Provincia di Trento"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Trentino"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Bassa Atesina"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Südtiroler Unterland"
-     }
-    ]
-   },
-   {
-    "@type": [
-     "FruitAndVegetableStore",
-     "LocalBusiness"
-    ],
-    "@id": "https://bottamedi.eu/#banchetto",
-    "parentOrganization": {
-     "@id": "https://bottamedi.eu/#organization"
-    },
-    "name": "Banchetto Bottamedi",
-    "description": "Verkaufsstand von Bottamedi in der Via Cavalleggeri Udine in Mezzolombardo: frisches Obst und Gemüse, täglich am Großmarkt ausgesucht, Produkte aus dem Trentino und über 150 Sorten im Sortiment.",
-    "image": [
-     "https://bottamedi.eu/images/banchetto.webp",
-     "https://bottamedi.eu/images/banco_varieta_autunno.webp",
-     "https://bottamedi.eu/images/melinda_golden.webp"
-    ],
-    "address": {
-     "@type": "PostalAddress",
-     "streetAddress": "Via Cavalleggeri Udine",
-     "addressLocality": "Mezzolombardo",
-     "addressRegion": "TN",
-     "postalCode": "38017",
-     "addressCountry": "IT"
-    },
-    "geo": {
-     "@type": "GeoCoordinates",
-     "latitude": 46.210472,
-     "longitude": 11.097015
-    },
-    "openingHoursSpecification": [
-     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-       "Monday",
-       "Tuesday",
-       "Wednesday",
-       "Thursday",
-       "Friday",
-       "Saturday"
-      ],
-      "opens": "07:00",
-      "closes": "19:30"
-     },
-     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-       "Sunday"
-      ],
-      "opens": "00:00",
-      "closes": "00:00"
-     }
-    ],
-    "telephone": "+39-351-577-6198",
-    "email": "bottamedipierluigi@virgilio.it",
-    "priceRange": "€€",
-    "servesCuisine": "Frisches Obst und Gemüse",
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=46.210472,11.097015",
-    "areaServed": [
-     {
-      "@type": "AdministrativeArea",
-      "name": "Piana Rotaliana"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Provincia di Trento"
-     },
-     {
-      "@type": "City",
-      "name": "Mezzolombardo"
-     },
-     {
-      "@type": "City",
-      "name": "San Michele all'Adige"
-     },
-     {
-      "@type": "City",
-      "name": "Zambana"
-     },
-     {
-      "@type": "City",
-      "name": "Lavis"
-     },
-     {
-      "@type": "City",
-      "name": "Nave San Rocco"
-     },
-     {
-      "@type": "City",
-      "name": "Roverè della Luna"
-     },
-     {
-      "@type": "City",
-      "name": "Mezzocorona"
-     }
-    ],
-    "alternateName": [
-     "Banchetto Bottamedi Frutta e Verdura",
-     "Bottamedi Frutta e Verdura Mezzolombardo",
-     "Bottamedi Obst und Gemüse Verkaufsstand Mezzolombardo",
-     "Bottamedi fruit and vegetable market stall Mezzolombardo"
-    ],
-    "sameAs": [
-     "https://instagram.com/banchetto.bottamedi",
-     "https://www.facebook.com/profile.php?id=100063456281899"
-    ],
-    "keywords": "Obst und Gemüse Mezzolombardo, Obst und Gemüse Geschäft Mezzolombardo, Obsthandlung Mezzolombardo, frisches Obst und Gemüse Trentino, Obst und Gemüse Rotaliana-Ebene, Melinda Äpfel kaufen, Spargel aus Zambana, Obst und Gemüse in der Nähe",
-    "branchCode": "banchetto-cavalleggeri-udine"
-   },
-   {
-    "@type": [
-     "Wholesaler",
-     "LocalBusiness"
-    ],
-    "@id": "https://bottamedi.eu/#ingrosso",
-    "parentOrganization": {
-     "@id": "https://bottamedi.eu/#organization"
-    },
-    "name": "Bottamedi Ingrosso HORECA",
-    "description": "Obst- und Gemüse-Großhandel von Bottamedi in der Via Alcide de Gasperi 47 in Mezzolombardo: Lieferant für Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland bis Auer und Branzoll.",
-    "image": "https://bottamedi.eu/images/albicocche_ingrosso_magazzino.webp",
-    "address": {
-     "@type": "PostalAddress",
-     "streetAddress": "Via Alcide de Gasperi, 47",
-     "addressLocality": "Mezzolombardo",
-     "addressRegion": "TN",
-     "postalCode": "38017",
-     "addressCountry": "IT"
-    },
-    "geo": {
-     "@type": "GeoCoordinates",
-     "latitude": 46.21321,
-     "longitude": 11.09893
-    },
-    "telephone": "+39-0461-602534",
-    "email": "bottamedipierluigi@virgilio.it",
-    "hasMap": "https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6",
-    "areaServed": [
-     {
-      "@type": "AdministrativeArea",
-      "name": "Piana Rotaliana"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Provincia di Trento"
-     },
-     {
-      "@type": "City",
-      "name": "Mezzolombardo"
-     },
-     {
-      "@type": "City",
-      "name": "San Michele all'Adige"
-     },
-     {
-      "@type": "City",
-      "name": "Zambana"
-     },
-     {
-      "@type": "City",
-      "name": "Lavis"
-     },
-     {
-      "@type": "City",
-      "name": "Nave San Rocco"
-     },
-     {
-      "@type": "City",
-      "name": "Roverè della Luna"
-     },
-     {
-      "@type": "City",
-      "name": "Mezzocorona"
-     },
-     {
-      "@type": "City",
-      "name": "Salorno"
-     },
-     {
-      "@type": "City",
-      "name": "Salurn"
-     },
-     {
-      "@type": "City",
-      "name": "Egna"
-     },
-     {
-      "@type": "City",
-      "name": "Neumarkt"
-     },
-     {
-      "@type": "City",
-      "name": "Ora"
-     },
-     {
-      "@type": "City",
-      "name": "Auer"
-     },
-     {
-      "@type": "City",
-      "name": "Bronzolo"
-     },
-     {
-      "@type": "City",
-      "name": "Branzoll"
-     },
-     {
-      "@type": "City",
-      "name": "Magrè"
-     },
-     {
-      "@type": "City",
-      "name": "Margreid"
-     },
-     {
-      "@type": "City",
-      "name": "Cortaccia"
-     },
-     {
-      "@type": "City",
-      "name": "Kurtatsch"
-     },
-     {
-      "@type": "City",
-      "name": "Termeno"
-     },
-     {
-      "@type": "City",
-      "name": "Tramin"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Bassa Atesina"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Unterland"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Alto Adige"
-     },
-     {
-      "@type": "AdministrativeArea",
-      "name": "Südtirol"
-     }
-    ],
-    "sameAs": [
-     "https://www.facebook.com/profile.php?id=100063456281899",
-     "https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6"
-    ],
-    "keywords": "Obst und Gemüse Großhandel Südtirol, Obst und Gemüse Lieferant Südtiroler Unterland, Gemüselieferant Gastronomie Südtirol, Obst und Gemüse für Hotels und Restaurants, Belieferung Gastronomie Neumarkt Auer Branzoll, Obst und Gemüse Lieferant Tramin Salurn, Ho.Re.Ca. Lieferant Trentino Südtirol, Großhandel Obst Gemüse Unterland Bozen, Gemüse Lieferservice Hotellerie, Obst und Gemüse Großhändler in der Nähe",
-    "branchCode": "ingrosso-de-gasperi-47",
-    "makesOffer": [
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Belieferung von Gastronomie und Hotellerie mit Obst und Gemüse",
-       "description": "Feste Liefertage das ganze Jahr über mit frischem Obst und Gemüse an Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland bis Auer und Branzoll."
+        "@type": "Organization",
+        "@id": "https://bottamedi.eu/#organization",
+        "name": "Bottamedi Frutta e Verdura",
+        "alternateName": [
+          "Bottamedi Pierluigi",
+          "Famiglia Bottamedi",
+          "Bottamedi Frutta e Verdura Mezzolombardo",
+          "Banchetto Bottamedi Frutta e Verdura"
+        ],
+        "url": "https://bottamedi.eu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bottamedi.eu/logo-bottamedi.webp",
+          "width": 512,
+          "height": 512
+        },
+        "foundingDate": "1974",
+        "founders": [
+          {
+            "@type": "Person",
+            "name": "Lorenzo Bottamedi"
+          }
+        ],
+        "description": "Familienbetrieb für Obst und Gemüse, 1974 von Lorenzo Bottamedi gegründet und heute von Pierluigi Bottamedi geführt. Verkaufsstand für den Detailverkauf in der Via Cavalleggeri Udine und Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47, beide in Mezzolombardo (Trentino). Weitere Verkaufsstellen oder Filialen gibt es nicht.",
+        "slogan": "Qualità Inarrivabile, Passione Familiare",
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100063456281899",
+          "https://instagram.com/banchetto.bottamedi",
+          "https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6"
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+39-351-577-6198",
+            "contactType": "customer service",
+            "areaServed": "IT-TN",
+            "availableLanguage": [
+              "Italian",
+              "German"
+            ],
+            "contactOption": "TollFree"
+          }
+        ],
+        "legalName": "Bottamedi Pierluigi",
+        "founder": {
+          "@type": "Person",
+          "name": "Lorenzo Bottamedi"
+        },
+        "numberOfEmployees": {
+          "@type": "QuantitativeValue",
+          "value": 6
+        },
+        "subOrganization": [
+          {
+            "@id": "https://bottamedi.eu/#banchetto"
+          },
+          {
+            "@id": "https://bottamedi.eu/#ingrosso"
+          }
+        ],
+        "location": [
+          {
+            "@id": "https://bottamedi.eu/#banchetto"
+          },
+          {
+            "@id": "https://bottamedi.eu/#ingrosso"
+          }
+        ],
+        "knowsAbout": [
+          "Obst und Gemüse",
+          "Frisches Obst und Gemüse",
+          "Verkaufsstand",
+          "Detailverkauf",
+          "Ho.Re.Ca.-Großhandel",
+          "Belieferung von Restaurants",
+          "Belieferung von Hotels",
+          "Belieferung von Kantinen",
+          "Obst- und Gemüse-Großhandel",
+          "Saisonale Produkte",
+          "Produkte aus dem Trentino",
+          "Großmarkt für Obst und Gemüse in Verona",
+          "Melinda Äpfel",
+          "Spargel aus Zambana"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Cosa offriamo",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Detailverkauf am Verkaufsstand",
+                "description": "Frisches Obst und Gemüse am Verkaufsstand in der Via Cavalleggeri Udine, Montag bis Samstag von 7.00 bis 19.30 Uhr."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Obst- und Gemüsebelieferung für die Gastronomie",
+                "description": "Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland."
+              }
+            }
+          ]
+        },
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Piana Rotaliana"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Rotaliana Plain"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Provincia di Trento"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Trentino"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Bassa Atesina"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Südtiroler Unterland"
+          }
+        ]
       },
-      "areaServed": {
-       "@type": "AdministrativeArea",
-       "name": "Piana Rotaliana"
+      {
+        "@type": [
+          "FruitAndVegetableStore",
+          "LocalBusiness"
+        ],
+        "@id": "https://bottamedi.eu/#banchetto",
+        "parentOrganization": {
+          "@id": "https://bottamedi.eu/#organization"
+        },
+        "name": "Banchetto Bottamedi",
+        "description": "Verkaufsstand von Bottamedi in der Via Cavalleggeri Udine in Mezzolombardo: frisches Obst und Gemüse, täglich am Großmarkt ausgesucht, Produkte aus dem Trentino und über 150 Sorten im Sortiment.",
+        "image": [
+          "https://bottamedi.eu/images/banchetto.webp",
+          "https://bottamedi.eu/images/banco_varieta_autunno.webp",
+          "https://bottamedi.eu/images/melinda_golden.webp"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Cavalleggeri Udine",
+          "addressLocality": "Mezzolombardo",
+          "addressRegion": "TN",
+          "postalCode": "38017",
+          "addressCountry": "IT"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 46.210472,
+          "longitude": 11.097015
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "07:00",
+            "closes": "19:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "telephone": "+39-351-577-6198",
+        "email": "bottamedipierluigi@virgilio.it",
+        "priceRange": "€€",
+        "servesCuisine": "Frisches Obst und Gemüse",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=46.210472,11.097015",
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Piana Rotaliana"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Provincia di Trento"
+          },
+          {
+            "@type": "City",
+            "name": "Mezzolombardo"
+          },
+          {
+            "@type": "City",
+            "name": "San Michele all'Adige"
+          },
+          {
+            "@type": "City",
+            "name": "Zambana"
+          },
+          {
+            "@type": "City",
+            "name": "Lavis"
+          },
+          {
+            "@type": "City",
+            "name": "Nave San Rocco"
+          },
+          {
+            "@type": "City",
+            "name": "Roverè della Luna"
+          },
+          {
+            "@type": "City",
+            "name": "Mezzocorona"
+          }
+        ],
+        "alternateName": [
+          "Banchetto Bottamedi Frutta e Verdura",
+          "Bottamedi Frutta e Verdura Mezzolombardo",
+          "Bottamedi Obst und Gemüse Verkaufsstand Mezzolombardo",
+          "Bottamedi fruit and vegetable market stall Mezzolombardo"
+        ],
+        "sameAs": [
+          "https://instagram.com/banchetto.bottamedi",
+          "https://www.facebook.com/profile.php?id=100063456281899"
+        ],
+        "keywords": "Obst und Gemüse Mezzolombardo, Obst und Gemüse Geschäft Mezzolombardo, Obsthandlung Mezzolombardo, frisches Obst und Gemüse Trentino, Obst und Gemüse Rotaliana-Ebene, Melinda Äpfel kaufen, Spargel aus Zambana, Obst und Gemüse in der Nähe",
+        "branchCode": "banchetto-cavalleggeri-udine"
+      },
+      {
+        "@type": [
+          "Wholesaler",
+          "LocalBusiness"
+        ],
+        "@id": "https://bottamedi.eu/#ingrosso",
+        "parentOrganization": {
+          "@id": "https://bottamedi.eu/#organization"
+        },
+        "name": "Bottamedi Ingrosso HORECA",
+        "description": "Obst- und Gemüse-Großhandel von Bottamedi in der Via Alcide de Gasperi 47 in Mezzolombardo: Lieferant für Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland bis Auer und Branzoll.",
+        "image": "https://bottamedi.eu/images/albicocche_ingrosso_magazzino.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Alcide de Gasperi, 47",
+          "addressLocality": "Mezzolombardo",
+          "addressRegion": "TN",
+          "postalCode": "38017",
+          "addressCountry": "IT"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 46.21321,
+          "longitude": 11.09893
+        },
+        "telephone": "+39-0461-602534",
+        "email": "bottamedipierluigi@virgilio.it",
+        "hasMap": "https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6",
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Piana Rotaliana"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Provincia di Trento"
+          },
+          {
+            "@type": "City",
+            "name": "Mezzolombardo"
+          },
+          {
+            "@type": "City",
+            "name": "San Michele all'Adige"
+          },
+          {
+            "@type": "City",
+            "name": "Zambana"
+          },
+          {
+            "@type": "City",
+            "name": "Lavis"
+          },
+          {
+            "@type": "City",
+            "name": "Nave San Rocco"
+          },
+          {
+            "@type": "City",
+            "name": "Roverè della Luna"
+          },
+          {
+            "@type": "City",
+            "name": "Mezzocorona"
+          },
+          {
+            "@type": "City",
+            "name": "Salorno"
+          },
+          {
+            "@type": "City",
+            "name": "Salurn"
+          },
+          {
+            "@type": "City",
+            "name": "Egna"
+          },
+          {
+            "@type": "City",
+            "name": "Neumarkt"
+          },
+          {
+            "@type": "City",
+            "name": "Ora"
+          },
+          {
+            "@type": "City",
+            "name": "Auer"
+          },
+          {
+            "@type": "City",
+            "name": "Bronzolo"
+          },
+          {
+            "@type": "City",
+            "name": "Branzoll"
+          },
+          {
+            "@type": "City",
+            "name": "Magrè"
+          },
+          {
+            "@type": "City",
+            "name": "Margreid"
+          },
+          {
+            "@type": "City",
+            "name": "Cortaccia"
+          },
+          {
+            "@type": "City",
+            "name": "Kurtatsch"
+          },
+          {
+            "@type": "City",
+            "name": "Termeno"
+          },
+          {
+            "@type": "City",
+            "name": "Tramin"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Bassa Atesina"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Unterland"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Alto Adige"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Südtirol"
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100063456281899",
+          "https://maps.app.goo.gl/TFV4cgnEvcFjBHfD6"
+        ],
+        "keywords": "Obst und Gemüse Großhandel Südtirol, Obst und Gemüse Lieferant Südtiroler Unterland, Gemüselieferant Gastronomie Südtirol, Obst und Gemüse für Hotels und Restaurants, Belieferung Gastronomie Neumarkt Auer Branzoll, Obst und Gemüse Lieferant Tramin Salurn, Ho.Re.Ca. Lieferant Trentino Südtirol, Großhandel Obst Gemüse Unterland Bozen, Gemüse Lieferservice Hotellerie, Obst und Gemüse Großhändler in der Nähe",
+        "branchCode": "ingrosso-de-gasperi-47",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Belieferung von Gastronomie und Hotellerie mit Obst und Gemüse",
+              "description": "Feste Liefertage das ganze Jahr über mit frischem Obst und Gemüse an Restaurants, Hotels, Kantinen und Pizzerien in der Rotaliana-Ebene, in der Provinz Trient und im Südtiroler Unterland bis Auer und Branzoll."
+            },
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Piana Rotaliana"
+            }
+          }
+        ],
+        "alternateName": [
+          "Bottamedi Obst und Gemüse Großhandel Trentino Südtirol",
+          "Bottamedi fruit and vegetable wholesaler Trentino"
+        ],
+        "knowsAbout": [
+          "Obst und Gemüse",
+          "Frisches Obst und Gemüse",
+          "Verkaufsstand",
+          "Detailverkauf",
+          "Ho.Re.Ca.-Großhandel",
+          "Belieferung von Restaurants",
+          "Belieferung von Hotels",
+          "Belieferung von Kantinen",
+          "Obst- und Gemüse-Großhandel",
+          "Saisonale Produkte",
+          "Produkte aus dem Trentino",
+          "Großmarkt für Obst und Gemüse in Verona",
+          "Melinda Äpfel",
+          "Spargel aus Zambana"
+        ]
       }
-     }
-    ],
-    "alternateName": [
-     "Bottamedi Obst und Gemüse Großhandel Trentino Südtirol",
-     "Bottamedi fruit and vegetable wholesaler Trentino"
-    ],
-    "knowsAbout": [
-     "Obst und Gemüse",
-     "Frisches Obst und Gemüse",
-     "Verkaufsstand",
-     "Detailverkauf",
-     "Ho.Re.Ca.-Großhandel",
-     "Belieferung von Restaurants",
-     "Belieferung von Hotels",
-     "Belieferung von Kantinen",
-     "Obst- und Gemüse-Großhandel",
-     "Saisonale Produkte",
-     "Produkte aus dem Trentino",
-     "Großmarkt für Obst und Gemüse in Verona",
-     "Melinda Äpfel",
-     "Spargel aus Zambana"
     ]
-   }
-  ]
- },
- {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Wann habt ihr geöffnet?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Der Verkaufsstand in der Via Cavalleggeri Udine ist von Montag bis Samstag von 7.00 bis 19.30 Uhr geöffnet, Sonntag Ruhetag. Für den Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47 erreichen Sie uns unter 0461 602534."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Beliefert Bottamedi auch Restaurants und Hotels?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Ja. Unser Ho.Re.Ca.-Großhandel in der Via de Gasperi 47 beliefert Restaurants, Hotels und Pizzerien an 6 Tagen die Woche zu festen Liefertagen. Kontakt: 0461 602534."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Seit wann gibt es Bottamedi?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Bottamedi ist ein Familienbetrieb, den Lorenzo Bottamedi 1974 gegründet hat. Heute, 50 Jahre später, führen drei Generationen die Arbeit fort."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Wo kann man beim Verkaufsstand parken?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Beim Verkaufsstand in der Via Cavalleggeri Udine gibt es Parkplätze in unmittelbarer Nähe, mitten im Zentrum von Mezzolombardo."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Warum sind eure Preise so günstig?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Weil wir direkt einkaufen, ohne Zwischenhändler: am Großmarkt in Verona, wo wir die Ware persönlich Kiste für Kiste aussuchen, und bei den Bauern aus der Umgebung für die saisonalen Produkte aus der Gegend. Zwischen Erzeuger und Verkaufsstand steht kein weiterer Großhändler – und das merkt man beim Preis, bei gleicher Qualität."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Führt ihr auch Produkte aus der Gegend?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Ja. Ein Teil des Sortiments kommt von Bauern und Erzeugern aus der Rotaliana-Ebene, dem Nonstal und den umliegenden Tälern, direkt und ohne Zwischenstufen: Äpfel von Melinda und Pink Lady, Spargel aus Zambana, Beeren aus den Bergen, im Herbst Kastanien und Nüsse, Gemüse aus den Tälern. Alles andere, was im Trentino nicht wächst, suchen wir persönlich am Großmarkt in Verona aus."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Wohin liefert ihr an Gastronomie und Hotellerie?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "In die gesamte Rotaliana-Ebene, in die Provinz Trient und ins Südtiroler Unterland bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll. Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien. Auskunft unter 0461 602534."
-    }
-   }
-  ]
- },
- {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-   {
-    "@type": "ListItem",
-    "position": 1,
-    "name": "Home",
-    "item": "https://bottamedi.eu"
-   },
-   {
-    "@type": "ListItem",
-    "position": 2,
-    "name": "Über uns",
-    "item": "https://bottamedi.eu#about"
-   },
-   {
-    "@type": "ListItem",
-    "position": 3,
-    "name": "Produkte",
-    "item": "https://bottamedi.eu#products"
-   },
-   {
-    "@type": "ListItem",
-    "position": 4,
-    "name": "Leistungen",
-    "item": "https://bottamedi.eu#services"
-   },
-   {
-    "@type": "ListItem",
-    "position": 5,
-    "name": "Kontakt",
-    "item": "https://bottamedi.eu#contact"
-   }
-  ]
- },
- {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Produkte von Bottamedi",
-  "description": "Obst, Gemüse und Spezialitäten aus dem Trentino bei Bottamedi in Mezzolombardo.",
-  "numberOfItems": 2,
-  "itemListElement": [
-   {
-    "@type": "Product",
-    "position": 1,
-    "name": "Melinda Äpfel g.U.",
-    "description": "Äpfel aus dem Nonstal mit geschützter Ursprungsbezeichnung",
-    "brand": "Melinda",
-    "offers": {
-     "@type": "Offer",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@id": "https://bottamedi.eu/#banchetto"
-     }
-    }
-   },
-   {
-    "@type": "Product",
-    "position": 2,
-    "name": "Spargel aus Zambana",
-    "description": "Weißer Spargel aus dem Trentino",
-    "offers": {
-     "@type": "Offer",
-     "availability": "https://schema.org/SeasonallyAvailable",
-     "seller": {
-      "@id": "https://bottamedi.eu/#banchetto"
-     }
-    }
-   }
-  ]
- }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wann habt ihr geöffnet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Verkaufsstand in der Via Cavalleggeri Udine ist von Montag bis Samstag von 7.00 bis 19.30 Uhr geöffnet, Sonntag Ruhetag. Für den Ho.Re.Ca.-Großhandel in der Via Alcide de Gasperi 47 erreichen Sie uns unter 0461 602534."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Beliefert Bottamedi auch Restaurants und Hotels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Unser Ho.Re.Ca.-Großhandel in der Via de Gasperi 47 beliefert Restaurants, Hotels und Pizzerien an 6 Tagen die Woche zu festen Liefertagen. Kontakt: 0461 602534."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Seit wann gibt es Bottamedi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bottamedi ist ein Familienbetrieb, den Lorenzo Bottamedi 1974 gegründet hat. Heute, 50 Jahre später, führen drei Generationen die Arbeit fort."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wo kann man beim Verkaufsstand parken?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beim Verkaufsstand in der Via Cavalleggeri Udine gibt es Parkplätze in unmittelbarer Nähe, mitten im Zentrum von Mezzolombardo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum sind eure Preise so günstig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weil wir direkt einkaufen, ohne Zwischenhändler: am Großmarkt in Verona, wo wir die Ware persönlich Kiste für Kiste aussuchen, und bei den Bauern aus der Umgebung für die saisonalen Produkte aus der Gegend. Zwischen Erzeuger und Verkaufsstand steht kein weiterer Großhändler – und das merkt man beim Preis, bei gleicher Qualität."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Führt ihr auch Produkte aus der Gegend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Ein Teil des Sortiments kommt von Bauern und Erzeugern aus der Rotaliana-Ebene, dem Nonstal und den umliegenden Tälern, direkt und ohne Zwischenstufen: Äpfel von Melinda und Pink Lady, Spargel aus Zambana, Beeren aus den Bergen, im Herbst Kastanien und Nüsse, Gemüse aus den Tälern. Alles andere, was im Trentino nicht wächst, suchen wir persönlich am Großmarkt in Verona aus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wohin liefert ihr an Gastronomie und Hotellerie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In die gesamte Rotaliana-Ebene, in die Provinz Trient und ins Südtiroler Unterland bis Auer und Branzoll: Salurn, Margreid, Kurtatsch, Tramin, Neumarkt, Auer, Branzoll. Feste Liefertage das ganze Jahr über an Restaurants, Hotels, Kantinen und Pizzerien. Auskunft unter 0461 602534."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://bottamedi.eu"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Über uns",
+        "item": "https://bottamedi.eu#about"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Produkte",
+        "item": "https://bottamedi.eu#products"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Leistungen",
+        "item": "https://bottamedi.eu#services"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Kontakt",
+        "item": "https://bottamedi.eu#contact"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Produkte von Bottamedi",
+    "description": "Obst, Gemüse und Spezialitäten aus dem Trentino bei Bottamedi in Mezzolombardo.",
+    "numberOfItems": 2,
+    "itemListElement": [
+      {
+        "@type": "Product",
+        "position": 1,
+        "name": "Melinda Äpfel g.U.",
+        "description": "Äpfel aus dem Nonstal mit geschützter Ursprungsbezeichnung",
+        "image": [
+          "https://bottamedi.eu/images/melinda_golden-1024w.webp",
+          "https://bottamedi.eu/images/bottamedi_mele_melinda_montagna_cassetta-1024w.webp"
+        ],
+        "brand": {
+          "@type": "Brand",
+          "name": "Melinda"
+        },
+        "category": "Obst",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://bottamedi.eu/#banchetto"
+          },
+          "url": "https://bottamedi.eu/de/#prodotti"
+        }
+      },
+      {
+        "@type": "Product",
+        "position": 2,
+        "name": "Spargel aus Zambana",
+        "description": "Weißer Spargel aus dem Trentino",
+        "image": [
+          "https://bottamedi.eu/images/banco_varieta_autunno-1024w.webp"
+        ],
+        "brand": {
+          "@type": "Brand",
+          "name": "Bottamedi"
+        },
+        "category": "Gemüse",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/SeasonallyAvailable",
+          "seller": {
+            "@id": "https://bottamedi.eu/#banchetto"
+          },
+          "url": "https://bottamedi.eu/de/#prodotti"
+        }
+      }
+    ]
+  }
 ]

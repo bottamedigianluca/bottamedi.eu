@@ -556,12 +556,18 @@
         },
         "category": "Obst",
         "offers": {
-          "@type": "Offer",
+          "@type": "AggregateOffer",
+          "priceCurrency": "EUR",
+          "lowPrice": "1.00",
+          "highPrice": "10.00",
+          "offerCount": "1",
           "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-12-31",
           "seller": {
             "@id": "https://bottamedi.eu/#banchetto"
           },
-          "url": "https://bottamedi.eu/de/#prodotti"
+          "url": "https://bottamedi.eu/de/#prodotti",
+          "description": "Richtpreis pro Kilo, je nach Saison und Marktlage"
         }
       },
       {
@@ -578,12 +584,18 @@
         },
         "category": "Gemüse",
         "offers": {
-          "@type": "Offer",
+          "@type": "AggregateOffer",
+          "priceCurrency": "EUR",
+          "lowPrice": "1.00",
+          "highPrice": "10.00",
+          "offerCount": "1",
           "availability": "https://schema.org/SeasonallyAvailable",
+          "priceValidUntil": "2027-12-31",
           "seller": {
             "@id": "https://bottamedi.eu/#banchetto"
           },
-          "url": "https://bottamedi.eu/de/#prodotti"
+          "url": "https://bottamedi.eu/de/#prodotti",
+          "description": "Richtpreis pro Kilo, je nach Saison und Marktlage"
         }
       }
     ]

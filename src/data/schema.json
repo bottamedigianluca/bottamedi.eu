@@ -554,12 +554,18 @@
         },
         "category": "Frutta",
         "offers": {
-          "@type": "Offer",
+          "@type": "AggregateOffer",
+          "priceCurrency": "EUR",
+          "lowPrice": "1.00",
+          "highPrice": "10.00",
+          "offerCount": "1",
           "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-12-31",
           "seller": {
             "@id": "https://bottamedi.eu/#banchetto"
           },
-          "url": "https://bottamedi.eu/#prodotti"
+          "url": "https://bottamedi.eu/#prodotti",
+          "description": "Prezzo indicativo al chilo, variabile secondo stagione e andamento del mercato"
         }
       },
       {
@@ -576,12 +582,18 @@
         },
         "category": "Verdura",
         "offers": {
-          "@type": "Offer",
+          "@type": "AggregateOffer",
+          "priceCurrency": "EUR",
+          "lowPrice": "1.00",
+          "highPrice": "10.00",
+          "offerCount": "1",
           "availability": "https://schema.org/SeasonallyAvailable",
+          "priceValidUntil": "2027-12-31",
           "seller": {
             "@id": "https://bottamedi.eu/#banchetto"
           },
-          "url": "https://bottamedi.eu/#prodotti"
+          "url": "https://bottamedi.eu/#prodotti",
+          "description": "Prezzo indicativo al chilo, variabile secondo stagione e andamento del mercato"
         }
       }
     ]

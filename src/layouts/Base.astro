@@ -111,7 +111,7 @@ const tedesco = lang === 'de'
   <!-- Il dock naviga le sezioni: c'e' sulla home in entrambe le
        lingue, non sulle pagine che non hanno sezioni da puntare. -->
   {(Astro.url.pathname === '/' || Astro.url.pathname === '/de/' || Astro.url.pathname === '/de') && <MobileDock lang={lang} />}
-  <CookieBanner />
+  <CookieBanner lang={lang} />
   <Contatore />
   <Rivela />
 

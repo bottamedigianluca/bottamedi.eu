@@ -22,14 +22,14 @@ const L = tedesco
       lettura: 'Lesezeit', aggiornato: 'Zuletzt aktualisiert', stato: 'Aktuell',
       domanda: 'Haben Sie eine Frage?',
       testo: 'Für Fragen zu Datenschutz, Bedingungen oder Cookies schreiben Sie uns oder rufen Sie an: wir antworten innerhalb von 24 Stunden.',
-      scrivi: 'Schreiben Sie uns' }
+      scrivi: 'Schreiben Sie uns', mostra: 'Anzeigen:' }
   : { titolo: 'Documenti Legali', sotto: 'Informazioni legali e normative',
-      intro: '{L.intro}',
+      intro: "I documenti legali sono redatti in italiano, la lingua giuridica dell'attività.",
       sbloccata: 'Sezione Sbloccata', chiudi: 'Chiudi Sezione',
       lettura: 'Lettura', aggiornato: 'Ultimo aggiornamento', stato: 'Aggiornato',
       domanda: 'Hai una domanda?',
-      testo: '{L.testo}',
-      scrivi: 'Scrivici' }
+      testo: 'Per domande su privacy, condizioni o cookie scrivici o chiamaci: rispondiamo entro 24 ore.',
+      scrivi: 'Scrivici', mostra: 'Mostra' }
 
 const documenti = [
   { id: 'privacy', titolo: 'Privacy Policy', tab: 'Privacy',
@@ -89,7 +89,7 @@ function formatta(t) {
       <!-- Le tre schede. Senza JavaScript uso i radio: la scheda
            selezionata mostra il suo documento e nasconde gli altri. -->
       {documenti.map((d, i) => (
-        <input type="radio" name="doc" id={`tab-${d.id}`} class="sr-only scheda-radio" checked={i === 0} aria-label={`Mostra ${d.titolo}`} />
+        <input type="radio" name="doc" id={`tab-${d.id}`} class="sr-only scheda-radio" checked={i === 0} aria-label={`${L.mostra} ${d.titolo}`} />
       ))}
 
       <div class="flex justify-center mb-8">

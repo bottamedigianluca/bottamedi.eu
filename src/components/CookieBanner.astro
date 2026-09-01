@@ -3,33 +3,64 @@
 // deve ricordare la scelta e comandare gtag. Nel React erano ~200 righe
 // di componente; qui bastano poche righe inline, con la stessa chiave di
 // localStorage ('bottamedi-cookie-consent') usata dal sito attuale.
+
+interface Props { lang?: string }
+const { lang = 'it' } = Astro.props
+const tedesco = lang === 'de'
+
+// Il banner deve parlare la lingua della pagina: un tedesco che legge
+// "Rifiuta" non sa cosa sta accettando, e per il consenso GDPR la
+// comprensibilita' non e' un dettaglio estetico.
+const T = tedesco
+  ? { titolo: 'Wir verwenden Cookies',
+      testo: 'Technische Cookies und, mit Ihrer Einwilligung, Cookies zur Profilerstellung.',
+      privacy: 'Datenschutzerklärung',
+      impostazioni: 'Einstellungen', rifiuta: 'Ablehnen', accetta: 'Annehmen',
+      tecnici: 'Technisch', sempre: '(immer aktiv)',
+      tecniciTesto: 'Für den Betrieb der Website unerlässlich',
+      statistiche: 'Statistik',
+      statisticheTesto: 'Helfen uns, die Website zu verbessern (Google Analytics)',
+      marketing: 'Marketing',
+      marketingTesto: 'Für personalisierte Werbung und Remarketing',
+      salva: 'Meine Einstellungen speichern' }
+  : { titolo: 'Utilizziamo i Cookie',
+      testo: 'Cookie tecnici e, con il tuo consenso, di profilazione.',
+      privacy: 'Privacy Policy',
+      impostazioni: 'Impostazioni', rifiuta: 'Rifiuta', accetta: 'Accetta',
+      tecnici: 'Tecnici', sempre: '(sempre attivi)',
+      tecniciTesto: 'Essenziali per il funzionamento del sito',
+      statistiche: 'Statistiche',
+      statisticheTesto: 'Ci aiutano a migliorare il sito (Google Analytics)',
+      marketing: 'Marketing',
+      marketingTesto: 'Per annunci personalizzati e remarketing',
+      salva: 'Salva le mie preferenze' }
 ---
 
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[60] hidden p-3 sm:p-4" role="dialog" aria-label="Preferenze cookie" aria-live="polite">
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[60] hidden p-3 sm:p-4" role="dialog" aria-label={tedesco ? "Cookie-Einstellungen" : "Preferenze cookie"} aria-live="polite">
   <div class="mx-auto max-w-2xl bg-white/95 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl">
     <div class="px-4 sm:px-5 py-4">
       <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
         <div class="flex-1">
           <h2 class="flex items-center gap-2 text-base font-bold text-gray-900 mb-1">
-            <span aria-hidden="true">🍪</span> Utilizziamo i Cookie
+            <span aria-hidden="true">🍪</span> {T.titolo}
           </h2>
           <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-            Cookie tecnici e, con il tuo consenso, di profilazione.
-            <a href="#legal" class="underline hover:text-green-700">Privacy Policy</a>.
+            {T.testo}
+            <a href="#legal" class="underline hover:text-green-700">{T.privacy}</a>.
           </p>
         </div>
         <div class="flex items-center gap-2 sm:flex-shrink-0">
           <button type="button" data-cookie="settings"
                   class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">
-            Impostazioni
+            {T.impostazioni}
           </button>
           <button type="button" data-cookie="reject"
                   class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors">
-            Rifiuta
+            {T.rifiuta}
           </button>
           <button type="button" data-cookie="accept"
                   class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-green-500 to-green-600 shadow-md hover:shadow-lg transition-all">
-            Accetta
+            {T.accetta}
           </button>
         </div>
       </div>
@@ -40,27 +71,27 @@
         <label class="flex items-start gap-3 text-xs sm:text-sm">
           <input type="checkbox" checked disabled class="mt-0.5 w-4 h-4 accent-green-600 opacity-60" />
           <span>
-            <span class="font-semibold text-gray-900">Tecnici</span> <span class="text-gray-400">(sempre attivi)</span><br />
-            <span class="text-gray-500">Essenziali per il funzionamento del sito</span>
+            <span class="font-semibold text-gray-900">{T.tecnici}</span> <span class="text-gray-400">{T.sempre}</span><br />
+            <span class="text-gray-500">{T.tecniciTesto}</span>
           </span>
         </label>
         <label class="flex items-start gap-3 text-xs sm:text-sm cursor-pointer">
           <input type="checkbox" id="ck-analytics" class="mt-0.5 w-4 h-4 accent-green-600" />
           <span>
-            <span class="font-semibold text-gray-900">Statistiche</span><br />
-            <span class="text-gray-500">Ci aiutano a migliorare il sito (Google Analytics)</span>
+            <span class="font-semibold text-gray-900">{T.statistiche}</span><br />
+            <span class="text-gray-500">{T.statisticheTesto}</span>
           </span>
         </label>
         <label class="flex items-start gap-3 text-xs sm:text-sm cursor-pointer">
           <input type="checkbox" id="ck-marketing" class="mt-0.5 w-4 h-4 accent-green-600" />
           <span>
-            <span class="font-semibold text-gray-900">Marketing</span><br />
-            <span class="text-gray-500">Per annunci personalizzati e remarketing</span>
+            <span class="font-semibold text-gray-900">{T.marketing}</span><br />
+            <span class="text-gray-500">{T.marketingTesto}</span>
           </span>
         </label>
         <button type="button" data-cookie="save"
                 class="w-full mt-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gray-800 hover:bg-gray-900 transition-colors">
-          Salva le mie preferenze
+          {T.salva}
         </button>
       </div>
     </div>

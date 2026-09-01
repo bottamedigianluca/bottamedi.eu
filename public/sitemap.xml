@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Questo file esiste per Search Console, che lo cerca a questo
-     indirizzo dal 2025. Elenca le stesse pagine di sitemap-index.xml
-     con i rimandi fra italiano e tedesco. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://bottamedi.eu/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://bottamedi.eu/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://bottamedi.eu/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bottamedi.eu/"/>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://bottamedi.eu/de/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://bottamedi.eu/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://bottamedi.eu/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bottamedi.eu/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://bottamedi.eu/</loc>
+<lastmod>2026-09-01</lastmod>
+<changefreq>weekly</changefreq>
+<priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="it" href="https://bottamedi.eu/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://bottamedi.eu/de/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://bottamedi.eu/"/>
+</url>
+<url>
+<loc>https://bottamedi.eu/de/</loc>
+<lastmod>2026-09-01</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.9</priority>
+<xhtml:link rel="alternate" hreflang="it" href="https://bottamedi.eu/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://bottamedi.eu/de/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://bottamedi.eu/"/>
+</url>
 </urlset>

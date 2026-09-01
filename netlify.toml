@@ -61,6 +61,34 @@
   status = 301
   force = true
 
+# Le sitemap non devono essere compresse in Brotli: il lettore di
+# Search Console gestisce gzip ma su "br" fallisce con "Impossibile
+# leggere la Sitemap", pur restituendo il file 200 e valido. Con
+# no-transform la CDN lo consegna cosi' com'e'.
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate, no-transform"
+
+[[headers]]
+  for = "/sitemap-images.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate, no-transform"
+
+[[headers]]
+  for = "/sitemap-index.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate, no-transform"
+
+[[headers]]
+  for = "/sitemap-0.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate, no-transform"
+
 # Il vecchio service worker: restituisco un file vuoto invece di un
 # errore, cosi' i browser che lo cercano smettono di riprovare.
 [[headers]]

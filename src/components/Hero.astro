@@ -153,6 +153,10 @@ const cta = [
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     var c = navigator.connection || {}
     if (rm || c.saveData || /2g/.test(c.effectiveType || '')) return
+    // Su telefono il video non parte: 5,8 MB scaricati per un riquadro
+    // alto pochi centimetri, mentre il poster e' gia' nitido a quella
+    // dimensione. Su tablet e computer resta tutto com'e'.
+    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) return
 
     function avvia() {
       var s = document.createElement('source')

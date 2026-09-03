@@ -13,9 +13,21 @@ body { font-family: Inter, system-ui, sans-serif; color: #171717; overflow-x: hi
 
 h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; }
 
+/* Testo per i lettori di schermo: invisibile ma leggibile dalle
+   tecnologie assistive. Il clip da solo non basta - con white-space:
+   nowrap i link figli continuano a occupare spazio e allargano la
+   pagina (su telefono creava una banda bianca di 218px a destra).
+   clip-path e inset lo chiudono davvero. */
 .sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  left: 0; top: 0;
 }
 
 /* Ingresso in vista: l'animazione parte quando l'elemento entra
@@ -326,4 +338,139 @@ button[class*="bg-gradient-to-r"]:active { scale: .97; }
     filter: none;
     opacity: .5;
   }
+}
+
+
+/* Rete di sicurezza: nessun elemento puo' allargare la pagina in
+   orizzontale. clip invece di hidden perche' non crea un contenitore
+   di scorrimento e non rompe position: sticky. */
+html, body { overflow-x: clip; max-width: 100%; }
+
+/* ------------------------------------------------------------------
+   Comodita' d'uso su telefono
+
+   Apple e Google raccomandano 44x44px per ogni cosa che si tocca: piu'
+   piccolo e il dito sbaglia bersaglio. Le misure trovate erano 41-42px
+   sui campi del modulo e 20px sui contatti scritti in riga.
+   ------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  /* Campi e pulsanti: altezza piena, e 16px di testo perche' sotto
+     quella misura iOS ingrandisce la pagina da solo quando si scrive. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  button,
+  [role="button"],
+  a.hero-cta,
+  .dock-tasto {
+    min-height: 44px;
+  }
+
+  /* Telefono e email dentro un paragrafo: restano in riga ma con
+     un'area toccabile alta abbastanza. */
+  a[href^="tel:"],
+  a[href^="mailto:"],
+  a[href*="wa.me"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Le caselle del consenso: piu' grandi e piu' facili da centrare. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Niente testo sotto i 12px: alla luce del sole non si legge. */
+  .testo-mini,
+  small {
+    font-size: 12px;
+  }
+}
+
+/* I link del footer e delle note legali: su schermo tattile devono
+   avere la stessa area comoda degli altri, restando in colonna. */
+@media (max-width: 1023px) {
+  footer a,
+  #legal a,
+  .lingua {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* Nel footer i link stanno uno sotto l'altro: senza questo si
+     sovrappongono quando crescono in altezza. */
+  footer nav a,
+  footer ul a { width: 100%; }
+}
+
+/* ------------------------------------------------------------------
+   Adattabilita' continua
+
+   Invece di cambiare misura a scatti alle soglie fisse, il testo
+   cresce insieme allo schermo: cosi' un telefono stretto, un tablet e
+   un monitor grande hanno tutti proporzioni giuste, senza salti.
+   clamp(minimo, valore fluido, massimo) tiene i limiti sotto controllo.
+   ------------------------------------------------------------------ */
+:root {
+  --passo: clamp(1rem, 0.6rem + 1.4vw, 1.75rem);
+}
+
+/* Titoli: scalano con la larghezza ma non diventano mai illeggibili
+   sui telefoni stretti ne' sproporzionati sui monitor. */
+h1 { font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.5rem); line-height: 1.08; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);   line-height: 1.15; }
+h3 { font-size: clamp(1.25rem, 1rem + 1.1vw, 1.875rem); line-height: 1.25; }
+
+/* Nessuna parola lunga puo' sfondare il suo contenitore: i nomi dei
+   prodotti e gli indirizzi email vanno a capo invece di allargare
+   la pagina. */
+h1, h2, h3, h4, p, li, a, span, td {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Immagini e video non superano mai lo spazio disponibile. */
+img, video, svg, iframe, canvas, table {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Il margine laterale segue la larghezza dello schermo e rispetta le
+   zone curve dei telefoni moderni. */
+.container {
+  padding-left: max(var(--passo), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--passo), env(safe-area-inset-right, 0px));
+}
+
+/* Gli aloni decorativi dietro le sezioni sono cerchi larghi 256-384px:
+   su un telefono da 320px escono dai bordi. Non si vedono uscire
+   (overflow-x: clip li taglia) ma il browser li calcola comunque:
+   li rimpicciolisco perche' stiano dentro. */
+@media (max-width: 480px) {
+  .alone-a, .alone-b,
+  [class*="w-64"][class*="absolute"],
+  [class*="w-72"][class*="absolute"],
+  [class*="w-96"][class*="absolute"] {
+    max-width: 70vw;
+    max-height: 70vw;
+  }
+}
+
+/* Su telefoni molto stretti il logo alto 96px e il titolo si
+   sovrapponevano: l'header e' fisso e l'hero comincia sotto di esso.
+   Riduco il logo e do all'hero lo spazio dell'header. */
+@media (max-width: 420px) {
+  #site-header .marchio img { height: 4rem; }
+  #site-header .flex.items-center.justify-between { height: 4.5rem; }
+  /* Il contenuto dell'hero sta dentro .hero-parallasse: e' li' che
+     serve lo spazio per l'header fisso, altrimenti il logo copre il
+     titolo sui telefoni stretti. */
+  #hero .hero-parallasse { padding-top: 4.5rem; }
 }

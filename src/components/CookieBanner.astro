@@ -36,8 +36,8 @@ const T = tedesco
       salva: 'Salva le mie preferenze' }
 ---
 
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[60] hidden p-3 sm:p-4" role="dialog" aria-label={tedesco ? "Cookie-Einstellungen" : "Preferenze cookie"} aria-live="polite">
-  <div class="mx-auto max-w-2xl bg-white/95 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl">
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[1100] hidden p-3 sm:p-4" role="dialog" aria-label={tedesco ? "Cookie-Einstellungen" : "Preferenze cookie"} aria-live="polite">
+  <div class="mx-auto max-w-2xl bg-white backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl">
     <div class="px-4 sm:px-5 py-4">
       <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
         <div class="flex-1">
@@ -153,3 +153,15 @@ const T = tedesco
     })
   })()
 </script>
+
+<style>
+  /* Su telefono il dock occupa la fascia in basso: il banner del
+     consenso deve restare sopra di esso e ben leggibile, altrimenti
+     testo e pulsanti finiscono coperti e la scelta sui cookie
+     diventa impossibile da fare. */
+  @media (max-width: 1023px) {
+    #cookie-banner { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)); }
+  }
+  /* Finche' il banner e' aperto il dock si toglie di mezzo. */
+  body:has(#cookie-banner:not(.hidden)) #dock-barra { opacity: 0; pointer-events: none; }
+</style>

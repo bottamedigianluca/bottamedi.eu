@@ -20,8 +20,8 @@ const tedesco = Astro.url.pathname.startsWith('/de')
            title={tedesco ? 'Zur italienischen Version wechseln' : 'Passa alla versione tedesca'}>
           <!-- Mostra la lingua di DESTINAZIONE, non quella corrente:
                chi legge in italiano deve vedere DE per capire dove va. -->
-          <span class="text-2xl" aria-hidden="true">{tedesco ? '🇮🇹' : '🇩🇪'}</span>
-          <span class="font-medium text-sm">{tedesco ? 'IT' : 'DE'}</span>
+          <span class="bandiera" aria-hidden="true">{tedesco ? "IT" : "DE"}</span>
+          
         </a>
       </div>
     </div>
@@ -29,6 +29,16 @@ const tedesco = Astro.url.pathname.startsWith('/de')
 </header>
 
 <style>
+  /* La sigla della lingua di destinazione, in un tondo leggibile su
+     qualsiasi sfondo. Niente emoji bandiera: su parecchi Android non
+     esiste il simbolo e il browser mostra le due lettere che la
+     compongono, per cui si leggeva "DE DE". */
+  .bandiera {
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .02em;
+    line-height: 1;
+  }
   /* --- TELEFONO: l'header serve solo sull'hero ---
      Piu' in basso c'e' il dock, che fa la stessa cosa meglio. */
   @media (max-width: 1023px) {

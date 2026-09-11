@@ -436,9 +436,21 @@ h1, h2, h3, h4, p, li, a, span, td {
   hyphens: auto;
 }
 
-/* Immagini e video non superano mai lo spazio disponibile. */
+/* Immagini e video non superano mai lo spazio disponibile.
+   height: auto vale solo per quelli nel flusso normale: un'immagine
+   posizionata a coprire tutto (come il poster dell'hero) deve poter
+   restare alta quanto il suo contenitore, altrimenti si ferma
+   all'altezza naturale e lascia il resto vuoto. */
 img, video, svg, iframe, canvas, table {
   max-width: 100%;
+}
+
+img:not([class*="h-full"]):not([class*="absolute"]):not([class*="inset-0"]),
+video:not([class*="h-full"]):not([class*="absolute"]):not([class*="inset-0"]),
+svg:not([class*="h-full"]),
+iframe:not([class*="h-full"]),
+canvas:not([class*="h-full"]),
+table {
   height: auto;
 }
 

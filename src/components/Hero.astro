@@ -36,9 +36,14 @@ const cta = [
          srcset="/images/poster-828w.webp 828w, /images/poster-1440w.webp 1440w"
          sizes="100vw" width="1440" height="810"
          fetchpriority="high" decoding="async" alt="" aria-hidden="true" />
-    <video id="hero-video" class="relative w-full h-full object-cover opacity-0 transition-opacity duration-700"
+    <!-- Il video sta sopra il poster, non nel flusso: con position
+         relative e nessuna sorgente (su telefono non parte) restava
+         alto 150px e trascinava con se' l'altezza del contenitore,
+         lasciando il poster a un quarto dello schermo. -->
+    <video id="hero-video" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700"
            autoplay muted loop playsinline preload="none"
-           data-src="/videos/hero-video-verdure-rotanti.mp4"></video>
+           data-src="/videos/hero-video-verdure-rotanti.mp4"
+                  data-src-mobile="/videos/hero-mobile.mp4"></video>
     <div class="absolute inset-0 bg-gradient-to-br from-black/50 via-black/30 to-black/60"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
   </div>
@@ -153,14 +158,14 @@ const cta = [
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     var c = navigator.connection || {}
     if (rm || c.saveData || /2g/.test(c.effectiveType || '')) return
-    // Su telefono il video non parte: 5,8 MB scaricati per un riquadro
-    // alto pochi centimetri, mentre il poster e' gia' nitido a quella
-    // dimensione. Su tablet e computer resta tutto com'e'.
-    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) return
+    // Su telefono si usa una versione leggera (1 MB invece di 5,9):
+    // 720p a 30 fps, che su uno schermo piccolo si vede identica
+    // e costa un sesto della banda.
+    var telefono = window.matchMedia && window.matchMedia('(max-width: 767px)').matches
 
     function avvia() {
       var s = document.createElement('source')
-      s.src = v.getAttribute('data-src')
+      s.src = (telefono && v.getAttribute('data-src-mobile')) || v.getAttribute('data-src')
       s.type = 'video/mp4'
       v.appendChild(s)
       v.load()
@@ -171,7 +176,7 @@ const cta = [
     // Il video pesa 6 MB: parte solo quando la prima schermata e' gia'
     // completa e la rete e' libera, altrimenti ruba banda al poster e al
     // testo. L'utente vede il poster nitido nel frattempo.
-    function quandoPronto() { setTimeout(avvia, 2500) }
+    function quandoPronto() { setTimeout(avvia, telefono ? 1200 : 2500) }
     if (document.readyState === 'complete') quandoPronto()
     else window.addEventListener('load', quandoPronto)
   })()
